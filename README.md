@@ -1,6 +1,8 @@
-# Station 404 — The Last Transmission
+# Vanta City // 404 (Station 404: The Last Transmission)
 A choice-based, first-person 3D horror **404 page** (haX.baby 404 Hackathon, world: Haunted).
 You followed a link that no longer exists. A dead street, a child under the last lamp, mirror cars that keep people, and a station still broadcasting. Six endings; every one has a visible **⌂ HOME** link.
+
+`/` is a normal website (Harbor Lane Coffee, HTTP 200). **Every other URL** returns HTTP 404 and shows the Vanta City horror game.
 
 ## Play
 - Tune the radio dial first (drag or arrow keys; skippable). Move WASD / left stick · Run SHIFT · Look mouse (click to lock) / drag · Interact **E** / ACT button
