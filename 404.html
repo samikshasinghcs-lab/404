@@ -398,7 +398,7 @@ scene.add(ent);
 var E={x:0,z:0,seen:false,t:0,dist:999};
 
 // ---------- audio ----------
-var AC=null,master,rainG,statG,radioG,noiseBuf,beat=0,SND_ON=true,MASTER_VOL=.85,RAIN_VOL=.06*.30; // rain = 30% of the old level
+var AC=null,master,rainG,statG,radioG,noiseBuf,beat=0,SND_ON=true,MASTER_VOL=.85,RAIN_VOL=.06*.05; // rain = 5% of the old level (very quiet)
 function audioInit(){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=SND_ON?MASTER_VOL:0;master.connect(AC.destination);
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  function loopNoise(type,f,q,gv){var s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=AC.createGain();g.gain.value=gv;s.connect(fl);fl.connect(g);g.connect(master);s.start();return g}
