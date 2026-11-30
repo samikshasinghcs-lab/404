@@ -438,7 +438,8 @@ var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
 function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.display='none';$('illS').style.display='none';say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
-placeEntity();\nvar startEl=$('start');startEl.style.setProperty('pointer-events','auto','important');startEl.style.zIndex='20';startEl.style.touchAction='manipulation';startEl.onclick=function(e){e.preventDefault();beginGame()};startEl.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{passive:false});document.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{capture:true,passive:false});document.addEventListener('pointerdown',function(e){if(!started&&e.pointerType!=='mouse'){beginGame()}},{capture:true});document.addEventListener('click',function(){if(!started)beginGame()},{capture:true});
+placeEntity();
+var startEl=$('start');startEl.style.setProperty('pointer-events','auto','important');startEl.style.zIndex='20';startEl.style.touchAction='manipulation';startEl.onclick=function(e){e.preventDefault();beginGame()};startEl.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{passive:false});document.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{capture:true,passive:false});document.addEventListener('pointerdown',function(e){if(!started&&e.pointerType!=='mouse'){beginGame()}},{capture:true});document.addEventListener('click',function(){if(!started)beginGame()},{capture:true});
 
 // ---------- collision ----------
 var RAD=.55;
@@ -464,7 +465,8 @@ function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textCo
 function updateQuestUI(){var done=Math.min(3,questStage);$('questTitle').textContent=questStage>=3?'THE SIGNAL ROOM':questStations[Math.min(questStage,2)].name;$('questText').textContent=questStage>=3?'The relay is waiting. Your decisions will shape the final transmission.':'Explore the city. Find the marked story sites and decide what to do.';$('routeText').textContent='DECISIONS '+decisions+'/3 · TRUST '+routeScores.trust;$('questBar').style.width=(done/3*100)+'%';}
 function storyEnding(){var s=routeScores; if(s.trust>=2&&s.mercy>=1)return 4;if(s.truth>=2&&s.trust>=1)return 5;if(s.control>=2)return 6;if(s.mercy>=2)return 3;if(s.truth>=2)return 2;return 1}
 function routeEndingText(n){return {1:['THE LOOP','You refused the city’s invitations. The Voice learns your silence and resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.']}[n]}
-\nvar D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
+
+var D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
 
 // ---------- voice engine (Web Speech API, emotionally modulated) ----------
 var hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),VOICE_ON=true,VL=[],SLOT=[];
@@ -808,7 +810,8 @@ function runEnding(){
  sayR("It doesn't hurt.|You only get used to being looked at.",'tender',function(){showEnding(1)})}
 
 function runRouteEnding(n){var r=routeEndingText(n);sayN('The signal has made its decision.','cold');sayN(r[1],'calm',function(){showEnding(n)})}
-\nfunction runGoodEnding(){
+
+function runGoodEnding(){
  sayN("Stop.|You are looking at it.||Please stop looking.",'tense');
  sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
  sayM("You can't move while I look at you.||Can you?",'cold');
