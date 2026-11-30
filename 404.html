@@ -82,8 +82,8 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:satura
 @media(max-width:520px){#storyPanel{top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(300px,84vw);padding:9px 11px}#storyPanel h3{font-size:13px}#storyPanel p{font-size:11px}}
 
 /* reliable mobile start hit-target */
-#start{pointer-events:auto;z-index:8;cursor:pointer;touch-action:manipulation}
-#start b,#start span,#start em{pointer-events:auto}
+#start{pointer-events:auto;z-index:20;cursor:pointer;touch-action:manipulation}
+#start b,#start span,#start em{pointer-events:auto;cursor:pointer}
 </style></head><body>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#12090c;color:#f1e6d6;font:15px/1.6 ui-monospace,monospace;text-align:center;padding:24px;z-index:20">404 &mdash; this page doesn&rsquo;t exist.<br>Enable JavaScript to see the lost signal, or <a href="/" style="color:#ff5c61">go home</a>.</div></noscript>
 <nav class="esc" aria-label="Page not found"><div class="why"><b>404 &middot; PAGE NOT FOUND.</b> Nothing lives at <span id="miss">this address</span>. It may have moved, or the link is wrong. The game below is just the scenery.</div><a class="pri" href="/" id="homeL">&#8962; HOME</a><button id="backB" type="button">&larr; BACK</button></nav>
@@ -438,7 +438,7 @@ var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
 function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.opacity=0;$('illS').style.opacity=0;say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
-placeEntity();\n$('start').addEventListener('click',function(e){e.preventDefault();beginGame()});$('start').addEventListener('pointerdown',function(e){e.preventDefault();beginGame()});
+placeEntity();\nvar startEl=$('start');startEl.style.pointerEvents='auto';startEl.style.zIndex='20';startEl.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();beginGame()});startEl.addEventListener('pointerdown',function(e){e.stopPropagation();beginGame()});startEl.addEventListener('touchend',function(e){e.preventDefault();e.stopPropagation();beginGame()},{passive:false});
 
 // ---------- collision ----------
 var RAD=.55;
