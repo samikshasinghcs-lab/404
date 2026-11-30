@@ -22,7 +22,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #prog{position:absolute;left:50%;top:67%;transform:translateX(-50%);width:140px;height:2px;background:#ffffff22;opacity:0;transition:opacity .25s}
 #prog i{display:block;height:100%;width:0;background:#ff4d79;box-shadow:0 0 12px #ff4d79}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.3em;text-align:center;color:#fff;opacity:0;transition:opacity .5s;text-shadow:0 0 14px #ff4d79;white-space:nowrap}
-#start{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);text-align:center;pointer-events:none;transition:opacity .8s}
+#start{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);text-align:center;pointer-events:auto!important;z-index:20;transition:opacity .8s;cursor:pointer;touch-action:manipulation;padding:24px 30px;min-width:220px}
 #start b{display:block;font:700 clamp(30px,9vw,64px)/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#fff;text-shadow:0 0 28px #ff4d79,0 0 60px #ff4d7966;animation:fl 4s infinite}
 #start span{display:block;margin-top:16px;font-size:11px;letter-spacing:.4em;color:#ff4d79;animation:pl 1.6s infinite}
 @keyframes pl{50%{opacity:.25}}@keyframes fl{0%,91%,95%,100%{opacity:1}92%{opacity:.2}94%{opacity:.7}}
@@ -438,7 +438,7 @@ var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
 function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.display='none';$('illS').style.display='none';say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
-placeEntity();\nvar startEl=$('start');startEl.style.pointerEvents='auto';startEl.style.zIndex='20';startEl.style.touchAction='manipulation';['click','pointerup','touchend'].forEach(function(ev){startEl.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();beginGame()},{passive:false})});canvas.addEventListener('click',function(){if(!started)beginGame()});
+placeEntity();\nvar startEl=$('start');startEl.style.setProperty('pointer-events','auto','important');startEl.style.zIndex='20';startEl.style.touchAction='manipulation';startEl.onclick=function(e){e.preventDefault();beginGame()};startEl.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{passive:false});document.addEventListener('touchstart',function(e){if(started)return;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;var r=startEl.getBoundingClientRect();if(t.clientX>=r.left-40&&t.clientX<=r.right+40&&t.clientY>=r.top-40&&t.clientY<=r.bottom+40){e.preventDefault();beginGame()}},{capture:true,passive:false});
 
 // ---------- collision ----------
 var RAD=.55;
