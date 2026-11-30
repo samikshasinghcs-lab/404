@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "404-horror-fixed (1).zip"
+      - "404-horror-fixed (2).zip"
       - ".github/workflows/install-claude-zip.yml"
 permissions:
   contents: write
