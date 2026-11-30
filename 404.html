@@ -436,9 +436,9 @@ canvas.addEventListener('pointermove',function(e){var locked=document.pointerLoc
 var toastT=0;function say(s,ms){var t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(function(){t.style.opacity=0},ms||2200)}
 var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
-function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.opacity=0;$('illS').style.opacity=0;say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
+function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.display='none';$('illS').style.display='none';say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
-placeEntity();\nvar startEl=$('start');startEl.style.pointerEvents='auto';startEl.style.zIndex='20';startEl.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();beginGame()});startEl.addEventListener('pointerdown',function(e){e.stopPropagation();beginGame()});startEl.addEventListener('touchend',function(e){e.preventDefault();e.stopPropagation();beginGame()},{passive:false});
+placeEntity();\nvar startEl=$('start');startEl.style.pointerEvents='auto';startEl.style.zIndex='20';startEl.style.touchAction='manipulation';['click','pointerup','touchend'].forEach(function(ev){startEl.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();beginGame()},{passive:false})});canvas.addEventListener('click',function(){if(!started)beginGame()});
 
 // ---------- collision ----------
 var RAD=.55;
