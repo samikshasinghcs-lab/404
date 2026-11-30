@@ -1,27 +1,20 @@
-# Vanta City // 404 (Station 404: The Last Transmission)
-A choice-based, first-person 3D horror **404 page** (haX.baby 404 Hackathon, world: Haunted).
-You followed a link that no longer exists. A dead street, a child under the last lamp, mirror cars that keep people, and a station still broadcasting. Six endings; every one has a visible **⌂ HOME** link.
+# 404 // VANTA CITY — "The Last Transmission"
 
-`/` is a normal website (Harbor Lane Coffee, HTTP 200). **Every other URL** returns HTTP 404 and shows the Vanta City horror game.
+A custom 404 page. Normal pages on your site are untouched; only missing URLs land here.
 
-## Play
-- Tune the radio dial first (drag or arrow keys; skippable). Move WASD / left stick · Run SHIFT · Look mouse (click to lock) / drag · Interact **E** / ACT button
-- **Story wheel:** pick with mouse/tap, Tab + Enter, or keys **1–4** · Flashlight **F** · Sound **M** (off by default, always has a visible toggle)
-- The Static Man ("the Redirect") only moves when you are not looking at it. Keep it in view.
-- Multiple storylines: radio / mirror / lone-walker openings, Mara (mercy), Eli (mirror road), the tower finale. Endings: Everyone Home · Home, Alone · The Voice in the Static · The Next Operator · The Mirror · Nowhere.
+## Install (important)
+- Upload **only `404.html`** as your host's 404 page. Do NOT upload it as `index.html` — that would replace your real homepage.
+- The host must answer missing URLs with this file **and HTTP status 404** (GitHub Pages, Netlify, Cloudflare Pages, Vercel, nginx `error_page 404 /404.html;` all do this).
+- Test: open `https://yoursite/this-does-not-exist`, in a fresh tab.
 
-## Hosting (real HTTP 404)
-Static files, no build. `404.html` is served with **status 404** for any unknown path (nested too) on Vercel, Netlify, Cloudflare Pages and GitHub Pages. `/` serves `index.html` with 200. All asset URLs are absolute or inline (favicon is a data URI), so nested missing paths never break.
+## What was fixed
+- Removed the `/three.min.js` first-try load. On a 404 route the host answers that path with this HTML page, which threw a fatal error. Now loads Three.js r128 from cdnjs → jsDelivr → unpkg with timeouts, and ignores stray resource errors.
+- Added the brief's gates: human-language explanation, always-visible HOME and BACK (works in a fresh tab with zero history), visible SOUND mute (key M) + VOICE toggle (key V), `prefers-reduced-motion` path (no shake, flicker, roll, FOV drift, grain), `<noscript>` fallback.
+- Fixed duplicate `id="grain"`, and a voice-lock bug that could leave the game silent if voices loaded late.
 
-Verify after deploy:
-```
-curl -I https://YOURSITE/this-does-not-exist     # expect 404
-curl -I https://YOURSITE/a/b/c                    # expect 404
-curl -I https://YOURSITE/                         # expect 200
-```
-## Tech
-Single-file Three.js r128 (loaded from cdnjs → jsDelivr → optional local `/three.min.js` fallback; drop that file at the repo root if you want zero CDN use). Procedural textures, wet-road PBR, cube-camera reflections on mirror cars. No trackers, no network calls besides the Three.js script, no auto-playing audio.
-## Accessibility
-Skip-everything path: the start screen and HUD always show a Home link. Captions for every voice line, keyboard-operable wheel, `prefers-reduced-motion` disables bob/shake/flicker/grain, no jump-scare screams.
-## AI disclosure
-Designed and written with Claude (Anthropic) during the sprint window; the repo's earlier "Vanta City" prototype was extended and rewritten. Credit: Three.js (MIT). No other third-party assets.
+## Changes
+- Voice modules: narrator, ME, echo (ME at the end), tape women, tape 3 clinical voice, and five NPC voices (flat, child, woman, whisper, broken), each on its own system voice where the device has enough. Every NPC gets a slight pitch/rate variation and speaks quieter when further away.
+- Rain loop volume is now 30% of before (`RAIN_VOL`).
+- NPCs: anime-style faces (big eyes, some blank-eyed, shades, masks) with GTA-style street outfits (hoodies, jackets, skirts, caps, sneakers) and varied hair.
+
+Controls: WASD/arrows, SHIFT run, mouse or drag to look, E take tape / hold E at the pylon, V voice, M mute.
