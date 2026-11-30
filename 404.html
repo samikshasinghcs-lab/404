@@ -84,10 +84,14 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:satura
 /* reliable mobile start hit-target */
 #start{pointer-events:auto;z-index:20;cursor:pointer;touch-action:manipulation}
 #start b,#start span,#start em{pointer-events:auto;cursor:pointer}
+#fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:9;background:radial-gradient(ellipse at center,rgba(255,225,225,.85),rgba(255,20,50,.55) 70%)}
+#grade{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(180deg,rgba(40,120,170,.38),rgba(170,30,90,.3))}
+#scan{position:fixed;inset:0;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px)}
+#choiceModal button{cursor:pointer}
 </style></head><body>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#12090c;color:#f1e6d6;font:15px/1.6 ui-monospace,monospace;text-align:center;padding:24px;z-index:20">404 &mdash; this page doesn&rsquo;t exist.<br>Enable JavaScript to see the lost signal, or <a href="/" style="color:#ff5c61">go home</a>.</div></noscript>
 <nav class="esc" aria-label="Page not found"><div class="why"><b>404 &middot; PAGE NOT FOUND.</b> Nothing lives at <span id="miss">this address</span>. It may have moved, or the link is wrong. The game below is just the scenery.</div><a class="pri" href="/" id="homeL">&#8962; HOME</a><button id="backB" type="button">&larr; BACK</button></nav>
-<aside id="storyPanel"><div class="ey">VANTA CITY · CASE FILE</div><h3 id="questTitle">THE LAST TRANSMISSION</h3><p id="questText">Find the people who remember the blackout.</p><p id="routeText">CHOICES 0/3 · TRUST 0</p><div class="bar"><i id="questBar"></i></div></aside><div id="choiceModal"><div class="sheet"><small id="choiceEy">INTERACTION</small><h2 id="choiceTitle">...</h2><p id="choiceBody"></p><div id="choiceButtons"></div></div></div><canvas id="gl"></canvas><div id="vig"></div><div id="red"></div><div id="grain"></div>
+<aside id="storyPanel"><div class="ey">VANTA CITY · CASE FILE</div><h3 id="questTitle">THE LAST TRANSMISSION</h3><p id="questText">Find the people who remember the blackout.</p><p id="routeText">CHOICES 0/3 · TRUST 0</p><div class="bar"><i id="questBar"></i></div></aside><div id="choiceModal"><div class="sheet"><small id="choiceEy">INTERACTION</small><h2 id="choiceTitle">...</h2><p id="choiceBody"></p><div id="choiceButtons"></div></div></div><canvas id="gl"></canvas><div id="grade"></div><div id="scan"></div><div id="fl"></div><div id="vig"></div><div id="red"></div><div id="grain"></div>
 <div class="hud">
  <div class="brand">VANTA CITY <i>// 404</i></div>
  <div class="who" id="who">ME · LOADING 0%</div>
@@ -393,9 +397,17 @@ eP(new THREE.BoxGeometry(.55,1,.28),eb,0,1.55,0);eP(new THREE.BoxGeometry(.17,1,
 var aL=eP(new THREE.BoxGeometry(.1,1.5,.1),eb,-.38,1.2,0),aR=eP(new THREE.BoxGeometry(.1,1.5,.1),eb,.38,1.2,0);
 var head=eP(new THREE.SphereGeometry(.2,10,8),eb,0,2.25,.02);head.scale.set(.9,1.3,.9);
 eP(new THREE.BoxGeometry(.2,.03,.03),eg,0,2.24,.19);
+var ec=new THREE.MeshStandardMaterial({color:0x08080c,roughness:.85,side:THREE.DoubleSide});
+eP(new THREE.ConeGeometry(.44,1.35,7,1,true),ec,0,.95,0);eP(new THREE.ConeGeometry(.3,.8,6,1,true),ec,.0,1.9,-.08);
+[-.09,.09].forEach(function(ex){var ey=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),eg);ey.position.set(ex,.06,.2);head.add(ey)});
+eP(new THREE.CylinderGeometry(.008,.008,1,4),eb,.12,2.75,0);eP(new THREE.SphereGeometry(.03,6,6),eg,.12,3.25,0);
+ent.scale.set(1,1.12,1);
 var eLight=new THREE.PointLight(0xff1030,0,9,2);eLight.position.set(0,2.2,.4);ent.add(eLight);
 scene.add(ent);
-var E={x:0,z:0,seen:false,t:0,dist:999};
+var E={x:0,z:0,seen:false,t:0,dist:999,hold:0,stare:false,revealed:false,slow:0};
+var MN=coarse?160:320,mp=new Float32Array(MN*3);for(var mi=0;mi<MN;mi++){mp[mi*3]=R(-22,22);mp[mi*3+1]=R(.3,9);mp[mi*3+2]=R(-22,22)}
+var mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));var motes=new THREE.Points(mg,new THREE.PointsMaterial({color:0xbfd8ff,size:.07,transparent:true,opacity:.35,depthWrite:false}));motes.frustumCulled=false;scene.add(motes);
+var talkHalo=new THREE.Mesh(planeG,haloMat('#9dff7a'));talkHalo.scale.set(1.3,1.3,1);talkHalo.visible=false;scene.add(talkHalo);
 
 // ---------- audio ----------
 var AC=null,master,rainG,statG,radioG,noiseBuf,beat=0,SND_ON=true,MASTER_VOL=.85,RAIN_VOL=.06*.05; // rain = 5% of the old level (very quiet)
@@ -459,12 +471,29 @@ var fear=0,nearNpc=99;
 var Story={stage:0,t:0,idleT:32,entCD:12,entCD2:8,npcCD:10,seenNpc:false,seenEnt:false,deaths:0,beaconSaid:false,holdSaid:false,hold2:false,m2:false,musicT:80,begun:false,wasMov:false,stopT:0,signMe:false,signT:0};
 
 // ---------- expanded six-route narrative ----------
-var routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,questActive=false,storyChoiceOpen=false;
+var SF={name:0,ally:0,cruel:0},routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,questActive=false,storyChoiceOpen=false;
 var questStations=[{x:bo(0)+30,z:bo(1)+30,name:'THE FLOODED ARCHIVE',body:'A maintenance terminal is blinking beneath a collapsed awning. Three names remain in its corrupted log.',choices:[['Restore the names','Recover the missing people’s identities.','truth'],['Erase the terminal','Stop the signal from tracking survivors.','control'],['Leave a handwritten note','Offer a quiet warning to whoever comes next.','mercy']]},{x:bo(3)+30,z:bo(1)+30,name:'THE SHELTER',body:'A survivor is hiding behind a shutter. They ask whether the Voice can be trusted.',choices:[['Tell them everything','Share the tapes and the danger.','truth'],['Promise protection','Stay with them and earn their trust.','trust'],['Keep moving','The city is too dangerous to linger.','control']]},{x:bo(2)+30,z:bo(3)+30,name:'THE SIGNAL ROOM',body:'The transmitter is not merely broadcasting. It is choosing who the city remembers.',choices:[['Break the relay','Destroy the mechanism before it can choose again.','mercy'],['Broadcast the truth','Expose the Voice to every remaining listener.','truth'],['Take control','Redirect the signal and decide who gets out.','control']]}];
-function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body;var wrap=$('choiceButtons');wrap.innerHTML='';st.choices.forEach(function(ch){var b=document.createElement('button');b.innerHTML=ch[0]+'<span>'+ch[1]+'</span>';b.onclick=function(){routeScores[ch[2]]++;if(ch[2]==='trust')routeScores.trust+=1;decisions++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The city remembers.','calm');updateQuestUI();};wrap.appendChild(b)});$('choiceModal').style.display='grid'}
+function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body+(st===questStations[1]&&SF.name?' “You restored the names,” they whisper. “He hates when people do that.”':'');var wrap=$('choiceButtons');wrap.innerHTML='';st.choices.forEach(function(ch){var b=document.createElement('button');b.innerHTML=ch[0]+'<span>'+ch[1]+'</span>';b.onclick=function(){routeScores[ch[2]]++;if(ch[2]==='trust')routeScores.trust+=1;decisions++;if(st===questStations[0]&&ch[2]==='truth')SF.name++;if(st===questStations[1]&&ch[2]==='trust')SF.ally++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The city remembers.','calm');updateQuestUI();};wrap.appendChild(b)});$('choiceModal').style.display='grid'}
+function dlg(ey,ti,bo,ch){storyChoiceOpen=true;state='dialog';talkHalo.visible=false;$('choiceEy').textContent=ey;$('choiceTitle').textContent=ti;$('choiceBody').textContent=bo;var w=$('choiceButtons');w.innerHTML='';ch.forEach(function(c){var b=document.createElement('button');b.innerHTML=c[0]+(c[1]?'<span>'+c[1]+'</span>':'');b.onclick=c[2];w.appendChild(b)});$('choiceModal').style.display='grid'}
+function dlgClose(){storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';updateQuestUI()}
+function fx(c){c.split(',').forEach(function(k){if(k==='lure')lure();else if(k==='stalk')stalk();else if(k==='calm')fear=0;else if(k==='slow')E.slow=1;else if(routeScores[k]!==undefined)routeScores[k]++;else SF[k]=(SF[k]||0)+1})}
+var TALK=[
+{w:'THE UMBRELLA WOMAN',t:'She counts under her breath. “Nine. I was nine. Do you know what comes after nine?”',c:[['Say “ten”','Finish the count.','control,cruel','Her smile cracks. “Then you have already agreed to him.”'],['“You were never a number.”','Give her back her name.','trust,ally','She lowers the umbrella. For one second she is a person again. “Marta,” she says. “It was Marta.”'],['Walk away','','','The counting resumes behind you. Eight. Nine. Nine. Nine.']]},
+{w:'THE CHILD AT THE KERB',t:'“Are you the new one? The Voice said someone new was coming. He said you would be easy.”',c:[['Take her hand','Stay with her a moment.','trust,ally','“It’s warm,” she says, amazed. “Nobody’s hand is warm here.”'],['Ask what the Voice looks like','','truth,name','“Like whoever is lost. Right now, he looks like you.”'],['Tell her to hide','Send her into the shelter.','mercy','She nods, and is gone before you finish blinking.']]},
+{w:'THE NIGHT OPERATOR',t:'A headset hangs from his neck. “Station is dead. I only keep the dial warm. Somebody has to.”',c:[['Ask who ran the station','','truth,name','“Same shoes as yours. Same wet hair. Ask the signs who wrote them.”'],['Ask for his frequency','Tune out the Voice.','control,slow','He writes a number on your palm. Static fills your ears, and the footsteps behind you slow.'],['Take his headset off','','mercy','He exhales for the first time in years, and sits down on the kerb.']]},
+{w:'THE MAN WHO CANNOT BLINK',t:'“It moves when you blink! I counted! It moves exactly when you blink!”',c:[['Calm him down','Breathe with him.','trust,calm','His eyes finally close. “Thank you. Keep yours open, always on it.”'],['Ask how to stop it','','truth','“Don’t look away. If you want it to stop, keep looking. It hates being looked at.”'],['Push him toward the road','Let it find him instead.','control,cruel,lure','He runs. Somewhere in the dark, something turns away from you and follows him.']]},
+{w:'THE WHISPERER',t:'Her lips barely move. “Don’t say his name. He only has the one, and it keeps him here.”',c:[['Ask for the name','','truth,name','“Not his. Yours. He took it first.”'],['Whisper back','Say nothing important.','trust','She smiles. “Good. Quiet is how you stay.”'],['Say it anyway','Say the name out loud.','control,stalk','The street goes still. A voice in your ear: “Who told you that?”']]},
+{w:'THE MAN IN SHADES',t:'“You turned around, didn’t you? Everyone does. Nobody likes what is standing there.”',c:[['“What is behind me?”','','stalk','“Wait. Count to five. Then you tell me.”'],['“Why are you still here?”','','mercy,ally','“Because someone should be.” He hands you half a cigarette, unlit.'],['Ignore him','','','“Sure,” he says. “Everyone does.”']]}];
+function talk(n){var s=TALK[NPCS.indexOf(n)%TALK.length],ey='VANTA CITY · '+s.w;n.talked=true;n.ry=Math.atan2(me.x-n.x,me.z-n.z);dlg(ey,s.w,s.t,s.c.map(function(c){return[c[0],c[1],function(){fx(c[2]);if(/trust|mercy|ally|calm/.test(c[2]))n.calm=true;dlg(ey,s.w,c[3],[['Continue','',dlgClose]])}]}))}
+function lure(){var b=NPCS.filter(function(n){return n.talked}).pop();if(b){E.x=b.x+3;E.z=b.z+3;E.hold=0}}
+function stalk(){sayN("It's right behind you.|Don't turn around.",'cold',function(){setTimeout(doStalk,900)})}
+function doStalk(){if(won||state==='over'||state==='dead')return;if(state!=='play'){setTimeout(doStalk,1500);return}
+ var bx=Math.sin(yaw),bz=Math.cos(yaw);for(var d=4.2;d<=9;d+=1.6){var px=me.x+bx*d,pz=me.z+bz*d,r=resolve(px,pz);if(Math.abs(r[0]-px)<.05&&Math.abs(r[1]-pz)<.05){E.x=px;E.z=pz;E.hold=10;E.stare=true;E.revealed=false;thump(.55);return}}}
+function reveal(){E.revealed=true;E.stare=false;E.hold=6;fear=1;$('fl').style.opacity=1;thump(.95);setTimeout(function(){thump(.8)},140);burst(160,.7,.5,'lowpass');say('IT WAS ALREADY LOOKING AT YOU',3200);flush();Story.lookT=(Story.lookT||0)+3;sayM("It wasn't behind me.|It was standing there.|Watching me.||Waiting for me to turn.",'tense')}
+function openFinal(){prog=0;dlg('THE LAST FREQUENCY','THE BEACON','The light hums. Something stands at the edge of it, as it has for years. Every road you took ends in this choice.',[['Cut the line','Follow the road your choices built.',function(){dlgClose();win(0)}],['Turn and face it','Look at what has been standing behind you.',function(){dlgClose();win((SF.name>=1&&(Story.lookT||0)>=5)?7:8)}],['Hold the light','Stay, and take its place.',function(){dlgClose();win(9)}]])}
 function updateQuestUI(){var done=Math.min(3,questStage);$('questTitle').textContent=questStage>=3?'THE SIGNAL ROOM':questStations[Math.min(questStage,2)].name;$('questText').textContent=questStage>=3?'The relay is waiting. Your decisions will shape the final transmission.':'Explore the city. Find the marked story sites and decide what to do.';$('routeText').textContent='DECISIONS '+decisions+'/3 · TRUST '+routeScores.trust;$('questBar').style.width=(done/3*100)+'%';}
 function storyEnding(){var s=routeScores; if(s.trust>=2&&s.mercy>=1)return 4;if(s.truth>=2&&s.trust>=1)return 5;if(s.control>=2)return 6;if(s.mercy>=2)return 3;if(s.truth>=2)return 2;return 1}
-function routeEndingText(n){return {1:['THE LOOP','You refused the city’s invitations. The Voice learns your silence and resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.']}[n]}
+function routeEndingText(n){return {1:['THE LOOP','You refused the city’s invitations. The Voice learns your silence and resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.'],7:['THE RELEASE','You turned around and said the name you were given. It stopped staring.'],8:['THE STARE','You faced it. It faced you. Neither of you blinked.'],9:['THE KEEPER','You took the light and held it. Someone else began to walk toward you.']}[n]}
 
 var D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
 
@@ -679,7 +708,7 @@ function npcUpdate(dt,fxv,fzv){
   if(!seen){ // they only move when you are not looking
    var rng=st>=1?46:15;
    if(d<rng){var ta=Math.atan2(dx,dz),df=ta-n.ry;df=Math.atan2(Math.sin(df),Math.cos(df));n.ry+=df*Math.min(1,dt*(.35+st*.12))}
-   if(st>=2&&d>5.2&&d<90){var sp=.28+(st-2)*.22;n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt}}
+   if(st>=2&&d>5.2&&d<90&&!n.calm){var sp=.28+(st-2)*.22;n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt}}
   if(d<.95){var pu=.95-d;me.x+=dx/d*pu;me.z+=dz/d*pu}
   n.g.visible=d<118||state==='ending';n.g.position.set(n.x,n.y,n.z);n.g.rotation.y=n.ry;n.g.rotation.z=RM?0:Math.sin(tm*.8+i)*.012;n.g.userData.hd.rotation.z=(seen&&d<14)?0:Math.sin(tm*.5+i)*.07;
   // first sighting
@@ -715,6 +744,7 @@ function storyTick(dt,fxv,fzv){
  // narrator, drifting from helpful to wrong
  Story.idleT-=dt;if(Story.idleT<=0&&canIdle(6)){Story.idleT=30+Math.random()*24;sayPool(IDLE[Math.min(3,Story.stage)])}
  Story.entCD-=dt;Story.entCD2-=dt;
+ Story.stalkT=(Story.stalkT===undefined?26:Story.stalkT)-dt;if(Story.stalkT<=0&&canIdle(2)&&!E.seen&&!won){Story.stalkT=55+Math.random()*40;stalk()}
  if(!E.seen&&E.dist<30&&Story.entCD<=0&&canIdle(2)){Story.entCD=32;sayPool(P_UNSEEN)}
  if(E.seen&&E.dist<44&&canIdle(1)){
   if(!Story.seenEnt){Story.seenEnt=true;Story.entCD2=18;sayM("It stops when I look at it.||He never told me that.",'tense')}
@@ -785,12 +815,12 @@ function endUpdate(dt){
   camera.position.set(END.px-fx*11*e,1.7+3.4*e,END.pz-fz*11*e);
   dummyCam.position.copy(camera.position);dummyCam.lookAt(END.px,1.45,END.pz);qb.copy(dummyCam.quaternion);camera.quaternion.copy(END.q0).slerp(qb,e);
   meFig.visible=c>.02;meFig.position.set(END.px,0,END.pz);meFig.rotation.y=Math.atan2(fx,fz)}}
-var ENDS={1:{a:'404',b:'THE LOOP',c:'#ff5c61',btn:'TRY AGAIN',home:false,t3:'You walked past every chance to change the signal. The city begins again.',t4:'Somewhere, a familiar voice welcomes you.'},2:{a:'404',b:'THE WITNESS',c:'#f1e6d6',btn:'TRY AGAIN',home:false,t3:'The truth escaped into the rain. It was not a rescue—but it could no longer be hidden.',t4:'The city heard you.'},3:{a:'404',b:'ASHES OF MERCY',c:'#9dff7a',btn:'TRY AGAIN',home:false,t3:'You destroyed the relay. No more voices are trapped inside its light.',t4:'Silence, at last.'},4:{a:'200',b:'THE HUMAN ROUTE',c:'#9dff7a',btn:'GO HOME',home:true,t3:'You chose people over the signal. Together, you found a route beyond the city.',t4:'You are not alone.'},5:{a:'200',b:'THE OPEN FREQUENCY',c:'#27e1ff',btn:'GO HOME',home:true,t3:'You made the city hear the truth. The survivors answer one another, not the tower.',t4:'The signal belongs to everyone.'},6:{a:'404',b:'THE NEW OPERATOR',c:'#a96bff',btn:'TRY AGAIN',home:false,t3:'You took the control room. The city obeys. A new voice comes through—and it is yours.',t4:'A power is only a choice, repeated.'}};
+var ENDS={1:{a:'404',b:'THE LOOP',c:'#ff5c61',btn:'TRY AGAIN',home:false,t3:'You walked past every chance to change the signal. The city begins again.',t4:'Somewhere, a familiar voice welcomes you.'},2:{a:'404',b:'THE WITNESS',c:'#f1e6d6',btn:'TRY AGAIN',home:false,t3:'The truth escaped into the rain. It was not a rescue—but it could no longer be hidden.',t4:'The city heard you.'},3:{a:'404',b:'ASHES OF MERCY',c:'#9dff7a',btn:'TRY AGAIN',home:false,t3:'You destroyed the relay. No more voices are trapped inside its light.',t4:'Silence, at last.'},4:{a:'200',b:'THE HUMAN ROUTE',c:'#9dff7a',btn:'GO HOME',home:true,t3:'You chose people over the signal. Together, you found a route beyond the city.',t4:'You are not alone.'},5:{a:'200',b:'THE OPEN FREQUENCY',c:'#27e1ff',btn:'GO HOME',home:true,t3:'You made the city hear the truth. The survivors answer one another, not the tower.',t4:'The signal belongs to everyone.'},7:{a:'200',b:'THE RELEASE',c:'#9dff7a',btn:'GO HOME',home:true,t3:'It had waited only for someone to say its name. It lowered its head, and the station went off the air.',t4:'The way home was always open.'},8:{a:'404',b:'THE STARE',c:'#ff5c61',btn:'TRY AGAIN',home:false,t3:'You looked at it. It looked back. The city held still, and so did you.',t4:'Someone is always being watched.'},9:{a:'404',b:'THE KEEPER',c:'#a96bff',btn:'TRY AGAIN',home:false,t3:'You held the light. Out in the rain, a stranger turns toward it and starts to walk.',t4:'Hello. Can you hear me?'},6:{a:'404',b:'THE NEW OPERATOR',c:'#a96bff',btn:'TRY AGAIN',home:false,t3:'You took the control room. The city obeys. A new voice comes through—and it is yours.',t4:'A power is only a choice, repeated.'}};
 var endHome=false;
 function showEnding(n){var e=ENDS[n],seen={};try{seen=JSON.parse(localStorage.getItem('vanta_endings')||'{}')||{}}catch(_){seen={}}
  seen[n]=1;try{localStorage.setItem('vanta_endings',JSON.stringify(seen))}catch(_){}
  var cnt=0;for(var k in seen)if(seen[k])cnt++;
- $('e0').textContent='ENDING '+n+'/6';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/6';
+ $('e0').textContent='ENDING '+n+'/9';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/9';
  $('e2').style.color=e.c;tessE.col=e.c;endHome=e.home;fadeEnd(n)}
 function fadeEnd(n){var el=$('endc');endShown=true;el.style.display='flex';setTimeout(function(){el.style.opacity=1},30);
  [['e0',1000],['e1',2600],['e2',4200],['e3',7000],['e4',10600],['e5',13400],['e6',14200]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
@@ -816,7 +846,7 @@ function runGoodEnding(){
  sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
  sayM("You can't move while I look at you.||Can you?",'cold');
  sayR("Go home.|The way is open.|Don't turn around.||Go.",'tender',function(){showEnding(3)})}
-function win(){var good=tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2&&questStage>=3;var finalRoute=storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
+function win(fin){var good=fin===7||(!fin&&tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2&&questStage>=3);var finalRoute=fin||storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
  elMt.textContent=good?'ROUTE HOME FOUND':'TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
  var wc=good?0x9dff7a:0xbfefff;bcoreMat.color.set(wc);beamMat.color.set(wc);bLight.color.set(wc);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
  elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(function(){runRouteEnding(finalRoute)},900)}
@@ -847,7 +877,7 @@ function update(dt){
  var pul=.75+.25*Math.sin(tm*3);if(!won)bcoreMat.color.setRGB(1*pul,.18*pul,.37*pul);ring.rotation.z+=dt*1.4;ring.position.y=4+Math.sin(tm*1.6)*.6;bLight.intensity=won?2:2.5+Math.sin(tm*3)*1;beamMat.opacity=won?.1:.2+.06*Math.sin(tm*2.3);
  tapes.forEach(function(t){if(t.got)return;t.g.rotation.y+=dt*1.5;t.g.position.y=1.3+Math.sin(tm*2+t.x)*.15;t.halo.quaternion.copy(camera.quaternion)});
  // rain
- var px0=me.x,pz0=me.z;for(i=0;i<RN;i++){var k3=i*3,y=rl[k3+1]-dt*24;if(y<0){y+=20;rl[k3]=R(-24,24);rl[k3+2]=R(-24,24)}rl[k3+1]=y;var wx=px0+rl[k3],wz=pz0+rl[k3+2],o=i*6;rp[o]=wx;rp[o+1]=y;rp[o+2]=wz;rp[o+3]=wx-.08;rp[o+4]=y+.7;rp[o+5]=wz}rg.attributes.position.needsUpdate=true;
+ var px0=me.x,pz0=me.z;for(i=0;i<RN;i++){var k3=i*3,y=rl[k3+1]-dt*24;if(y<0){y+=20;rl[k3]=R(-24,24);rl[k3+2]=R(-24,24)}rl[k3+1]=y;var wx=px0+rl[k3],wz=pz0+rl[k3+2],o=i*6;rp[o]=wx;rp[o+1]=y;rp[o+2]=wz;rp[o+3]=wx-.08;rp[o+4]=y+.7;rp[o+5]=wz}rg.attributes.position.needsUpdate=true;motes.position.set(me.x,Math.sin(tm*.3)*.5,me.z);motes.rotation.y=tm*.02;var flE=$('fl');flE.style.opacity=Math.max(0,(+flE.style.opacity||0)-dt*1.4);
  if(state==='menu'){camera.position.set(me.x,1.7,me.z);yaw=-2.0+Math.sin(tm*.2)*.15;camera.rotation.set(0,yaw,0);return afterUpdate(dt)}
  if(state==='over')return afterUpdate(dt);
  if(state==='dead'){deadT+=dt;if(deadT>7.5)respawn();return afterUpdate(dt)}
@@ -869,12 +899,12 @@ function update(dt){
  // interact
  var bdist=Math.hypot(me.x-bcx,me.z-bcz),near=null,nd=3.2; if(state==='dialog'){actEdge=false;return afterUpdate(dt)}
  for(i=0;i<tapes.length;i++){var tp=tapes[i];if(tp.got)continue;var dd=Math.hypot(me.x-tp.x,me.z-tp.z);if(dd<nd){nd=dd;near=tp}}
- var msg='';
+ var msg='',npcNear=null,nnd=3.4;for(i=0;i<NPCS.length;i++){var nq=NPCS[i];if(!nq.talked&&!nq.me&&nq.d<nnd){nnd=nq.d;npcNear=nq}}talkHalo.visible=!!npcNear;if(npcNear){talkHalo.position.set(npcNear.x,2.4,npcNear.z);talkHalo.quaternion.copy(camera.quaternion)}
  if(!won&&bdist<5.5){msg=questStage>=3?'HOLD E · FINAL TRANSMISSION':'HOLD E · RECOVER SIGNAL';
-  if(act){prog+=dt/(5-tapeCount*.8);if(prog>=1){prog=1;win()}}else prog=Math.max(0,prog-dt*.6)}
- else{prog=Math.max(0,prog-dt*.8);if(near)msg='E · TAKE TAPE'}
+  if(act){prog+=dt/(5-tapeCount*.8);if(prog>=1){prog=1;if(questStage>=3)openFinal();else win()}}else prog=Math.max(0,prog-dt*.6)}
+ else{prog=Math.max(0,prog-dt*.8);if(near)msg='E · TAKE TAPE';else if(npcNear)msg='E · TALK';else if(questStage<3&&Math.hypot(me.x-questStations[questStage].x,me.z-questStations[questStage].z)<5)msg='E · INVESTIGATE'}
  if(near&&actEdge){near.got=true;near.g.visible=false;near.halo.visible=false;tapeCount++;elTapes.textContent='TAPES '+tapeCount+'/3';say('TAPE '+tapeCount+'/3 — IT WHISPERS YOUR NAME',2600);burst(2400,.3,.25,'highpass');onTape(tapeCount)}
- else if(actEdge&&!near){var qst=null;for(var qi=0;qi<questStations.length;qi++){var qs=questStations[qi];if(qi===questStage&&Math.hypot(me.x-qs.x,me.z-qs.z)<5){qst=qs;break}}if(qst){openChoice(qst)}else{for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}}
+ else if(actEdge&&!near){var qst=null;for(var qi=0;qi<questStations.length;qi++){var qs=questStations[qi];if(qi===questStage&&Math.hypot(me.x-qs.x,me.z-qs.z)<5){qst=qs;break}}if(qst){openChoice(qst)}else if(npcNear){talk(npcNear)}else{for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}}
  actEdge=false;
  elPrompt.textContent=msg;elPrompt.style.opacity=msg?.9:0;elProg.style.opacity=prog>0?1:0;elProg.firstChild.style.width=(prog*100)+'%';
  // entity
@@ -882,19 +912,21 @@ function update(dt){
   var dx=me.x-E.x,dz=me.z-E.z,dist=Math.hypot(dx,dz)||.01;E.dist=dist;
   var dotv=(-dx*fxv-dz*fzv)/dist;
   var seen=dist<80&&dotv>.52&&!occluded(me.x,me.z,E.x,E.z);E.seen=seen;
-  if(!seen){var base=2.5-tapeCount*.28+(prog>0?1.2:0);if(dist>85)base*=2.4;E.x+=dx/dist*base*dt;E.z+=dz/dist*base*dt}
+  if(E.hold>0){E.hold-=dt;if(E.hold<=0)E.stare=false}
+  if(seen&&E.stare&&!E.revealed&&dist<16)reveal();
+  if(!seen&&!(E.hold>0)){var base=(2.5-tapeCount*.28+(prog>0?1.2:0))*(E.slow?.75:1);if(dist>85)base*=2.4;E.x+=dx/dist*base*dt;E.z+=dz/dist*base*dt}
   ent.position.set(E.x,0,E.z);ent.rotation.y=Math.atan2(dx,dz);
   var vis=!seen||RM||Math.random()>.06;ent.visible=vis;
-  ent.rotation.z=seen?(RM?0:(Math.random()-.5)*.08):Math.sin(tm*1.7)*.03;head.rotation.z=seen?(RM?0:(Math.random()-.5)*.6):Math.sin(tm*.9)*.15;
+  ent.rotation.z=seen?(RM?0:(Math.random()-.5)*.08):Math.sin(tm*1.7)*.03;head.rotation.z=(E.hold>0&&seen)?.32:seen?(RM?0:(Math.random()-.5)*.6):Math.sin(tm*.9)*.15;
   aL.rotation.z=.08+Math.sin(tm*2)*.05;aR.rotation.z=-.08-Math.sin(tm*2.2)*.05;
-  eLight.intensity=seen&&dist<30?(.9+.5*Math.sin(tm*14)*Math.sin(tm*5.3)):0;
+  eLight.intensity=(seen&&dist<30)||(E.hold>0&&seen)?(.9+.5*Math.sin(tm*14)*Math.sin(tm*5.3)):0;
   if(dist<1.6)die();
  }else E.dist=999;
  npcUpdate(dt,fxv,fzv);storyTick(dt,fxv,fzv);
  afterUpdate(dt)}
 function afterUpdate(dt){
  var danger=won?0:Math.max(0,Math.min(1,1-E.dist/34))*(E.seen?1:.7);
- elRed.style.opacity=danger*.9;canvas.style.transform=(!RM&&danger>.55)?'translate('+((Math.random()-.5)*danger*5).toFixed(1)+'px,'+((Math.random()-.5)*danger*3).toFixed(1)+'px)':'';
+ elRed.style.opacity=danger*.9;$('scan').style.opacity=RM?.03:.05+danger*.2;canvas.style.transform=(!RM&&danger>.55)?'translate('+((Math.random()-.5)*danger*5).toFixed(1)+'px,'+((Math.random()-.5)*danger*3).toFixed(1)+'px)':'';
  if(AC&&state!=='menu'){statG.gain.value=danger*.18;rainG.gain.value=RAIN_VOL;beat-=dt;if(danger>.05&&beat<=0){beat=1.05-danger*.7;thump(.55+danger*.5);setTimeout(function(){thump(.35+danger*.4)},150)}}
  hudT-=dt;if(hudT<=0){hudT=.1;var dx=bcx-me.x,dz=bcz-me.z,d=Math.round(Math.hypot(dx,dz));elDist.textContent=won?'SIGNAL RESTORED':'SIGNAL '+d+' M';whoTick(d);
   var fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),rel=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz);elArr.style.transform='rotate('+rel+'rad)';elArr.style.opacity=won?0:1}

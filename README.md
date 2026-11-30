@@ -26,3 +26,10 @@ Controls: WASD/arrows, SHIFT run, mouse or drag to look, E take tape / hold E at
 
 A rotating 4D tesseract (hypercube) illusion plays behind the start screen and every ending. Found endings are remembered in localStorage.
 Preview an ending: `404.html?ending=1`, `?ending=2` or `?ending=3`.
+
+## v2 additions
+- **It's behind you — and it's staring.** Every ~1 min (first at ~26s) the Voice warns "It's right behind you." The entity then appears standing ~4 m behind you, frozen. Turn around and it was already looking at you (head tilted, eyes lit, red flash, "IT WAS ALREADY LOOKING AT YOU").
+- **NPC interactions:** walk up to a person → `E · TALK`. 6 characters, 3 choices each, with consequences (befriend, learn the operator's name, slow the entity, sacrifice an NPC as a lure, provoke a stalk).
+- **Branching story:** story-site choices + NPC choices feed `mercy / truth / control / trust` and hidden flags (`name`, `ally`, `cruel`). At the beacon, a final decision: Cut the line / Turn and face it / Hold the light.
+- **9 endings** (3 new: THE RELEASE, THE STARE, THE KEEPER). Release needs the operator's name + enough time spent looking at it.
+- **Visuals:** upgraded entity (coat, antenna, glowing eyes), drifting dust motes, colour grade, scanlines that intensify with fear, NPC "talk" marker.
