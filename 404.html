@@ -80,6 +80,10 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:satura
 #storyPanel .ey{font:10px ui-monospace,monospace;letter-spacing:.25em;color:#82dfff}#storyPanel h3{margin:5px 0;font-size:15px;font-weight:650}#storyPanel p{margin:5px 0;font-size:12px;line-height:1.5;color:#c6d5e7}#storyPanel .bar{height:2px;background:#ffffff20;margin-top:8px}#storyPanel .bar i{display:block;width:0;height:2px;background:#7ad7ff;transition:width .25s}#storyPanel #questText{font-size:11px;color:#fff}
 #choiceModal{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(2,4,10,.76);backdrop-filter:blur(8px);padding:20px;pointer-events:auto}#choiceModal .sheet{width:min(560px,94vw);padding:22px;border:1px solid #8bdfff44;border-radius:16px;background:linear-gradient(145deg,#101c2b,#1c1020);box-shadow:0 20px 60px #000b;color:#edf5ff;font-family:system-ui,sans-serif}#choiceModal small{font:10px ui-monospace;letter-spacing:.3em;color:#81dfff}#choiceModal h2{font-size:22px;margin:8px 0}#choiceModal p{font-size:14px;line-height:1.65;color:#c9d7e8}#choiceModal button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border-radius:10px;border:1px solid #82dfff55;background:#ffffff08;color:#fff;font-size:14px;pointer-events:auto}#choiceModal button:active{background:#77cfff30}#choiceModal button span{display:block;font-size:11px;color:#a5bfd7;margin-top:4px}
 @media(max-width:520px){#storyPanel{top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(300px,84vw);padding:9px 11px}#storyPanel h3{font-size:13px}#storyPanel p{font-size:11px}}
+
+/* reliable mobile start hit-target */
+#start{pointer-events:auto;z-index:8;cursor:pointer;touch-action:manipulation}
+#start b,#start span,#start em{pointer-events:auto}
 </style></head><body>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#12090c;color:#f1e6d6;font:15px/1.6 ui-monospace,monospace;text-align:center;padding:24px;z-index:20">404 &mdash; this page doesn&rsquo;t exist.<br>Enable JavaScript to see the lost signal, or <a href="/" style="color:#ff5c61">go home</a>.</div></noscript>
 <nav class="esc" aria-label="Page not found"><div class="why"><b>404 &middot; PAGE NOT FOUND.</b> Nothing lives at <span id="miss">this address</span>. It may have moved, or the link is wrong. The game below is just the scenery.</div><a class="pri" href="/" id="homeL">&#8962; HOME</a><button id="backB" type="button">&larr; BACK</button></nav>
@@ -434,7 +438,7 @@ var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
 function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.opacity=0;$('illS').style.opacity=0;say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
-placeEntity();
+placeEntity();\n$('start').addEventListener('click',function(e){e.preventDefault();beginGame()});$('start').addEventListener('pointerdown',function(e){e.preventDefault();beginGame()});
 
 // ---------- collision ----------
 var RAD=.55;
