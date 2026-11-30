@@ -20,9 +20,9 @@ jobs:
           test -f "$ZIP" || { echo "ZIP missing"; exit 1; }
           mkdir -p /tmp/claude-build
           unzip -q "$ZIP" -d /tmp/claude-build
-          ROOT="$(find /tmp/claude-build -type f -name index.html -printf '%h\n' | head -n1)"
-          test -n "$ROOT" || { echo "No index.html found in ZIP"; exit 1; }
-          cp "$ROOT/index.html" ./index.html
+          ROOT="$(find /tmp/claude-build -type f \( -name index.html -o -name 404.html \) -printf '%h\n' | head -n1)"
+          test -n "$ROOT" || { echo "No HTML entry point found in ZIP"; exit 1; }
+          if [ -f "$ROOT/index.html" ]; then cp "$ROOT/index.html" ./index.html; fi
           if [ -f "$ROOT/404.html" ]; then cp "$ROOT/404.html" ./404.html; fi
           if [ -f "$ROOT/vercel.json" ]; then cp "$ROOT/vercel.json" ./vercel.json; fi
           if [ -f "$ROOT/.nojekyll" ]; then cp "$ROOT/.nojekyll" ./.nojekyll; fi
