@@ -18,3 +18,11 @@ A custom 404 page. Normal pages on your site are untouched; only missing URLs la
 - NPCs: anime-style faces (big eyes, some blank-eyed, shades, masks) with GTA-style street outfits (hoodies, jackets, skirts, caps, sneakers) and varied hair.
 
 Controls: WASD/arrows, SHIFT run, mouse or drag to look, E take tape / hold E at the pylon, V voice, M mute.
+
+## Endings (ENDING n/3)
+1. **ME NOT FOUND** — hold the signal without meeting the conditions below. You become one of the NPCs.
+2. **THE LOOP** — get caught 4 times. Black screen, the road resets.
+3. **SIGNAL HOME (200)** — collect all 3 tapes, keep the entity in view for ~8+ seconds in total, then hold the signal. You're safe; the button goes to `/`.
+
+A rotating 4D tesseract (hypercube) illusion plays behind the start screen and every ending. Found endings are remembered in localStorage.
+Preview an ending: `404.html?ending=1`, `?ending=2` or `?ending=3`.

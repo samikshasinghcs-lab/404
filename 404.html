@@ -49,7 +49,15 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #start em{display:block;margin-top:14px;font-style:normal;font-size:9px;letter-spacing:.3em;color:#8fa0b8;opacity:.85}
 #dead{transition:opacity 2.2s}
 #endc{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;transition:opacity 3s;z-index:6;text-align:center;padding:30px}
-#endc>*{opacity:0;transition:opacity 2s;margin:0}
+#endc>*:not(canvas){opacity:0;transition:opacity 2s;margin:0;position:relative;z-index:1}
+#illE{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+#illS{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(78vw,380px);height:min(78vw,380px);pointer-events:none;opacity:.55;transition:opacity .8s}
+#bh{display:block;margin-top:18px;font-style:normal;font-size:12px;letter-spacing:.5em;color:#ff5c61;opacity:0;animation:bhin 3s 2.4s forwards,pl 2.2s 5.4s infinite;text-shadow:0 0 12px #ff5c61aa}
+@keyframes bhin{to{opacity:1}}
+body.rm #bh{animation:none;opacity:1}@media (prefers-reduced-motion:reduce){#bh{animation:none;opacity:1}}
+#e0{font:700 clamp(13px,3.8vw,19px) ui-monospace,monospace;letter-spacing:.45em;color:#ff5c61}
+#e6{font:10px ui-monospace,monospace;letter-spacing:.3em;color:#8d8479}
+#e3{color:#d9ccba!important;line-height:1.6}#e4{color:#9b8f80!important}
 #e1{font:700 clamp(40px,12vw,84px)/1 ui-monospace,monospace;letter-spacing:.2em;color:#fff;text-shadow:0 0 26px #ff4d79}
 #e2{font-size:clamp(14px,4vw,22px);letter-spacing:.45em;color:#ff4d79}
 #e3,#e4{font:italic clamp(12px,3.4vw,16px) Georgia,serif;color:#8fa0b8;letter-spacing:.05em;max-width:80vw}
@@ -82,9 +90,10 @@ body.rm #grain{animation:none}body.rm #start b,body.rm #start span,body.rm #sub.
  <div class="pad"><button class="ctl blank"></button><button class="ctl" data-key="up">▲</button><button class="ctl blank"></button><button class="ctl" data-key="left">◀</button><button class="ctl" data-key="down">▼</button><button class="ctl" data-key="right">▶</button></div>
  <button class="act" id="act">HOLD<br>E</button>
 </div>
-<div id="start"><b>404</b><span>TAP TO ENTER</span><em>HEADPHONES · SOUND ON · NARRATED</em></div>
+<canvas id="illS" width="380" height="380"></canvas>
+<div id="start"><b>404</b><span>TAP TO ENTER</span><u id="bh" style="text-decoration:none">IT'S BEHIND YOU</u><em>HEADPHONES · SOUND ON · NARRATED</em></div>
 <div id="sub"><b id="subw"></b><span id="subt"></span></div>
-<div id="endc"><b id="e1">404</b><span id="e2">ME NOT FOUND</span><small id="e3">someone is always looking at the thing that is missing.</small><small id="e4">refresh… refresh… refresh…</small><button id="e5">LOAD AGAIN</button></div>
+<div id="endc"><canvas id="illE"></canvas><small id="e0">ENDING 1/3</small><b id="e1">404</b><span id="e2">ME NOT FOUND</span><small id="e3"></small><small id="e4"></small><button id="e5" type="button">LOAD AGAIN</button><small id="e6"></small></div>
 <div id="dead"></div><div id="fatal"></div>
 <script>
 (function(){
@@ -416,7 +425,7 @@ canvas.addEventListener('pointermove',function(e){var locked=document.pointerLoc
 var toastT=0;function say(s,ms){var t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(function(){t.style.opacity=0},ms||2200)}
 var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
-function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.opacity=0;if(coarse)say('DRAG TO LOOK',3000);beginStory()}
+function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.opacity=0;$('illS').style.opacity=0;say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
 function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
 placeEntity();
 
@@ -676,7 +685,7 @@ function onTape(n){
 
 // ---------- per-frame story / fear ----------
 function storyTick(dt,fxv,fzv){
- Story.t+=dt;Story.stage=tapeCount;Story.npcCD-=dt;
+ Story.t+=dt;Story.stage=tapeCount;if(E.seen&&E.dist<60)Story.lookT=(Story.lookT||0)+dt;Story.npcCD-=dt;
  var spd=Math.hypot(me.vx,me.vz),mov=spd>.8;
  // unseen footsteps that are not yours
  if(Story.wasMov&&!mov){Story.stopT=0;if(fear>.1&&Math.random()<.45+fear*.3)setTimeout(function(){if(state==='play')echoStep()},700+Math.random()*500)}
@@ -719,11 +728,31 @@ function beginStory(){if(Story.begun)return;Story.begun=true;
  if(hasTTS&&!SLOT.length){var vt=0,vi=setInterval(function(){if(pickVoices()||++vt>20)clearInterval(vi)},400)}
  setTimeout(runIntro,1700)}
 
+// ---------- 4D illusion: a rotating tesseract (hypercube) ----------
+function Tess(cv_,col){var V=[],Ed=[],i,j;this.col=col;
+ for(i=0;i<16;i++)V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
+ for(i=0;i<16;i++)for(j=i+1;j<16;j++){var d=i^j;if(d&&!(d&(d-1)))Ed.push([i,j])}
+ var cx=cv_.getContext('2d'),t=0,self=this;
+ function rot(p,a,b,an){var c=Math.cos(an),s2=Math.sin(an),x=p[a],y=p[b];p[a]=x*c-y*s2;p[b]=x*s2+y*c}
+ this.draw=function(dt){var w=cv_.clientWidth|0,h=cv_.clientHeight|0,dp=Math.min(window.devicePixelRatio||1,2);if(!w||!h)return;
+  if(cv_.width!==((w*dp)|0)||cv_.height!==((h*dp)|0)){cv_.width=(w*dp)|0;cv_.height=(h*dp)|0}
+  t+=dt*(RM?.2:1);cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,w,h);
+  var P=V.map(function(v){var p=v.slice();rot(p,0,3,t*.55);rot(p,1,3,t*.31);rot(p,2,3,t*.23);rot(p,0,2,t*.17);
+   var k=1/(2.6-p[3]);var x=p[0]*k,y=p[1]*k,z=p[2]*k,k2=1/(2.8-z*1.1),sc=Math.min(w,h)*.62;
+   return{x:w/2+x*k2*sc,y:h/2+y*k2*sc,d:(p[3]+1)/2,z:z}});
+  cx.lineCap='round';cx.shadowColor=self.col;cx.shadowBlur=10;
+  Ed.forEach(function(e){var a=P[e[0]],b=P[e[1]],m=(a.d+b.d)/2;cx.globalAlpha=.25+.75*m;cx.strokeStyle=self.col;cx.lineWidth=1+1.6*m;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()});
+  cx.globalAlpha=1;cx.fillStyle='#f1e6d6';P.forEach(function(p){cx.beginPath();cx.arc(p.x,p.y,1.4+2*p.d,0,6.3);cx.fill()})}}
+var tessS=new Tess($('illS'),'#ff5c61'),tessE=new Tess($('illE'),'#ff5c61'),endShown=false,tl=performance.now();
+(function tick(n){requestAnimationFrame(tick);var dt=Math.min(.05,(n-tl)/1000);tl=n;
+ try{if(endShown)tessE.draw(dt);else if(!started)tessS.draw(dt)}catch(e){}})(tl);
+
 // ---------- the ending: you become one of them ----------
-var END={t:0,yaw:0,pitch:0,px:0,pz:0,ring:false,cam:0,camOn:false,q0:null};
+var END={good:false,t:0,yaw:0,pitch:0,px:0,pz:0,ring:false,cam:0,camOn:false,q0:null};
 var dummyCam=new THREE.PerspectiveCamera(),qb=new THREE.Quaternion();
 function endUpdate(dt){
- END.t+=dt;var fx=-Math.sin(END.yaw),fz=-Math.cos(END.yaw);
+ END.t+=dt;if(END.good){ent.visible=false;camera.position.set(END.px,1.7,END.pz);camera.rotation.set(END.pitch,END.yaw,0);return}
+ var fx=-Math.sin(END.yaw),fz=-Math.cos(END.yaw);
  var tx=END.px+fx*3.6,tz=END.pz+fz*3.6,k=Math.min(1,dt*.5);E.x+=(tx-E.x)*k;E.z+=(tz-E.z)*k;E.dist=999;E.seen=false;
  ent.visible=true;ent.position.set(E.x,0,E.z);ent.rotation.y=Math.atan2(END.px-E.x,END.pz-E.z);ent.rotation.z=0;head.rotation.z=Math.sin(tm*.9)*.1;
  for(var i=0;i<NPCS.length;i++){var n=NPCS[i],a=i/NPCS.length*PI*2+.4,r=8+(i%3)*1.9,gx=END.px+Math.cos(a)*r,gz=END.pz+Math.sin(a)*r,dd=Math.hypot(gx-n.x,gz-n.z);
@@ -735,10 +764,26 @@ function endUpdate(dt){
   camera.position.set(END.px-fx*11*e,1.7+3.4*e,END.pz-fz*11*e);
   dummyCam.position.copy(camera.position);dummyCam.lookAt(END.px,1.45,END.pz);qb.copy(dummyCam.quaternion);camera.quaternion.copy(END.q0).slerp(qb,e);
   meFig.visible=c>.02;meFig.position.set(END.px,0,END.pz);meFig.rotation.y=Math.atan2(fx,fz)}}
-function fadeEnd(){var el=$('endc');el.style.display='flex';setTimeout(function(){el.style.opacity=1},30);
- [['e1',2600],['e2',4200],['e3',7600],['e4',10200],['e5',13600]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
- setTimeout(function(){sayN("Hello.||Can you hear me?",'calm')},6200)}
-$('e5').addEventListener('click',function(){location.reload()});
+var ENDS={
+ 1:{a:'404',b:'ME NOT FOUND',c:'#ff5c61',btn:'LOAD AGAIN',home:false,
+  t3:"You reached the signal and held on. The door opened, and the city kept you. Someone has to stand here and be looked at. Now that someone is you.",
+  t4:"someone is always looking at the thing that is missing."},
+ 2:{a:'404',b:'THE LOOP',c:'#f1e6d6',btn:'TRY AGAIN',home:false,
+  t3:"It was patient. Every time you turned around it was a little closer. The road starts over, and you never remember walking it.",
+  t4:"refresh… refresh… refresh…"},
+ 3:{a:'200',b:'SIGNAL HOME',c:'#9dff7a',btn:'GO HOME',home:true,
+  t3:"You looked it in the face, and it could not move. You carried all three tapes to the light. The signal found a working route. You are safe, and you are home.",
+  t4:"page found."}};
+var endHome=false;
+function showEnding(n){var e=ENDS[n],seen={};try{seen=JSON.parse(localStorage.getItem('vanta_endings')||'{}')||{}}catch(_){seen={}}
+ seen[n]=1;try{localStorage.setItem('vanta_endings',JSON.stringify(seen))}catch(_){}
+ var cnt=0;for(var k in seen)if(seen[k])cnt++;
+ $('e0').textContent='ENDING '+n+'/3';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/3';
+ $('e2').style.color=e.c;tessE.col=e.c;endHome=e.home;fadeEnd(n)}
+function fadeEnd(n){var el=$('endc');endShown=true;el.style.display='flex';setTimeout(function(){el.style.opacity=1},30);
+ [['e0',1000],['e1',2600],['e2',4200],['e3',7000],['e4',10600],['e5',13400],['e6',14200]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
+ if(n===1)setTimeout(function(){sayN("Hello.||Can you hear me?",'calm')},6200)}
+$('e5').addEventListener('click',function(){if(endHome)location.href='/';else location.reload()});
 function runEnding(){
  sayN("The signal is recovered.|Well done.||Truly.|Well done.",'warm');
  sayN("Do you hear that?|That is the sound of a door.|Opening.",'calm');
@@ -750,11 +795,16 @@ function runEnding(){
  sayR("I held the light.|I held it, and held it.|Nobody came.",'sorrow');
  sayR("The signs were mine.|The tapes were mine.|I tried to tell you.||I tried to tell me.",'break');
  sayR("Someone has to stay.|Someone has to say hello.",'tender');
- sayR("It doesn't hurt.|You only get used to being looked at.",'tender',fadeEnd)}
-function win(){won=true;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
- elMt.textContent='TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
- bcoreMat.color.set(0xbfefff);beamMat.color.set(0xbfefff);bLight.color.set(0xbfefff);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
- elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(runEnding,900)}
+ sayR("It doesn't hurt.|You only get used to being looked at.",'tender',function(){showEnding(1)})}
+function runGoodEnding(){
+ sayN("Stop.|You are looking at it.||Please stop looking.",'tense');
+ sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
+ sayM("You can't move while I look at you.||Can you?",'cold');
+ sayR("Go home.|The way is open.|Don't turn around.||Go.",'tender',function(){showEnding(3)})}
+function win(){var good=tapeCount>=3&&Story.lookT>=8;won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
+ elMt.textContent=good?'ROUTE HOME FOUND':'TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
+ var wc=good?0x9dff7a:0xbfefff;bcoreMat.color.set(wc);beamMat.color.set(wc);bLight.color.set(wc);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
+ elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(good?runGoodEnding:runEnding,900)}
 
 
 // ---------- game logic ----------
@@ -765,7 +815,8 @@ function die(){state='dead';deadT=0;Story.deaths++;E.dist=999;E.seen=false;flush
   if(d===1)sayN("Shh.|It's all right.|Start again.|It is kinder the second time.",'tender');
   else if(d===2)sayN("You keep stopping to look.|I told you not to.|Why would you not listen to me?",'cold');
   else if(d===3)sayN("I'm not angry.||I'm only patient.|I can be patient forever.",'cold');
-  else sayN("Again.",'flat')},1200)}
+  else sayN("Again.",'flat')},1200);
+ if(d>=4)setTimeout(function(){if(state==='dead'){state='over';showEnding(2)}},4600)}
 function respawn(){me.x=SX;me.z=SZ;me.vx=me.vz=0;yaw=-2.0;pitch=0;prog=0;placeEntity();elDead.style.opacity=0;state='play'}
 
 function update(dt){
@@ -783,6 +834,7 @@ function update(dt){
  // rain
  var px0=me.x,pz0=me.z;for(i=0;i<RN;i++){var k3=i*3,y=rl[k3+1]-dt*24;if(y<0){y+=20;rl[k3]=R(-24,24);rl[k3+2]=R(-24,24)}rl[k3+1]=y;var wx=px0+rl[k3],wz=pz0+rl[k3+2],o=i*6;rp[o]=wx;rp[o+1]=y;rp[o+2]=wz;rp[o+3]=wx-.08;rp[o+4]=y+.7;rp[o+5]=wz}rg.attributes.position.needsUpdate=true;
  if(state==='menu'){camera.position.set(me.x,1.7,me.z);yaw=-2.0+Math.sin(tm*.2)*.15;camera.rotation.set(0,yaw,0);return afterUpdate(dt)}
+ if(state==='over')return afterUpdate(dt);
  if(state==='dead'){deadT+=dt;if(deadT>7.5)respawn();return afterUpdate(dt)}
  if(state==='ending'){endUpdate(dt);return afterUpdate(dt)}
  // movement
@@ -839,6 +891,7 @@ function frame(now){
 }
 document.addEventListener('visibilitychange',function(){last=performance.now()});
 elMt.textContent='Find the lost signal';
+(function(){var q=/[?&]ending=([123])\b/.exec(location.search);if(q)setTimeout(function(){showEnding(+q[1])},400)})(); // preview an ending: 404.html?ending=1|2|3
 update(.016);renderer.render(scene,camera);
 requestAnimationFrame(function(t){last=t;frame(t)});
 }
