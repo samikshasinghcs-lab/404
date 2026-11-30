@@ -779,21 +779,12 @@ function endUpdate(dt){
   camera.position.set(END.px-fx*11*e,1.7+3.4*e,END.pz-fz*11*e);
   dummyCam.position.copy(camera.position);dummyCam.lookAt(END.px,1.45,END.pz);qb.copy(dummyCam.quaternion);camera.quaternion.copy(END.q0).slerp(qb,e);
   meFig.visible=c>.02;meFig.position.set(END.px,0,END.pz);meFig.rotation.y=Math.atan2(fx,fz)}}
-var ENDS={
- 1:{a:'404',b:'ME NOT FOUND',c:'#ff5c61',btn:'LOAD AGAIN',home:false,
-  t3:"You reached the signal and held on. The door opened, and the city kept you. Someone has to stand here and be looked at. Now that someone is you.",
-  t4:"someone is always looking at the thing that is missing."},
- 2:{a:'404',b:'THE LOOP',c:'#f1e6d6',btn:'TRY AGAIN',home:false,
-  t3:"It was patient. Every time you turned around it was a little closer. The road starts over, and you never remember walking it.",
-  t4:"refresh… refresh… refresh…"},
- 3:{a:'200',b:'SIGNAL HOME',c:'#9dff7a',btn:'GO HOME',home:true,
-  t3:"You looked it in the face, and it could not move. You carried all three tapes to the light. The signal found a working route. You are safe, and you are home.",
-  t4:"page found."}};
+var ENDS={1:{a:'404',b:'THE LOOP',c:'#ff5c61',btn:'TRY AGAIN',home:false,t3:'You walked past every chance to change the signal. The city begins again.',t4:'Somewhere, a familiar voice welcomes you.'},2:{a:'404',b:'THE WITNESS',c:'#f1e6d6',btn:'TRY AGAIN',home:false,t3:'The truth escaped into the rain. It was not a rescue—but it could no longer be hidden.',t4:'The city heard you.'},3:{a:'404',b:'ASHES OF MERCY',c:'#9dff7a',btn:'TRY AGAIN',home:false,t3:'You destroyed the relay. No more voices are trapped inside its light.',t4:'Silence, at last.'},4:{a:'200',b:'THE HUMAN ROUTE',c:'#9dff7a',btn:'GO HOME',home:true,t3:'You chose people over the signal. Together, you found a route beyond the city.',t4:'You are not alone.'},5:{a:'200',b:'THE OPEN FREQUENCY',c:'#27e1ff',btn:'GO HOME',home:true,t3:'You made the city hear the truth. The survivors answer one another, not the tower.',t4:'The signal belongs to everyone.'},6:{a:'404',b:'THE NEW OPERATOR',c:'#a96bff',btn:'TRY AGAIN',home:false,t3:'You took the control room. The city obeys. A new voice comes through—and it is yours.',t4:'A power is only a choice, repeated.'}};
 var endHome=false;
 function showEnding(n){var e=ENDS[n],seen={};try{seen=JSON.parse(localStorage.getItem('vanta_endings')||'{}')||{}}catch(_){seen={}}
  seen[n]=1;try{localStorage.setItem('vanta_endings',JSON.stringify(seen))}catch(_){}
  var cnt=0;for(var k in seen)if(seen[k])cnt++;
- $('e0').textContent='ENDING '+n+'/6';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/3';
+ $('e0').textContent='ENDING '+n+'/6';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/6';
  $('e2').style.color=e.c;tessE.col=e.c;endHome=e.home;fadeEnd(n)}
 function fadeEnd(n){var el=$('endc');endShown=true;el.style.display='flex';setTimeout(function(){el.style.opacity=1},30);
  [['e0',1000],['e1',2600],['e2',4200],['e3',7000],['e4',10600],['e5',13400],['e6',14200]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
@@ -818,7 +809,7 @@ function runRouteEnding(n){var r=routeEndingText(n);sayN('The signal has made it
  sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
  sayM("You can't move while I look at you.||Can you?",'cold');
  sayR("Go home.|The way is open.|Don't turn around.||Go.",'tender',function(){showEnding(3)})}
-function win(){var good=tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2;var finalRoute=storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
+function win(){var good=tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2&&questStage>=3;var finalRoute=storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
  elMt.textContent=good?'ROUTE HOME FOUND':'TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
  var wc=good?0x9dff7a:0xbfefff;bcoreMat.color.set(wc);beamMat.color.set(wc);bLight.color.set(wc);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
  elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(function(){runRouteEnding(finalRoute)},900)}
