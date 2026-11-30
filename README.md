@@ -1,35 +1,98 @@
-# 404 // VANTA CITY — "The Last Transmission"
+# VANTA CITY // 404 — The Last Transmission
 
-A custom 404 page. Normal pages on your site are untouched; only missing URLs land here.
+> **A missing page. A lost signal. Something standing behind you.**
 
-## Install (important)
-- Upload **only `404.html`** as your host's 404 page. Do NOT upload it as `index.html` — that would replace your real homepage.
-- The host must answer missing URLs with this file **and HTTP status 404** (GitHub Pages, Netlify, Cloudflare Pages, Vercel, nginx `error_page 404 /404.html;` all do this).
-- Test: open `https://yoursite/this-does-not-exist`, in a fresh tab.
+VANTA CITY is an atmospheric, browser-based survival narrative hidden inside a 404 page. Explore a rain-soaked city, uncover fragments of a transmission, meet its inhabitants, and make choices that shape how the story ends.
 
-## What was fixed
-- Removed the `/three.min.js` first-try load. On a 404 route the host answers that path with this HTML page, which threw a fatal error. Now loads Three.js r128 from cdnjs → jsDelivr → unpkg with timeouts, and ignores stray resource errors.
-- Added the brief's gates: human-language explanation, always-visible HOME and BACK (works in a fresh tab with zero history), visible SOUND mute (key M) + VOICE toggle (key V), `prefers-reduced-motion` path (no shake, flicker, roll, FOV drift, grain), `<noscript>` fallback.
-- Fixed duplicate `id="grain"`, and a voice-lock bug that could leave the game silent if voices loaded late.
+This isn't the page you were looking for. But you might not want to leave.
 
-## Changes
-- Voice modules: narrator, ME, echo (ME at the end), tape women, tape 3 clinical voice, and five NPC voices (flat, child, woman, whisper, broken), each on its own system voice where the device has enough. Every NPC gets a slight pitch/rate variation and speaks quieter when further away.
-- Rain loop volume is now 30% of before (`RAIN_VOL`).
-- NPCs: anime-style faces (big eyes, some blank-eyed, shades, masks) with GTA-style street outfits (hoodies, jackets, skirts, caps, sneakers) and varied hair.
+## Enter the city
 
-Controls: WASD/arrows, SHIFT run, mouse or drag to look, E take tape / hold E at the pylon, V voice, M mute.
+When a URL leads nowhere, VANTA CITY turns the error into an experience: a dark, cinematic 3D environment where the lost signal becomes a story of memory, trust, fear, and survival.
 
-## Endings (ENDING n/3)
-1. **ME NOT FOUND** — hold the signal without meeting the conditions below. You become one of the NPCs.
-2. **THE LOOP** — get caught 4 times. Black screen, the road resets.
-3. **SIGNAL HOME (200)** — collect all 3 tapes, keep the entity in view for ~8+ seconds in total, then hold the signal. You're safe; the button goes to `/`.
+- **Explore:** Navigate a strange city and follow the signal.
+- **Investigate:** Find and collect three tapes.
+- **Interact:** Talk to six characters and choose how to respond.
+- **Survive:** Watch for the entity—and decide when to face it.
+- **Choose:** Your decisions influence the story and its endings.
 
-A rotating 4D tesseract (hypercube) illusion plays behind the start screen and every ending. Found endings are remembered in localStorage.
-Preview an ending: `404.html?ending=1`, `?ending=2` or `?ending=3`.
+## Gameplay
 
-## v2 additions
-- **It's behind you — and it's staring.** Every ~1 min (first at ~26s) the Voice warns "It's right behind you." The entity then appears standing ~4 m behind you, frozen. Turn around and it was already looking at you (head tilted, eyes lit, red flash, "IT WAS ALREADY LOOKING AT YOU").
-- **NPC interactions:** walk up to a person → `E · TALK`. 6 characters, 3 choices each, with consequences (befriend, learn the operator's name, slow the entity, sacrifice an NPC as a lure, provoke a stalk).
-- **Branching story:** story-site choices + NPC choices feed `mercy / truth / control / trust` and hidden flags (`name`, `ally`, `cruel`). At the beacon, a final decision: Cut the line / Turn and face it / Hold the light.
-- **9 endings** (3 new: THE RELEASE, THE STARE, THE KEEPER). Release needs the operator's name + enough time spent looking at it.
-- **Visuals:** upgraded entity (coat, antenna, glowing eyes), drifting dust motes, colour grade, scanlines that intensify with fear, NPC "talk" marker.
+| Mechanic | Description |
+| --- | --- |
+| Exploration | Move through the environment, follow the signal, and discover story clues. |
+| Tape collection | Find three tapes to uncover more of the transmission. |
+| NPC conversations | Meet six characters, each with branching dialogue and consequences. |
+| Choice system | Choices influence hidden story values, flags, alliances, and outcomes. |
+| The entity | A presence that stalks the player, reacts to the experience, and can be confronted. |
+| Signal beacon | Reach the beacon and make your final decision. |
+
+### Controls
+
+**Desktop**
+- `W A S D` / Arrow keys — Move
+- Mouse — Look around
+- `Shift` — Run
+- `E` — Interact / collect / hold at the beacon
+- `V` — Toggle narrator voice
+- `M` — Mute / unmute sound
+
+**Mobile**
+- On-screen directional controls — Move
+- Touch and drag — Look around
+- Hold the on-screen action button — Interact
+
+## The story
+
+The city is quiet, but it isn't empty. Follow a signal through the streets, listen to what the people left behind have to say, and collect the tapes scattered through the environment.
+
+Your decisions feed a branching narrative system built around hidden values—including **mercy, truth, control, and trust**—and flags that can alter what happens later. At the beacon, the story asks what you'll do with the signal.
+
+## Endings
+
+There are multiple outcomes. Your actions, discoveries, time spent watching the entity, and choices throughout the experience can affect which ending you reach.
+
+- **ME NOT FOUND**
+- **THE LOOP**
+- **SIGNAL HOME (200)**
+- **THE RELEASE**
+- **THE STARE**
+- **THE KEEPER**
+
+Some endings are condition-based; not every route is revealed on a first playthrough.
+
+## Features
+
+- Immersive 3D environment powered by Three.js
+- Atmospheric visuals, scanlines, film grain, lighting and cinematic effects
+- Ambient audio and a multi-voice narration system
+- NPC dialogue with branching responses
+- Story choices and consequence tracking
+- A stalking entity and encounter mechanics
+- Three collectible tapes
+- Multiple endings
+- Mobile-friendly controls
+- Sound and voice controls
+- Reduced-motion support
+- Home and back navigation for a real 404 experience
+- Graceful fallback for unavailable JavaScript or WebGL
+
+## Play & deployment
+
+VANTA CITY is designed to be served as a site's **404 error page**. Deploy `404.html` as your host's custom not-found page rather than replacing your homepage.
+
+For a real 404 integration, configure your host to serve this file for missing routes while preserving the HTTP 404 status. Hosting configuration varies by platform.
+
+### Local preview
+
+Serve the file from a local web server and open it in a browser. Because the game uses WebGL and loads its 3D engine from a CDN, an internet connection and a browser with WebGL support are required.
+
+## Technology
+
+- Three.js — 3D rendering
+- HTML, CSS and JavaScript
+- WebGL
+
+---
+
+*404 is an address that doesn't exist. VANTA CITY is what you find there.*
