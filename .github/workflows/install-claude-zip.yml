@@ -1,6 +1,10 @@
 name: Install Claude ZIP Build
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "404-main (2).zip"
+      - ".github/workflows/install-claude-zip.yml"
 permissions:
   contents: write
 jobs:
@@ -12,16 +16,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="404-main (1).zip"
+          ZIP="404-main (2).zip"
           test -f "$ZIP" || { echo "ZIP missing"; exit 1; }
           mkdir -p /tmp/claude-build
           unzip -q "$ZIP" -d /tmp/claude-build
-          # Locate the build's HTML entrypoint and copy its project files to root.
-          ROOT="$(find /tmp/claude-build -type f -name index.html -printf '%h\n' | head -n1)"
+          ROOT="$(find /tmp/claude-build -type f -name index.html -printf '%h\\n' | head -n1)"
           test -n "$ROOT" || { echo "No index.html found in ZIP"; exit 1; }
           cp "$ROOT/index.html" ./index.html
           if [ -f "$ROOT/404.html" ]; then cp "$ROOT/404.html" ./404.html; fi
-          # Copy companion assets if any, without touching workflow or ZIP.
           for item in "$ROOT"/*; do
             [ -e "$item" ] || continue
             name="$(basename "$item")"
@@ -29,10 +31,9 @@ jobs:
             cp -r "$item" "./$name"
           done
           git add index.html 404.html
-          # Include any copied asset directories/files.
-          git add -A -- . ':!404-main (1).zip' ':!.github/workflows/install-claude-zip.yml'
+          git add -A -- . ':!404-main (2).zip' ':!.github/workflows/install-claude-zip.yml'
           if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Install Claude VANTA CITY build from ZIP"
+          git commit -m "Install latest Claude VANTA CITY build from ZIP"
           git push
