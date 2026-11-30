@@ -73,10 +73,17 @@ body.rm #bh{animation:none;opacity:1}@media (prefers-reduced-motion:reduce){#bh{
 @media (max-width:520px){.mis{max-width:calc(100% - 200px)}.esc{font-size:10px}.esc .why{flex-basis:100%}.hud{padding-top:max(104px,calc(env(safe-area-inset-top) + 92px))}#vtog,#mtog{top:max(140px,calc(env(safe-area-inset-top) + 126px))}}
 body.rm #grain{animation:none}body.rm #start b,body.rm #start span,body.rm #sub.t span{animation:none}
 @media (prefers-reduced-motion:reduce){#grain{animation:none}#start b,#start span,#sub.t span{animation:none}}
+
+/* cinematic stylized realism + branching story UI */
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:saturate(1.12) contrast(1.06)}
+#storyPanel{position:fixed;left:12px;top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(340px,88vw);z-index:7;pointer-events:none;background:linear-gradient(135deg,rgba(8,13,23,.78),rgba(25,13,24,.58));border:1px solid rgba(120,205,255,.25);border-left:2px solid #7ad7ff;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);padding:12px 14px;color:#dcecff;border-radius:10px;font-family:system-ui,sans-serif}
+#storyPanel .ey{font:10px ui-monospace,monospace;letter-spacing:.25em;color:#82dfff}#storyPanel h3{margin:5px 0;font-size:15px;font-weight:650}#storyPanel p{margin:5px 0;font-size:12px;line-height:1.5;color:#c6d5e7}#storyPanel .bar{height:2px;background:#ffffff20;margin-top:8px}#storyPanel .bar i{display:block;width:0;height:2px;background:#7ad7ff;transition:width .25s}#storyPanel #questText{font-size:11px;color:#fff}
+#choiceModal{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(2,4,10,.76);backdrop-filter:blur(8px);padding:20px;pointer-events:auto}#choiceModal .sheet{width:min(560px,94vw);padding:22px;border:1px solid #8bdfff44;border-radius:16px;background:linear-gradient(145deg,#101c2b,#1c1020);box-shadow:0 20px 60px #000b;color:#edf5ff;font-family:system-ui,sans-serif}#choiceModal small{font:10px ui-monospace;letter-spacing:.3em;color:#81dfff}#choiceModal h2{font-size:22px;margin:8px 0}#choiceModal p{font-size:14px;line-height:1.65;color:#c9d7e8}#choiceModal button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border-radius:10px;border:1px solid #82dfff55;background:#ffffff08;color:#fff;font-size:14px;pointer-events:auto}#choiceModal button:active{background:#77cfff30}#choiceModal button span{display:block;font-size:11px;color:#a5bfd7;margin-top:4px}
+@media(max-width:520px){#storyPanel{top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(300px,84vw);padding:9px 11px}#storyPanel h3{font-size:13px}#storyPanel p{font-size:11px}}
 </style></head><body>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#12090c;color:#f1e6d6;font:15px/1.6 ui-monospace,monospace;text-align:center;padding:24px;z-index:20">404 &mdash; this page doesn&rsquo;t exist.<br>Enable JavaScript to see the lost signal, or <a href="/" style="color:#ff5c61">go home</a>.</div></noscript>
 <nav class="esc" aria-label="Page not found"><div class="why"><b>404 &middot; PAGE NOT FOUND.</b> Nothing lives at <span id="miss">this address</span>. It may have moved, or the link is wrong. The game below is just the scenery.</div><a class="pri" href="/" id="homeL">&#8962; HOME</a><button id="backB" type="button">&larr; BACK</button></nav>
-<canvas id="gl"></canvas><div id="vig"></div><div id="red"></div><div id="grain"></div>
+<aside id="storyPanel"><div class="ey">VANTA CITY · CASE FILE</div><h3 id="questTitle">THE LAST TRANSMISSION</h3><p id="questText">Find the people who remember the blackout.</p><p id="routeText">CHOICES 0/3 · TRUST 0</p><div class="bar"><i id="questBar"></i></div></aside><div id="choiceModal"><div class="sheet"><small id="choiceEy">INTERACTION</small><h2 id="choiceTitle">...</h2><p id="choiceBody"></p><div id="choiceButtons"></div></div></div><canvas id="gl"></canvas><div id="vig"></div><div id="red"></div><div id="grain"></div>
 <div class="hud">
  <div class="brand">VANTA CITY <i>// 404</i></div>
  <div class="who" id="who">ME · LOADING 0%</div>
@@ -124,7 +131,7 @@ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,powerPrefere
 var coarse=matchMedia('(pointer:coarse)').matches;
 function pr(){return Math.min(window.devicePixelRatio||1,coarse?1.25:1.6)}
 renderer.setPixelRatio(pr());renderer.setSize(innerWidth,innerHeight,false);
-renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
 var BG=0x05070c;
 var scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.fog=new THREE.FogExp2(BG,.027);
 var camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,420);camera.rotation.order='YXZ';scene.add(camera);
@@ -185,7 +192,7 @@ var roadTex=(function(){var S=2048,c=cv(S,S),g=c.getContext('2d'),k=S/W;
  return tex(c)})();
 
 // ---------- materials ----------
-var matBox=new THREE.MeshStandardMaterial({roughness:.8,metalness:.12}),
+var matBox=new THREE.MeshStandardMaterial({roughness:.78,metalness:.18}),
  matEm=new THREE.MeshBasicMaterial(),matCyl=new THREE.MeshStandardMaterial({roughness:.75,metalness:.3});
 var roofMat=new THREE.MeshStandardMaterial({color:0x2a2f38,roughness:.9});
 
@@ -445,7 +452,15 @@ function occluded(ax,az,bx,bz){var dx=bx-ax,dz=bz-az;for(var i=0;i<cols.length;i
 // =====================================================================
 var fear=0,nearNpc=99;
 var Story={stage:0,t:0,idleT:32,entCD:12,entCD2:8,npcCD:10,seenNpc:false,seenEnt:false,deaths:0,beaconSaid:false,holdSaid:false,hold2:false,m2:false,musicT:80,begun:false,wasMov:false,stopT:0,signMe:false,signT:0};
-var D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
+
+// ---------- expanded six-route narrative ----------
+var routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,questActive=false,storyChoiceOpen=false;
+var questStations=[{x:bo(0)+30,z:bo(1)+30,name:'THE FLOODED ARCHIVE',body:'A maintenance terminal is blinking beneath a collapsed awning. Three names remain in its corrupted log.',choices:[['Restore the names','Recover the missing people’s identities.','truth'],['Erase the terminal','Stop the signal from tracking survivors.','control'],['Leave a handwritten note','Offer a quiet warning to whoever comes next.','mercy']]},{x:bo(3)+30,z:bo(1)+30,name:'THE SHELTER',body:'A survivor is hiding behind a shutter. They ask whether the Voice can be trusted.',choices:[['Tell them everything','Share the tapes and the danger.','truth'],['Promise protection','Stay with them and earn their trust.','trust'],['Keep moving','The city is too dangerous to linger.','control']]},{x:bo(2)+30,z:bo(3)+30,name:'THE SIGNAL ROOM',body:'The transmitter is not merely broadcasting. It is choosing who the city remembers.',choices:[['Break the relay','Destroy the mechanism before it can choose again.','mercy'],['Broadcast the truth','Expose the Voice to every remaining listener.','truth'],['Take control','Redirect the signal and decide who gets out.','control']]}];
+function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body;var wrap=$('choiceButtons');wrap.innerHTML='';st.choices.forEach(function(ch){var b=document.createElement('button');b.innerHTML=ch[0]+'<span>'+ch[1]+'</span>';b.onclick=function(){routeScores[ch[2]]++;if(ch[2]==='trust')routeScores.trust+=1;decisions++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The city remembers.','calm');updateQuestUI();};wrap.appendChild(b)});$('choiceModal').style.display='grid'}
+function updateQuestUI(){var done=Math.min(3,questStage);$('questTitle').textContent=questStage>=3?'THE SIGNAL ROOM':questStations[Math.min(questStage,2)].name;$('questText').textContent=questStage>=3?'The relay is waiting. Your decisions will shape the final transmission.':'Explore the city. Find the marked story sites and decide what to do.';$('routeText').textContent='DECISIONS '+decisions+'/3 · TRUST '+routeScores.trust;$('questBar').style.width=(done/3*100)+'%';}
+function storyEnding(){var s=routeScores; if(s.trust>=2&&s.mercy>=1)return 4;if(s.truth>=2&&s.trust>=1)return 5;if(s.control>=2)return 6;if(s.mercy>=2)return 3;if(s.truth>=2)return 2;return 1}
+function routeEndingText(n){return {1:['THE LOOP','You refused the city’s invitations. The Voice learns your silence and resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.']}[n]}
+\nvar D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
 
 // ---------- voice engine (Web Speech API, emotionally modulated) ----------
 var hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),VOICE_ON=true,VL=[],SLOT=[];
@@ -778,7 +793,7 @@ var endHome=false;
 function showEnding(n){var e=ENDS[n],seen={};try{seen=JSON.parse(localStorage.getItem('vanta_endings')||'{}')||{}}catch(_){seen={}}
  seen[n]=1;try{localStorage.setItem('vanta_endings',JSON.stringify(seen))}catch(_){}
  var cnt=0;for(var k in seen)if(seen[k])cnt++;
- $('e0').textContent='ENDING '+n+'/3';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/3';
+ $('e0').textContent='ENDING '+n+'/6';$('e1').textContent=e.a;$('e2').textContent=e.b;$('e3').textContent=e.t3;$('e4').textContent=e.t4;$('e5').textContent=e.btn;$('e6').textContent='ENDINGS FOUND '+cnt+'/3';
  $('e2').style.color=e.c;tessE.col=e.c;endHome=e.home;fadeEnd(n)}
 function fadeEnd(n){var el=$('endc');endShown=true;el.style.display='flex';setTimeout(function(){el.style.opacity=1},30);
  [['e0',1000],['e1',2600],['e2',4200],['e3',7000],['e4',10600],['e5',13400],['e6',14200]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
@@ -796,15 +811,17 @@ function runEnding(){
  sayR("The signs were mine.|The tapes were mine.|I tried to tell you.||I tried to tell me.",'break');
  sayR("Someone has to stay.|Someone has to say hello.",'tender');
  sayR("It doesn't hurt.|You only get used to being looked at.",'tender',function(){showEnding(1)})}
-function runGoodEnding(){
+
+function runRouteEnding(n){var r=routeEndingText(n);sayN('The signal has made its decision.','cold');sayN(r[1],'calm',function(){showEnding(n)})}
+\nfunction runGoodEnding(){
  sayN("Stop.|You are looking at it.||Please stop looking.",'tense');
  sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
  sayM("You can't move while I look at you.||Can you?",'cold');
  sayR("Go home.|The way is open.|Don't turn around.||Go.",'tender',function(){showEnding(3)})}
-function win(){var good=tapeCount>=3&&Story.lookT>=8;won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
+function win(){var good=tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2;var finalRoute=storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
  elMt.textContent=good?'ROUTE HOME FOUND':'TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
  var wc=good?0x9dff7a:0xbfefff;bcoreMat.color.set(wc);beamMat.color.set(wc);bLight.color.set(wc);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
- elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(good?runGoodEnding:runEnding,900)}
+ elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(function(){runRouteEnding(finalRoute)},900)}
 
 
 // ---------- game logic ----------
@@ -852,14 +869,14 @@ function update(dt){
  for(i=0;i<pl.length;i++)pl[i].intensity=pl[i].userData.f?(fv<1?.15:1.7):1.7;
  flash.intensity=(!RM&&dg>.35&&Math.random()<dg*.4)?.2:2.6;
  // interact
- var bdist=Math.hypot(me.x-bcx,me.z-bcz),near=null,nd=3.2;
+ var bdist=Math.hypot(me.x-bcx,me.z-bcz),near=null,nd=3.2; if(state==='dialog'){actEdge=false;return afterUpdate(dt)}
  for(i=0;i<tapes.length;i++){var tp=tapes[i];if(tp.got)continue;var dd=Math.hypot(me.x-tp.x,me.z-tp.z);if(dd<nd){nd=dd;near=tp}}
  var msg='';
- if(!won&&bdist<5.5){msg='HOLD E · RECOVER SIGNAL';
+ if(!won&&bdist<5.5){msg=questStage>=3?'HOLD E · FINAL TRANSMISSION':'HOLD E · RECOVER SIGNAL';
   if(act){prog+=dt/(5-tapeCount*.8);if(prog>=1){prog=1;win()}}else prog=Math.max(0,prog-dt*.6)}
  else{prog=Math.max(0,prog-dt*.8);if(near)msg='E · TAKE TAPE'}
  if(near&&actEdge){near.got=true;near.g.visible=false;near.halo.visible=false;tapeCount++;elTapes.textContent='TAPES '+tapeCount+'/3';say('TAPE '+tapeCount+'/3 — IT WHISPERS YOUR NAME',2600);burst(2400,.3,.25,'highpass');onTape(tapeCount)}
- else if(actEdge&&!near){for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}
+ else if(actEdge&&!near){var qst=null;for(var qi=0;qi<questStations.length;qi++){var qs=questStations[qi];if(qi===questStage&&Math.hypot(me.x-qs.x,me.z-qs.z)<5){qst=qs;break}}if(qst){openChoice(qst)}else{for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}}
  actEdge=false;
  elPrompt.textContent=msg;elPrompt.style.opacity=msg?.9:0;elProg.style.opacity=prog>0?1:0;elProg.firstChild.style.width=(prog*100)+'%';
  // entity
@@ -890,7 +907,7 @@ function frame(now){
  catch(e){console.error(e);if(++errN>8)fatal('Renderer error: '+e.message)}
 }
 document.addEventListener('visibilitychange',function(){last=performance.now()});
-elMt.textContent='Find the lost signal';
+elMt.textContent='Find the lost signal';updateQuestUI();
 (function(){var q=/[?&]ending=([123])\b/.exec(location.search);if(q)setTimeout(function(){showEnding(+q[1])},400)})(); // preview an ending: 404.html?ending=1|2|3
 update(.016);renderer.render(scene,camera);
 requestAnimationFrame(function(t){last=t;frame(t)});
