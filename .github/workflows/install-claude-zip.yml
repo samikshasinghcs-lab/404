@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "404-main (3).zip"
+      - "404-main (4).zip"
       - ".github/workflows/install-claude-zip.yml"
 permissions:
   contents: write
@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="404-main (3).zip"
+          ZIP="404-main (4).zip"
           test -f "$ZIP" || { echo "ZIP missing"; exit 1; }
           mkdir -p /tmp/claude-build
           unzip -q "$ZIP" -d /tmp/claude-build
