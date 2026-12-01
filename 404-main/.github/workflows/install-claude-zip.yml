@@ -1,0 +1,41 @@
+name: Install Claude ZIP Build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "404-horror-fixed (3).zip"
+      - ".github/workflows/install-claude-zip.yml"
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract uploaded ZIP, install build, and remove ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="404-horror-fixed (2).zip"
+          test -f "$ZIP" || { echo "ZIP missing"; exit 1; }
+          mkdir -p /tmp/claude-build
+          unzip -q "$ZIP" -d /tmp/claude-build
+          ROOT="$(find /tmp/claude-build -type f \( -name index.html -o -name 404.html \) -printf '%h\n' | head -n1)"
+          test -n "$ROOT" || { echo "No HTML entry point found in ZIP"; exit 1; }
+          if [ -f "$ROOT/index.html" ]; then cp "$ROOT/index.html" ./index.html; fi
+          if [ -f "$ROOT/404.html" ]; then cp "$ROOT/404.html" ./404.html; fi
+          if [ -f "$ROOT/vercel.json" ]; then cp "$ROOT/vercel.json" ./vercel.json; fi
+          if [ -f "$ROOT/.nojekyll" ]; then cp "$ROOT/.nojekyll" ./.nojekyll; fi
+          for item in "$ROOT"/*; do
+            [ -e "$item" ] || continue
+            name="$(basename "$item")"
+            case "$name" in index.html|404.html|vercel.json|.nojekyll) continue;; esac
+            cp -r "$item" "./$name"
+          done
+          rm -f "$ZIP"
+          git add -A -- . ':!404-main (1).zip' ':!404-main (2).zip' ':!.github/workflows/install-claude-zip.yml'
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Install 404 build and remove source ZIP"
+          git push
