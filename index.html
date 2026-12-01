@@ -25,6 +25,11 @@ h2{font-size:32px;margin:0 0 20px}
 .card h3{margin:0 0 6px}.card b{color:var(--accent);font-family:system-ui,sans-serif}
 .alt{background:#efe4d1;max-width:none}.alt>div{max-width:1000px;margin:0 auto}
 footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px;font-family:system-ui,sans-serif;font-size:14px}
+.ghost{font-family:system-ui,sans-serif;font-size:13px;margin-top:10px;opacity:.75}
+body.haunted .hero h1{animation:gl 6s infinite}@keyframes gl{0%,93%,100%{transform:none;text-shadow:none}94%{transform:translateX(3px);text-shadow:-3px 0 #c0302b}96%{transform:translateX(-2px);text-shadow:3px 0 #2b9fc0}}
+body.haunted .logo::after{content:" · 24:04";font-size:12px;opacity:.6}
+body.found .card.mr{border-color:var(--accent);box-shadow:0 0 0 3px #c0662b33}
+@media (prefers-reduced-motion:reduce){body.haunted .hero h1{animation:none}}
 </style></head><body>
 <header><div class="bar"><a class="logo" href="#top">☕ Fresh Coffee</a><nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a></nav></div></header>
 <main id="top">
@@ -33,9 +38,17 @@ footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px;font
 <div class="card"><h3>Flat White</h3><p>Double ristretto, silky steamed milk.</p><b>$4.50</b></div>
 <div class="card"><h3>Pour-over</h3><p>Single-origin, brewed to order.</p><b>$5.00</b></div>
 <div class="card"><h3>Cardamom Bun</h3><p>Baked every morning by Ana.</p><b>$3.75</b></div>
-<div class="card"><h3>Cold Brew</h3><p>Steeped 18 hours, served over ice.</p><b>$4.25</b></div></div></section>
+<div class="card"><h3>Cold Brew</h3><p>Steeped 18 hours, served over ice.</p><b>$4.25</b></div>
+<div class="card mr" id="mr"><h3>Midnight Roast</h3><p>Our after-hours special. <a href="/midnight-roast">See the page</a>.</p><b>$?.??</b></div></div></section>
 <section class="alt" id="about"><div><h2>About us</h2><p>We started with a second-hand roaster and a stubborn idea: coffee tastes better when somebody cares about it. Today we roast twice a week, buy directly from small farms and still know most of our regulars by name.</p></div></section>
 <section id="visit"><h2>Visit</h2><p><b>12 Fresh Coffee Lane</b><br>Mon–Fri 7:00–17:00 · Sat–Sun 8:00–15:00</p><p>Beans by the bag are available at the counter. Come say hello.</p></section>
 </main>
-<footer>© 2026 Fresh Coffee</footer>
-</body></html>
+<footer>© 2026 Fresh Coffee<div class="ghost" id="ghost" hidden></div></footer>
+<script>
+(function(){var seen={};try{seen=JSON.parse(localStorage.getItem('vanta_endings')||'{}')||{}}catch(e){}
+var n=0,good=false;for(var k in seen){if(seen[k]){n++;if(k==='4'||k==='5'||k==='7')good=true}}
+if(!n)return;var mr=document.getElementById('mr'),g=document.getElementById('ghost');
+if(good){document.body.classList.add('found');mr.innerHTML='<h3>Midnight Roast</h3><p>You found the signal. Ask for it at the counter: this one is on the house.</p><b>$0.00</b>';g.textContent='Signal found. Endings discovered: '+n+'/9.'}
+else{document.body.classList.add('haunted');mr.innerHTML='<h3>Midnight Roast</h3><p>Sold out. Someone is still listening. Try the page again.</p><b>$404</b>';g.textContent='Something kept your place. Endings discovered: '+n+'/9.'}
+g.hidden=false}());
+</script></body></html>
