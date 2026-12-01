@@ -470,8 +470,8 @@ canvas.addEventListener('pointermove',function(e){var locked=document.pointerLoc
 var toastT=0;function say(s,ms){var t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(function(){t.style.opacity=0},ms||2200)}
 var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
-function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();state='play';$('start').style.display='none';$('illS').style.display='none';say("IT'S BEHIND YOU",3200);if(coarse)setTimeout(function(){say('DRAG TO LOOK',2600)},3600);beginStory()}
-function placeEntity(){var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}E.x=best.x;E.z=best.z}
+function beginGame(){if(started)return;started=true;$('start').style.display='none';$('illS').style.display='none';opening()}
+function placeEntity(){var bx=Math.sin(yaw||0),bz=Math.cos(yaw||0);E.x=Math.max(3,Math.min(W-3,me.x+bx*12));E.z=Math.max(3,Math.min(W-3,me.z+bz*12));E.seen=false;E.dist=Math.hypot(E.x-me.x,E.z-me.z)}
 placeEntity();
 var startEl=$('start');startEl.style.setProperty('pointer-events','auto','important');startEl.style.zIndex='20';startEl.style.touchAction='manipulation';startEl.onclick=function(e){e.preventDefault();beginGame()};startEl.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{passive:false});document.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{capture:true,passive:false});document.addEventListener('pointerdown',function(e){if(!started&&e.pointerType!=='mouse'){beginGame()}},{capture:true});document.addEventListener('click',function(){if(!started)beginGame()},{capture:true});
 
@@ -496,7 +496,7 @@ var Story={stage:0,t:0,idleT:32,entCD:12,entCD2:8,npcCD:10,seenNpc:false,seenEnt
 var SF={name:0,ally:0,cruel:0},routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,questActive=false,storyChoiceOpen=false;
 var questStations=[{x:bo(0)+30,z:bo(1)+30,name:'THE FLOODED ARCHIVE',body:'A maintenance terminal is blinking beneath a collapsed awning. Three names remain in its corrupted log.',choices:[['Restore the names','Recover the missing people’s identities.','truth'],['Erase the terminal','Stop the signal from tracking survivors.','control'],['Leave a handwritten note','Offer a quiet warning to whoever comes next.','mercy']]},{x:bo(3)+30,z:bo(1)+30,name:'THE SHELTER',body:'A survivor is hiding behind a shutter. They ask whether the Voice can be trusted.',choices:[['Tell them everything','Share the tapes and the danger.','truth'],['Promise protection','Stay with them and earn their trust.','trust'],['Keep moving','The city is too dangerous to linger.','control']]},{x:bo(2)+30,z:bo(3)+30,name:'THE SIGNAL ROOM',body:'The transmitter is not merely broadcasting. It is choosing who the city remembers.',choices:[['Break the relay','Destroy the mechanism before it can choose again.','mercy'],['Broadcast the truth','Expose the Voice to every remaining listener.','truth'],['Take control','Redirect the signal and decide who gets out.','control']]}];
 function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body+(st===questStations[1]&&SF.name?' “You restored the names,” they whisper. “He hates when people do that.”':'');var wrap=$('choiceButtons');wrap.innerHTML='';st.choices.forEach(function(ch){var b=document.createElement('button');b.innerHTML=ch[0]+'<span>'+ch[1]+'</span>';b.onclick=function(){routeScores[ch[2]]++;if(ch[2]==='trust')routeScores.trust+=1;decisions++;if(st===questStations[0]&&ch[2]==='truth')SF.name++;if(st===questStations[1]&&ch[2]==='trust')SF.ally++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The city remembers.','calm');updateQuestUI();};wrap.appendChild(b)});$('choiceModal').style.display='grid'}
-function dlg(ey,ti,bo,ch){storyChoiceOpen=true;state='dialog';talkHalo.visible=false;$('choiceEy').textContent=ey;$('choiceTitle').textContent=ti;$('choiceBody').textContent=bo;var w=$('choiceButtons');w.innerHTML='';ch.forEach(function(c){var b=document.createElement('button');b.innerHTML=c[0]+(c[1]?'<span>'+c[1]+'</span>':'');b.onclick=c[2];w.appendChild(b)});$('choiceModal').style.display='grid'}
+function dlg(ey,ti,bo,ch){storyChoiceOpen=true;state='dialog';talkHalo.visible=false;$('choiceEy').textContent=ey;$('choiceTitle').textContent=ti;$('choiceBody').textContent=bo;var w=$('choiceButtons');w.innerHTML='';ch.forEach(function(c){var b=document.createElement('button');b.innerHTML=c[0]+(c[1]?'<span>'+c[1]+'</span>':'');b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();try{c[2]()}catch(err){console.error(err);dlgClose()}},{once:true});b.addEventListener('touchend',function(ev){ev.preventDefault();ev.stopPropagation();b.click()},{passive:false});w.appendChild(b)});$('choiceModal').style.display='grid'}
 function dlgClose(){storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';updateQuestUI()}
 function fx(c){c.split(',').forEach(function(k){if(k==='lure')lure();else if(k==='stalk')stalk();else if(k==='calm')fear=0;else if(k==='slow')E.slow=1;else if(routeScores[k]!==undefined)routeScores[k]++;else SF[k]=(SF[k]||0)+1})}
 var TALK=[
@@ -789,13 +789,7 @@ function storyTick(dt,fxv,fzv){
 function whoTick(d){if(state==='ending'){elWho.textContent='ME · NOT FOUND';return}var pc=Math.max(0,Math.min(99,Math.round((1-d/D0)*100)));elWho.textContent='ME · LOADING '+pc+'%'}
 
 // ---------- intro ----------
-function runIntro(){pickVoices();
- sayN("Hello.||Can you hear me?",'calm');
- sayN("Good.|Don't be frightened.|I'm here to help you find your way out.",'warm');
- sayM("Where am I?||How did I get here?",'tense');
- sayN("There is a signal at the centre of the city.|A red light.|Walk to it, hold still beside it,|and it will let you go.",'warm');
- sayN("You may notice people.|They are not people.|Please don't speak to them.",'cold');
- sayN("My name isn't important.|Yours isn't either.|Not here.",'calm')}
+function runIntro(){pickVoices();sayN('VANTA TOWER, DO YOU COPY?','radio');sayN('This is Tower Control. We have a survivor near the east —','radio');sayN('Your location is — [STATIC] — stay on the road —','radio');sayN('[SIGNAL LOST]','radio');sayM('Hello? Tower?','tense');sayN('You should not have answered them.','cold');sayN('Follow the red signal. I will guide you.','warm')}
 function beginStory(){if(Story.begun)return;Story.begun=true;
  if(hasTTS){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}pickVoices()}
  if(hasTTS&&!SLOT.length){var vt=0,vi=setInterval(function(){if(pickVoices()||++vt>20)clearInterval(vi)},400)}
@@ -886,7 +880,7 @@ function die(){state='dead';deadT=0;Story.deaths++;E.dist=999;E.seen=false;flush
  if(d>=4)setTimeout(function(){if(state==='dead'){state='over';showEnding(2)}},4600)}
 function respawn(){flares=Math.min(3,flares+1);updateFlareUI();me.x=SX;me.z=SZ;me.vx=me.vz=0;yaw=-2.0;pitch=0;prog=0;placeEntity();elDead.style.opacity=0;state='play'}
 
-function update(dt){
+function update(dt){if(window.__vcMapDraw)window.__vcMapDraw();
  tm+=dt;
  // lamp flicker
  var fv=(!RM&&Math.sin(tm*31)*Math.sin(tm*13.7)>.38)?.1:1,dg=Math.max(0,Math.min(1,1-E.dist/36));
