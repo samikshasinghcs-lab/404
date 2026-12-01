@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'deploy (1).zip'
+      - '404-vanta-city-fixed.zip'
       - '.github/workflows/extract-deploy-zip.yml'
 
 permissions:
@@ -22,9 +22,9 @@ jobs:
           from zipfile import ZipFile
           import shutil
 
-          archive = Path("deploy (1).zip")
+          archive = Path("404-vanta-city-fixed.zip")
           if not archive.exists():
-              raise SystemExit("deploy (1).zip not found")
+              raise SystemExit("404-vanta-city-fixed.zip not found")
 
           root = Path.cwd().resolve()
           with ZipFile(archive) as z:
