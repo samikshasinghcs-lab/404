@@ -1,40 +1,98 @@
 # 404 // VANTA CITY
 
 **A 404 page that refuses to be a dead end.**
-A broken link on the Fresh Coffee site drops you into a short, narrated 3D horror story. Find the tapes, choose who to trust, and decide whether this page stays a 404 or becomes a **200**.
 
-**Try it:** open `/midnight-roast` (linked from the menu), or any URL that doesn't exist.
+A missing URL on the Fresh Coffee site opens a playable, narrated 3D horror experience. Explore a rain-soaked city, uncover the tapes, make difficult choices, and find out whether you escape with a **200** ending—or remain lost in **404**.
 
-## The idea
-Most 404 pages apologise and point you home. This one treats the error as a place.
-- The broken path you typed is shown on screen as the "address that doesn't exist".
-- A permanent bar at the top always offers **Back to Fresh Coffee** and **Back**, so nobody is trapped.
-- Some endings end as **404** (you stay lost). Others end as **200** (you find the way home).
+<p align="center">
+  <a href="https://fresh-coffee-vexora-b9e7.vercel.app/this-does-not-exist-404-test"><strong>▶ PLAY VANTA CITY</strong></a>
+</p>
 
-## The 404 changes the site
-The game remembers which endings you reached, and the coffee shop homepage reacts. Reach a **200** ending and the Midnight Roast card becomes a free "signal found" special. Reach only **404** endings and the homepage turns subtly wrong (glitching headline, a 24:04 clock, a sold-out card). Play, then return to the homepage.
+---
 
-## The entity and the flares
-Something is following you. It only moves when you are **not** looking at it, and the moment you look away it lunges closer. Keep it in view and it freezes, but staring has a cost. You have three **flares** (`F`, or the FLARE button on mobile): fire one when it is close and it recoils and is stunned. Flares are refilled by collecting tapes, making field decisions, and after a death. At the beacon, the final transmission takes longer and the entity surges, so you have to hold your ground and fight it back. `Q` toggles high/low render quality on desktop.
+## The experience
 
-## Why it works as a 404 page
-- Real 404 behaviour: served from `404.html` by the host, so missing URLs keep a genuine 404 status.
-- Always escapable: Home and Back are visible from the first second, before the game starts.
-- Respects the brand: the main site is a calm coffee shop; the 404 is its dark mirror.
-- Accessible fallbacks: works without JavaScript (plain message + link home), shows a clear error if WebGL or the 3D engine fails, honours reduced-motion, and has sound and voice toggles.
+Most 404 pages tell you that a page could not be found. VANTA CITY turns that missing page into somewhere to go.
 
-## Gameplay
-Explore a rain-soaked city, collect 3 tapes, talk to the survivors, avoid or face the entity, and make a final choice at the signal beacon. Choices feed hidden values (mercy, truth, control, trust) that decide the ending. Your discovered endings are remembered in your browser (`ENDINGS FOUND x/9`).
+- **Explore:** move through a dark, rain-soaked city and search for three tapes.
+- **Discover:** talk to survivors and piece together the story.
+- **Survive:** keep the entity in sight. It moves when you look away.
+- **Choose:** your decisions shape hidden values—mercy, truth, control, and trust.
+- **Escape:** reach the signal beacon and make the final choice.
 
-**Controls:** WASD / arrows move, mouse looks, Shift runs, E interacts (hold at the beacon), V toggles voice, M mutes. On mobile: on-screen pad, drag to look, hold the action button.
+There are **nine possible endings**. Your discovered endings are remembered in your browser.
+
+## A 404 that changes the site
+
+The experience connects the horror story to the Fresh Coffee homepage:
+
+- Reach a **200** ending and the Midnight Roast card becomes a free “signal found” special.
+- Reach only **404** endings and the homepage takes on subtle glitches: a distorted headline, a 24:04 clock, and a sold-out card.
+
+Finish a run, return home, and see what changed.
+
+## The entity
+
+The entity advances when it is outside your view. Look directly at it to make it freeze—but keeping it in sight comes with a cost.
+
+You have three **flares**. Use `F` or the on-screen FLARE button to make the entity recoil and become temporarily stunned. Flares can be replenished by collecting tapes, making field decisions, and after a death. The final transmission at the beacon takes time, so be ready to hold your ground.
+
+## Controls
+
+| Action | Desktop | Mobile |
+|---|---|---|
+| Move | `WASD` / arrow keys | On-screen movement pad |
+| Look | Mouse | Drag to look |
+| Run | `Shift` | On-screen controls |
+| Interact | `E` | Hold the action button |
+| Use a flare | `F` | FLARE button |
+| Toggle voice | `V` | Voice control |
+| Mute audio | `M` | Sound control |
+| Render quality | `Q` (high/low) | — |
+
+At the beacon, hold the interaction action to continue the final transmission.
+
+## Designed as a real 404
+
+VANTA CITY is served through the site's root `404.html`, so missing paths can open the experience while retaining a genuine HTTP 404 response.
+
+- A persistent **Back to Fresh Coffee** and **Back** bar keeps navigation available.
+- A no-JavaScript fallback provides a plain message and a route home.
+- A clear fallback appears if WebGL or the 3D engine cannot start.
+- Reduced-motion preferences are respected.
+- Sound and voice can be toggled.
 
 ## Built with
-Three.js (r128, loaded from a CDN with two fallbacks), vanilla HTML/CSS/JS, WebGL, Web Audio and the Web Speech API. Single file, no build step.
 
-## Run / deploy
-- **GitHub Pages:** keep `404.html` and `.nojekyll` in the repo root. Pages serves it for any missing path.
-- **Vercel:** `404.html` in the root is used automatically.
-- **Local:** serve the folder (for example `python3 -m http.server`) and open any non-existent path.
-Requires internet (3D engine from CDN) and a WebGL-capable browser.
+- **Three.js r128** — 3D scene and rendering (CDN-loaded with fallbacks)
+- **HTML, CSS, and vanilla JavaScript** — interface and game logic
+- **WebGL** — graphics
+- **Web Audio API** — sound
+- **Web Speech API** — voice
+
+The experience is a single-file implementation with no build step. It requires an internet connection for the 3D engine CDN and a WebGL-capable browser.
+
+## Run locally
+
+1. Clone this repository.
+2. Serve the repository root with a local web server, for example:
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+3. Open a path that does not exist, such as `http://localhost:8000/this-does-not-exist`.
+
+## Deploy
+
+### Vercel
+
+Keep `404.html` in the project root and deploy the repository. Vercel uses the root custom 404 page for missing routes.
+
+### GitHub Pages
+
+Keep `404.html` and `.nojekyll` in the repository root. GitHub Pages can serve the custom page for missing paths.
+
+---
 
 *404 is an address that doesn't exist. VANTA CITY is what you find there.*
