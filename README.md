@@ -62,6 +62,35 @@ VANTA CITY is served through the site's root `404.html`, so missing paths can op
 - Reduced-motion preferences are respected.
 - Sound and voice can be toggled.
 
+## How to unlock all 9 endings
+
+Every run starts fresh, but the game saves your discovered endings in your browser. To reach the normal finale, complete the three marked field decisions, collect the three tapes, and reach the red signal beacon. At the beacon, choose **Cut the line**, **Turn and face it**, or **Hold the light** as described below.
+
+The first six endings are determined by your field-decision scores. The game checks them in this order, so follow one recipe at a time and avoid extra choices that add conflicting scores.
+
+| Ending | Name | How to get it |
+|---|---|---|
+| **1/9** | **THE LOOP** | At the three marked decision stations, choose **Restore the names** (truth) at the Flooded Archive, **Keep moving** (control) at the Shelter, and **Break the relay** (mercy) at the Signal Room. Do not take extra NPC choices that add truth, control, mercy, or trust. At the beacon, choose **Cut the line**. |
+| **2/9** | **THE WITNESS** | Choose **Restore the names** at the Flooded Archive and **Broadcast the truth** at the Signal Room. At the Shelter, choose **Keep moving**. Avoid trust choices. At the beacon, choose **Cut the line**. |
+| **3/9** | **ASHES OF MERCY** | Choose **Leave a handwritten note** at the Flooded Archive and **Break the relay** at the Signal Room. At the Shelter, choose **Keep moving**. Avoid extra mercy or trust choices. At the beacon, choose **Cut the line**. |
+| **4/9** | **THE HUMAN ROUTE** | Earn at least **2 trust** and **1 mercy**. One reliable route: choose **Leave a handwritten note** at the Flooded Archive; choose **Promise protection** at the Shelter; then talk to the Umbrella Woman and choose **“You were never a number.”** At the Signal Room, choose **Take control**. At the beacon, choose **Cut the line**. |
+| **5/9** | **THE OPEN FREQUENCY** | Earn at least **2 truth** and **1 trust**. Choose **Restore the names** at the Flooded Archive and **Broadcast the truth** at the Signal Room. At the Shelter, choose **Keep moving**. Then talk to the Umbrella Woman and choose **“You were never a number.”** At the beacon, choose **Cut the line**. |
+| **6/9** | **THE NEW OPERATOR** | Earn at least **2 control**. Choose **Erase the terminal** at the Flooded Archive and **Take control** at the Signal Room. The Shelter choice can be **Keep moving**. At the beacon, choose **Cut the line**. |
+
+### The final-choice endings
+
+Endings **7–9** are selected directly at the beacon. Complete the three field stations first so you can reach the final choice.
+
+| Ending | Name | How to get it |
+|---|---|---|
+| **7/9** | **THE RELEASE** | First, learn a name from an NPC: talk to the Child at the Kerb and choose **Ask what the Voice looks like**, the Night Operator and choose **Ask who ran the station**, or the Whisperer and choose **Ask for the name**. Each of these reveals a name. Next, trigger the entity's close-up reveal twice by looking directly at it when it gets close (each reveal adds to the hidden look count). At the beacon, choose **Turn and face it**. |
+| **8/9** | **THE STARE** | Reach the beacon and choose **Turn and face it** without meeting both requirements for Ending 7 (learning a name and building the required look count). |
+| **9/9** | **THE KEEPER** | Reach the beacon and choose **Hold the light**. |
+
+**Important:** At the beacon, **Cut the line** uses your accumulated truth/mercy/control/trust scores. **Turn and face it** checks the special name-and-reveal conditions for Ending 7; otherwise it gives Ending 8. **Hold the light** gives Ending 9.
+
+**Tip:** If you want a clean collection run, avoid talking to extra survivors unless the recipe asks you to. Their dialogue choices can change your hidden route scores. If you die four times in one run, the game also triggers Ending 2 automatically.
+
 ## Built with
 
 - **Three.js r128** — 3D scene and rendering (CDN-loaded with fallbacks)
