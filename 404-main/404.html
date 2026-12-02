@@ -15,7 +15,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #red{background:radial-gradient(ellipse at center,transparent 30%,rgba(150,0,15,.85) 100%);opacity:0}
 #grain{opacity:.07;mix-blend-mode:overlay;background-size:180px 180px;animation:gr .6s steps(5) infinite}
 @keyframes gr{0%{background-position:0 0}25%{background-position:-40px 30px}50%{background-position:30px -50px}75%{background-position:-60px -20px}100%{background-position:20px 40px}}
-.hud{position:fixed;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.hud{position:fixed;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));z-index:4}
 .brand{font-size:11px;letter-spacing:.3em;color:#ff4d79;text-shadow:0 0 12px #ff4d7966}.brand i{font-style:normal;color:#9fb0c8}
 .mis{margin-top:8px;font-size:12px;letter-spacing:.12em;color:#c9d6e8;border-left:2px solid #ff4d79;padding:2px 0 2px 9px;text-transform:uppercase;transition:opacity .4s}
 .mis small{display:block;color:#7f8ea5;font-size:10px;margin-top:3px;letter-spacing:.2em}
@@ -26,13 +26,13 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 #prog{position:absolute;left:50%;top:67%;transform:translateX(-50%);width:140px;height:2px;background:#ffffff22;opacity:0;transition:opacity .25s}
 #prog i{display:block;height:100%;width:0;background:#ff4d79;box-shadow:0 0 12px #ff4d79}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.3em;text-align:center;color:#fff;opacity:0;transition:opacity .5s;text-shadow:0 0 14px #ff4d79;white-space:nowrap}
-#start{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);text-align:center;pointer-events:auto!important;z-index:20;transition:opacity .8s;cursor:pointer;touch-action:manipulation;padding:24px 30px;min-width:220px}
+#start{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);text-align:center;pointer-events:auto!important;z-index:25;transition:opacity .8s;cursor:pointer;touch-action:manipulation;padding:24px 30px;min-width:240px}
 #start b{display:block;font:700 clamp(30px,9vw,64px)/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#fff;text-shadow:0 0 28px #ff4d79,0 0 60px #ff4d7966;animation:fl 4s infinite}
 #start span{display:block;margin-top:16px;font-size:11px;letter-spacing:.4em;color:#ff4d79;animation:pl 1.6s infinite}
 @keyframes pl{50%{opacity:.25}}@keyframes fl{0%,91%,95%,100%{opacity:1}92%{opacity:.2}94%{opacity:.7}}
-#dead{position:fixed;inset:0;background:#000;display:grid;place-items:center;font-size:clamp(16px,4vw,26px);letter-spacing:.5em;color:#ff2d55;opacity:0;pointer-events:none;transition:opacity .25s}
-#fatal{position:fixed;inset:0;background:#04060a;display:none;place-items:center;text-align:center;padding:30px;font-size:13px;letter-spacing:.1em;line-height:1.7;color:#ff6b8b;z-index:9}
-.controls{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 max(16px,env(safe-area-inset-right)) max(52px,calc(env(safe-area-inset-bottom) + 40px)) max(16px,env(safe-area-inset-left));pointer-events:none}
+#dead{position:fixed;inset:0;background:#000;display:grid;place-items:center;font-size:clamp(16px,4vw,26px);letter-spacing:.5em;color:#ff2d55;opacity:0;pointer-events:none;transition:opacity .25s;z-index:12}
+#fatal{position:fixed;inset:0;background:#04060a;display:none;place-items:center;text-align:center;padding:30px;font-size:13px;letter-spacing:.1em;line-height:1.7;color:#ff6b8b;z-index:40}
+.controls{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 max(16px,env(safe-area-inset-right)) max(52px,calc(env(safe-area-inset-bottom) + 40px)) max(16px,env(safe-area-inset-left));pointer-events:none;z-index:6}
 .pad{display:grid;grid-template:repeat(2,52px)/repeat(3,52px);gap:6px;pointer-events:auto}
 .ctl,.act{background:rgba(20,28,44,.45);color:#cfe;border:1px solid #ffffff2a;border-radius:12px;font-size:18px;touch-action:none;backdrop-filter:blur(2px)}
 .ctl.on,.act.on{background:#ff4d79aa;color:#fff}.blank{visibility:hidden}
@@ -40,8 +40,8 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 @media (pointer:coarse),(max-width:850px){.controls{display:flex}.tr{display:none}}
 
 .who{margin-top:6px;font-size:10px;letter-spacing:.3em;color:#8fa0b8}
-#vtog{position:absolute;top:max(40px,calc(env(safe-area-inset-top) + 26px));right:max(14px,env(safe-area-inset-right));font:10px ui-monospace,monospace;letter-spacing:.2em;color:#6e7c92;background:rgba(0,0,0,.25);border:1px solid #ffffff22;padding:5px 8px;border-radius:6px;pointer-events:auto}
-#sub{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;width:min(88vw,640px);text-align:center;pointer-events:none;opacity:0;transition:opacity .45s;z-index:5}
+#vtog{position:absolute;top:max(40px,calc(env(safe-area-inset-top) + 26px));right:max(14px,env(safe-area-inset-right));font:10px ui-monospace,monospace;letter-spacing:.2em;color:#6e7c92;background:rgba(0,0,0,.35);border:1px solid #ffffff22;padding:5px 8px;border-radius:6px;pointer-events:auto;cursor:pointer}
+#sub{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;width:min(88vw,640px);text-align:center;pointer-events:none;opacity:0;transition:opacity .45s;z-index:18}
 #sub b{display:block;font-size:9px;letter-spacing:.4em;margin-bottom:5px;font-weight:400}
 #sub span{display:block;font-size:clamp(14px,3.9vw,19px);line-height:1.5;letter-spacing:.04em;text-shadow:0 0 8px #000,0 0 18px #000,0 1px 2px #000;font-family:Georgia,"Times New Roman",serif}
 #sub.n b{color:#7f8ea5}#sub.n span{color:#e8eef8}
@@ -52,10 +52,10 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-acti
 @media (pointer:coarse),(max-width:850px){#sub{bottom:196px}}
 #start em{display:block;margin-top:14px;font-style:normal;font-size:9px;letter-spacing:.3em;color:#8fa0b8;opacity:.85}
 #dead{transition:opacity 2.2s}
-#endc{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;transition:opacity 3s;z-index:6;text-align:center;padding:30px}
+#endc{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;transition:opacity 3s;z-index:26;text-align:center;padding:30px}
 #endc>*:not(canvas){opacity:0;transition:opacity 2s;margin:0;position:relative;z-index:1}
 #illE{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
-#illS{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(78vw,380px);height:min(78vw,380px);pointer-events:none;opacity:.55;transition:opacity .8s}
+#illS{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(78vw,380px);height:min(78vw,380px);pointer-events:none;opacity:.55;transition:opacity .8s;z-index:2}
 #bh{display:block;margin-top:18px;font-style:normal;font-size:12px;letter-spacing:.5em;color:#ff5c61;opacity:0;animation:bhin 3s 2.4s forwards,pl 2.2s 5.4s infinite;text-shadow:0 0 12px #ff5c61aa}
 @keyframes bhin{to{opacity:1}}
 body.rm #bh{animation:none;opacity:1}@media (prefers-reduced-motion:reduce){#bh{animation:none;opacity:1}}
@@ -65,47 +65,74 @@ body.rm #bh{animation:none;opacity:1}@media (prefers-reduced-motion:reduce){#bh{
 #e1{font:700 clamp(40px,12vw,84px)/1 ui-monospace,monospace;letter-spacing:.2em;color:#fff;text-shadow:0 0 26px #ff4d79}
 #e2{font-size:clamp(14px,4vw,22px);letter-spacing:.45em;color:#ff4d79}
 #e3,#e4{font:italic clamp(12px,3.4vw,16px) Georgia,serif;color:#8fa0b8;letter-spacing:.05em;max-width:80vw}
-#e5{pointer-events:auto;background:none;border:1px solid #ff4d7988;color:#ff4d79;font:700 12px ui-monospace,monospace;letter-spacing:.3em;padding:12px 20px;border-radius:8px;margin-top:10px}
-.esc{position:fixed;left:0;right:0;top:0;z-index:8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(#12090ccc,#12090c00);pointer-events:none;font-size:11px;letter-spacing:.08em;color:#f1e6d6}
+#e5{pointer-events:auto;background:none;border:1px solid #ff4d7988;color:#ff4d79;font:700 12px ui-monospace,monospace;letter-spacing:.3em;padding:12px 20px;border-radius:8px;margin-top:10px;cursor:pointer}
+.esc{position:fixed;left:0;right:0;top:0;z-index:28;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:linear-gradient(#12090ccc,#12090c00);pointer-events:none;font-size:11px;letter-spacing:.08em;color:#f1e6d6}
 .esc>*{pointer-events:auto}
 .esc .why{flex:1 1 220px;line-height:1.4;color:#f1e6d6;text-shadow:0 1px 3px #000}.esc .why b{color:#ff5c61}
 .esc a,.esc button{font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:#12090c;background:#f1e6d6;border:0;border-radius:6px;padding:8px 11px;text-decoration:none;cursor:pointer;min-height:34px;display:inline-flex;align-items:center}
 .esc a.pri{background:#ff5c61}.esc a:focus-visible,.esc button:focus-visible,#vtog:focus-visible,#mtog:focus-visible{outline:2px solid #9dff7a;outline-offset:2px}
-#mtog{position:absolute;top:max(40px,calc(env(safe-area-inset-top) + 26px));right:calc(max(14px,env(safe-area-inset-right)) + 92px);font:10px ui-monospace,monospace;letter-spacing:.2em;color:#f1e6d6;background:rgba(0,0,0,.35);border:1px solid #ffffff33;padding:5px 8px;border-radius:6px;pointer-events:auto}
+#mtog{position:absolute;top:max(40px,calc(env(safe-area-inset-top) + 26px));right:calc(max(14px,env(safe-area-inset-right)) + 92px);font:10px ui-monospace,monospace;letter-spacing:.2em;color:#f1e6d6;background:rgba(0,0,0,.35);border:1px solid #ffffff33;padding:5px 8px;border-radius:6px;pointer-events:auto;cursor:pointer}
 .hud{padding-top:max(64px,calc(env(safe-area-inset-top) + 52px))}.tr{top:max(64px,calc(env(safe-area-inset-top) + 52px))}
 #vtog{top:max(92px,calc(env(safe-area-inset-top) + 78px))}#mtog{top:max(92px,calc(env(safe-area-inset-top) + 78px))}
-@media (max-width:520px){.mis{max-width:calc(100% - 200px)}.esc{font-size:10px}.esc .why{flex-basis:100%}.hud{padding-top:max(104px,calc(env(safe-area-inset-top) + 92px))}#vtog,#mtog{top:max(140px,calc(env(safe-area-inset-top) + 126px))}}
+@media (max-width:520px){.mis{max-width:calc(100% - 170px)}.esc{font-size:10px}.esc .why{flex-basis:100%}.hud{padding-top:max(108px,calc(env(safe-area-inset-top) + 96px))}#vtog,#mtog{top:max(142px,calc(env(safe-area-inset-top) + 128px))}}
 body.rm #grain{animation:none}body.rm #start b,body.rm #start span,body.rm #sub.t span{animation:none}
 @media (prefers-reduced-motion:reduce){#grain{animation:none}#start b,#start span,#sub.t span{animation:none}}
 
 /* cinematic stylized realism + branching story UI */
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:saturate(1.12) contrast(1.06)}
-#storyPanel{position:fixed;left:12px;top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(340px,88vw);z-index:7;pointer-events:none;background:linear-gradient(135deg,rgba(8,13,23,.78),rgba(25,13,24,.58));border:1px solid rgba(120,205,255,.25);border-left:2px solid #7ad7ff;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);padding:12px 14px;color:#dcecff;border-radius:10px;font-family:system-ui,sans-serif}
+#storyPanel{position:fixed;left:12px;top:calc(max(108px,env(safe-area-inset-top)+96px) + 92px);width:min(340px,88vw);z-index:7;pointer-events:none;background:linear-gradient(135deg,rgba(8,13,23,.78),rgba(25,13,24,.58));border:1px solid rgba(120,205,255,.25);border-left:2px solid #7ad7ff;box-shadow:0 12px 35px #0008;backdrop-filter:blur(12px);padding:12px 14px;color:#dcecff;border-radius:10px;font-family:system-ui,sans-serif}
 #storyPanel .ey{font:10px ui-monospace,monospace;letter-spacing:.25em;color:#82dfff}#storyPanel h3{margin:5px 0;font-size:15px;font-weight:650}#storyPanel p{margin:5px 0;font-size:12px;line-height:1.5;color:#c6d5e7}#storyPanel .bar{height:2px;background:#ffffff20;margin-top:8px}#storyPanel .bar i{display:block;width:0;height:2px;background:#7ad7ff;transition:width .25s}#storyPanel #questText{font-size:11px;color:#fff}
-#choiceModal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(2,4,10,.78);backdrop-filter:blur(8px);padding:20px;pointer-events:auto;touch-action:pan-y}#choiceModal .sheet{position:relative;z-index:51;width:min(560px,94vw);max-height:84dvh;overflow:auto;padding:22px;border:1px solid #8bdfff55;border-radius:16px;background:linear-gradient(145deg,#101c2b,#1c1020);box-shadow:0 20px 60px #000b;color:#edf5ff;font-family:system-ui,sans-serif;pointer-events:auto;overscroll-behavior:contain}#choiceModal small{font:10px ui-monospace;letter-spacing:.3em;color:#81dfff}#choiceModal h2{font-size:22px;margin:8px 0}#choiceModal p{font-size:14px;line-height:1.65;color:#c9d7e8}#choiceModal button{position:relative;z-index:52;display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:10px;border:1px solid #82dfff66;background:#ffffff0c;color:#fff;font-size:14px;pointer-events:auto;cursor:pointer;touch-action:manipulation;min-height:48px;-webkit-appearance:none;appearance:none}#choiceModal button:active{background:#77cfff40}#choiceModal button:disabled{opacity:.6}#choiceModal button span{display:block;font-size:11px;color:#a5bfd7;margin-top:4px}
-#mapHud{position:fixed;right:14px;top:max(192px,calc(env(safe-area-inset-top) + 176px));width:142px;height:142px;z-index:6;pointer-events:none;opacity:0;transition:opacity .5s;filter:drop-shadow(0 8px 18px #0009)}#mapHud canvas{display:block;width:100%;height:100%;border:1px solid #7ad7ff55;border-radius:50%;background:rgba(3,8,14,.82)}#mapHud .mapLabel{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:8px ui-monospace,monospace;letter-spacing:.18em;color:#a9eaff;text-shadow:0 1px 4px #000}
-#blink{position:fixed;inset:0;z-index:40;opacity:0;pointer-events:none;background:#000;transition:opacity .13s ease}
-#exitCar{position:fixed;left:50%;top:72%;transform:translate(-50%,-50%);z-index:45;display:none;min-width:min(300px,82vw);padding:17px 22px;border:1px solid #ff5c61;background:linear-gradient(135deg,#200d13ee,#080b13ee);color:#fff;font:700 12px ui-monospace,monospace;letter-spacing:.22em;border-radius:10px;box-shadow:0 10px 40px #000b,0 0 24px #ff365544;cursor:pointer;touch-action:manipulation}
-#exitCar:active{transform:translate(-50%,-50%) scale(.98);background:#4a1720}
-@media(max-width:520px){#mapHud{top:max(286px,calc(env(safe-area-inset-top) + 270px));right:10px;width:118px;height:118px}#choiceModal .sheet{padding:18px}#exitCar{top:68%}}
-@media(max-width:520px){#storyPanel{top:calc(max(104px,env(safe-area-inset-top)+92px) + 52px);width:min(300px,84vw);padding:9px 11px}#storyPanel h3{font-size:13px}#storyPanel p{font-size:11px}}
+#choiceModal{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(2,4,10,.76);backdrop-filter:blur(8px);padding:20px;pointer-events:auto}#choiceModal .sheet{width:min(560px,94vw);padding:22px;border:1px solid #8bdfff44;border-radius:16px;background:linear-gradient(145deg,#101c2b,#1c1020);box-shadow:0 20px 60px #000b;color:#edf5ff;font-family:system-ui,sans-serif;pointer-events:auto}#choiceModal small{font:10px ui-monospace;letter-spacing:.3em;color:#81dfff}#choiceModal h2{font-size:22px;margin:8px 0}#choiceModal p{font-size:14px;line-height:1.65;color:#c9d7e8}#choiceModal button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border-radius:10px;border:1px solid #82dfff55;background:#ffffff12;color:#fff;font-size:14px;pointer-events:auto;cursor:pointer;touch-action:manipulation}#choiceModal button:active,#choiceModal button:hover{background:#77cfff30}#choiceModal button span{display:block;font-size:11px;color:#a5bfd7;margin-top:4px}
 
 /* reliable mobile start hit-target */
-#start{pointer-events:auto;z-index:20;cursor:pointer;touch-action:manipulation}
-#start b,#start span,#start em{pointer-events:auto;cursor:pointer}
+#start{pointer-events:auto!important;z-index:25;cursor:pointer;touch-action:manipulation}
+#start b,#start span,#start em,#start u{pointer-events:auto;cursor:pointer}
 #fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:9;background:radial-gradient(ellipse at center,rgba(255,225,225,.85),rgba(255,20,50,.55) 70%)}
 #grade{position:fixed;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(180deg,rgba(40,120,170,.38),rgba(170,30,90,.3))}
 #scan{position:fixed;inset:0;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 1px,transparent 1px 3px)}
-#choiceModal button{cursor:pointer}
+
+/* Mini-map radar */
+#minimapWrap{position:fixed;right:14px;top:max(140px,calc(env(safe-area-inset-top) + 126px));width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,rgba(10,18,30,.88),rgba(5,8,15,.95));border:1.5px solid rgba(122,215,255,.35);box-shadow:0 8px 28px #000b,inset 0 0 16px rgba(39,225,255,.12);z-index:8;pointer-events:none;display:none;overflow:hidden}
+#minimap{width:100%;height:100%;display:block}
+#mmLabel{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font:8px ui-monospace,monospace;letter-spacing:.18em;color:#82dfff;opacity:.85;white-space:nowrap}
+
+/* Eye-blink eyelids, car cockpit & exit button */
+.eyelid{position:fixed;left:0;width:100%;height:52%;background:#020306;z-index:24;pointer-events:none;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+#lidTop{top:0;transform:translateY(-100%)}
+#lidBot{bottom:0;transform:translateY(100%)}
+body.blink #lidTop,body.blink #lidBot{transform:translateY(0)}
+#carCockpit{position:fixed;inset:0;pointer-events:none;z-index:5;display:none}
+#carDash{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#0b0e15,#040609);border-top:2px solid #1e2636;box-shadow:0 -12px 35px #000c}
+#carWheel{position:absolute;left:24%;bottom:-38px;width:150px;height:150px;border:12px solid #151922;border-radius:50%;box-shadow:inset 0 0 10px #000;transition:transform .12s linear}
+#carPillarL,#carPillarR{position:absolute;top:0;bottom:20%;width:26px;background:#07090e}
+#carPillarL{left:0;transform:skewX(-10deg);transform-origin:top left}
+#carPillarR{right:0;transform:skewX(10deg);transform-origin:top right}
+#carRadioBadge{position:absolute;left:50%;top:18%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(10,16,28,.85);border:1px solid rgba(39,225,255,.35);font:10px ui-monospace,monospace;letter-spacing:.22em;color:#27e1ff}
+#windshieldCrack{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+#hoodSmoke{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:220px;height:160px;opacity:0;transition:opacity 1.2s;pointer-events:none;background:radial-gradient(ellipse at bottom,rgba(185,200,220,.26),rgba(120,135,155,.08) 52%,transparent 75%);filter:blur(10px);animation:smokeDrift 3.6s ease-in-out infinite}
+@keyframes smokeDrift{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-46%) translateY(-16px) scale(1.12)}}
+#carActionWrap{position:fixed;left:50%;bottom:28%;transform:translateX(-50%);z-index:26;display:none;flex-direction:column;align-items:center;gap:10px;pointer-events:auto}
+#carActionBtn{pointer-events:auto;cursor:pointer;padding:15px 28px;border-radius:12px;border:1px solid #ff5c61;background:linear-gradient(135deg,#1d1018,#0f1826);color:#fff;font:700 13px ui-monospace,monospace;letter-spacing:.24em;box-shadow:0 12px 35px #000c,0 0 22px rgba(255,92,97,.35);touch-action:manipulation;min-width:250px;text-align:center}
+#carActionBtn:active{transform:scale(.97);background:#ff5c6133}
+#unstuckBtn{position:absolute;top:max(92px,calc(env(safe-area-inset-top) + 78px));right:calc(max(14px,env(safe-area-inset-right)) + 184px);font:10px ui-monospace,monospace;letter-spacing:.18em;color:#82dfff;background:rgba(0,0,0,.35);border:1px solid #82dfff44;padding:5px 8px;border-radius:6px;pointer-events:auto;cursor:pointer;display:none}
+@media (max-width:520px){
+ #unstuckBtn{top:max(174px,calc(env(safe-area-inset-top) + 160px));right:max(14px,env(safe-area-inset-right))}
+ #minimapWrap{top:max(206px,calc(env(safe-area-inset-top) + 192px));width:102px;height:102px}
+ #storyPanel{display:none}
+}
 </style></head><body>
 <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#12090c;color:#f1e6d6;font:15px/1.6 ui-monospace,monospace;text-align:center;padding:24px;z-index:20">404 &mdash; this page doesn&rsquo;t exist.<br>Enable JavaScript to see the lost signal, or <a href="/" style="color:#ff5c61">go home</a>.</div></noscript>
 <nav class="esc" aria-label="Page not found"><div class="why"><b>404 &middot; PAGE NOT FOUND.</b> Nothing lives at <span id="miss">this address</span>. It may have moved, or the link is wrong. The game below is just the scenery.</div><a class="pri" href="/" id="homeL">&#9749; BACK TO FRESH COFFEE</a><button id="backB" type="button">&larr; BACK</button></nav>
-<aside id="storyPanel"><div class="ey">VANTA CITY · CASE FILE</div><h3 id="questTitle">THE FLOODED ARCHIVE</h3><p id="questText">Radio contact lost. Reach the first marked story site.</p><p id="routeText">DECISIONS 0/3 · TRUST 0</p><div class="bar"><i id="questBar"></i></div></aside><div id="mapHud" aria-hidden="true"><canvas id="miniMap" width="280" height="280"></canvas><div class="mapLabel" id="mapLabel">NORTH ↑</div></div><div id="choiceModal"><div class="sheet"><small id="choiceEy">INTERACTION</small><h2 id="choiceTitle">...</h2><p id="choiceBody"></p><div id="choiceButtons"></div></div></div><canvas id="gl"></canvas><div id="grade"></div><div id="scan"></div><div id="fl"></div><div id="vig"></div><div id="red"></div><div id="grain"></div>
+<aside id="storyPanel"><div class="ey">VANTA CITY · CASE FILE</div><h3 id="questTitle">THE LAST TRANSMISSION</h3><p id="questText">Find the people who remember the blackout.</p><p id="routeText">CHOICES 0/3 · TRUST 0</p><div class="bar"><i id="questBar"></i></div></aside><div id="choiceModal"><div class="sheet"><small id="choiceEy">INTERACTION</small><h2 id="choiceTitle">...</h2><p id="choiceBody"></p><div id="choiceButtons"></div></div></div><canvas id="gl"></canvas><div id="grade"></div><div id="scan"></div><div id="fl"></div><div id="vig"></div><div id="red"></div><div id="grain"></div>
+<div id="lidTop" class="eyelid"></div><div id="lidBot" class="eyelid"></div>
+<div id="carCockpit"><div id="carPillarL"></div><div id="carPillarR"></div><svg id="windshieldCrack" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="rgba(225,240,255,.32)" stroke-width=".35" fill="none"><path d="M58 68 L44 50 L31 44 M58 68 L69 48 L82 41 M58 68 L53 84 M44 50 L38 30 M69 48 L74 28 M44 50 L57 43 L69 48"/><circle cx="58" cy="68" r="3.2" stroke="rgba(255,255,255,.4)"/></g></svg><div id="hoodSmoke"></div><div id="carRadioBadge">FM 104.9 · DRIVING</div><div id="carDash"><div id="carWheel"></div></div></div>
+<div id="carActionWrap"><button id="carActionBtn" type="button">TRY STARTING THE ENGINE AGAIN</button></div>
+<div id="minimapWrap"><canvas id="minimap" width="140" height="140"></canvas><div id="mmLabel">RADAR</div></div>
 <div class="hud">
  <div class="brand">VANTA CITY <i>// 404</i></div>
  <div class="who" id="who">ME · LOADING 0%</div>
- <button id="vtog" type="button" aria-label="Toggle narrator voice">VOICE ON</button><button id="mtog" type="button" aria-label="Mute all sound">SOUND ON</button>
- <div class="mis" id="mis"><span id="mt">Reach the Flooded Archive</span><small id="tapes">TAPES 0/3</small><small id="flr"></small></div>
+ <button id="vtog" type="button" aria-label="Toggle narrator voice">VOICE ON</button><button id="mtog" type="button" aria-label="Mute all sound">SOUND OFF</button><button id="unstuckBtn" type="button" aria-label="Unstuck to nearest road">UNSTUCK</button>
+ <div class="mis" id="mis"><span id="mt">Find the lost signal</span><small id="tapes">TAPES 0/3</small><small id="flr"></small></div>
  <div class="tr">WASD · MOUSE · E · SHIFT<br>V · VOICE · M · MUTE<br>F · FLARE · Q · QUALITY</div>
  <div id="prompt"></div><div id="prog"><i></i></div><div id="toast"></div>
  <div class="bm"><span id="arr">▲</span><span id="dist">—</span></div>
@@ -115,7 +142,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}#gl{filter:satura
  <div style="display:flex;gap:12px;align-items:flex-end"><button class="act" id="flb" style="width:64px;height:64px;font-size:12px">FLARE</button><button class="act" id="act">HOLD<br>E</button></div>
 </div>
 <canvas id="illS" width="380" height="380"></canvas>
-<div id="start"><b>404</b><span>TAP TO ENTER</span><u id="bh" style="text-decoration:none">IT'S BEHIND YOU</u><em>HEADPHONES · SOUND ON · NARRATED</em></div><div id="blink"></div><button id="exitCar" type="button">GET OUT OF THE CAR</button>
+<div id="start" role="button" tabindex="0"><b>404</b><span>TAP TO ENTER</span><u id="bh" style="text-decoration:none">SIGNAL DETECTED</u><em>HEADPHONES · TAP SOUND ON FOR AUDIO</em></div>
 <div id="sub"><b id="subw"></b><span id="subt"></span></div>
 <div id="endc"><canvas id="illE"></canvas><small id="e0">ENDING 1/3</small><b id="e1">404</b><span id="e2">ME NOT FOUND</span><small id="e3"></small><small id="e4"></small><button id="e5" type="button">LOAD AGAIN</button><small id="e6"></small></div>
 <div id="dead"></div><div id="fatal"></div>
@@ -127,15 +154,41 @@ var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch
 try{$('miss').textContent=decodeURIComponent(location.pathname+location.search).slice(0,60)||'this address'}catch(_){}
 $('backB').addEventListener('click',function(){var same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}if(history.length>1&&same)history.back();else location.href='/'});
 var started=false;
+window.__beginGame=function(){
+ if(started)return;
+ started=true;
+ var s=$('start');if(s)s.style.display='none';
+ var il=$('illS');if(il)il.style.display='none';
+ if(window.__startScene)window.__startScene();
+};
+(function(){
+ var s=$('start');
+ if(!s)return;
+ var tap=function(e){
+  if(e&&e.target&&e.target.closest&&e.target.closest('.esc'))return;
+  if(!started){
+   if(e&&e.cancelable)e.preventDefault();
+   window.__beginGame();
+  }
+ };
+ s.addEventListener('click',tap);
+ s.addEventListener('touchend',tap,{passive:false});
+ s.addEventListener('pointerup',tap);
+ document.addEventListener('click',function(e){
+  if(!started&&!e.target.closest('.esc')&&!e.target.closest('button')&&!e.target.closest('a'))tap(e);
+ },true);
+ document.addEventListener('touchend',function(e){
+  if(!started&&!e.target.closest('.esc')&&!e.target.closest('button')&&!e.target.closest('a'))tap(e);
+ },{capture:true,passive:false});
+})();
 function fatal(m){var e=$('fatal');e.textContent=m;e.style.display='grid'}
-document.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(!$('choiceModal')||$('choiceModal').style.display!=='grid')e.preventDefault()},{passive:false});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 window.addEventListener('error',function(e){if(window.__ok||window.__loading)return;if(!e||!e.message||e.target&&e.target!==window)return;fatal('VANTA CITY failed to start: '+e.message)});
 // grain
 (function(){var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d'),d=g.createImageData(128,128);for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);$('grain').style.backgroundImage='url('+c.toDataURL()+')'})();
 window.__loading=true;
 function loadThree(list,cb){if(window.THREE)return cb(true);var s=list.shift();if(!s)return cb(false);var el=document.createElement('script'),done=false,to;function nx(){if(done)return;done=true;clearTimeout(to);window.THREE?cb(true):loadThree(list,cb)}el.src=s;el.crossOrigin='anonymous';el.onload=nx;el.onerror=nx;to=setTimeout(nx,9000);document.head.appendChild(el)}
-// NOTE: no local '/three.min.js' - on a 404 route the host answers it with this HTML page, which breaks the load
 loadThree(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'],function(ok){window.__loading=false;
  if(!ok)return fatal('Could not load the 3D engine. Check your connection and reload.');
  try{init();window.__ok=true}catch(e){console.error(e);fatal('VANTA CITY failed to start: '+e.message)}
@@ -164,9 +217,9 @@ function cv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;ret
 function tex(c,rep){var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping}return t}
 var PI=Math.PI;
 var P_=76,RD=16,N=5,W=N*P_+RD;
-function rc(i){return i*P_+8}            // road centre
-function bo(i){return i*P_+16}           // block origin
-var cols=[];                              // colliders
+function rc(i){return i*P_+8}
+function bo(i){return i*P_+16}
+var cols=[];
 function col(x0,z0,x1,z1,tall){cols.push({x0:x0,z0:z0,x1:x1,z1:z1,t:!!tall})}
 
 // ---------- instanced primitive lists ----------
@@ -179,7 +232,7 @@ function buildInst(list,geo,mat){if(!list.length)return;var m=new THREE.Instance
 // ---------- textures ----------
 var glowTex=(function(){var c=cv(64,64),g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return tex(c)})();
 var FAC=[{wall:'#1a1d27',lit:['#ffd27a','#ffb85c','#bfe8ff']},{wall:'#20232e',lit:['#ffe0a0','#ffcf8a','#fff']},{wall:'#17222a',lit:['#9fe8ff','#ffe0a0','#ff8fb0']},{wall:'#241c26',lit:['#ffcf8a','#d4a8ff','#ffffff']}];
-var facMats=FAC.map(function(v,vi){
+var facMats=FAC.map(function(v){
  var A=cv(128,256),B=cv(128,256),a=A.getContext('2d'),b=B.getContext('2d');
  a.fillStyle=v.wall;a.fillRect(0,0,128,256);b.fillStyle='#000';b.fillRect(0,0,128,256);
  for(var i=0;i<240;i++){a.fillStyle='rgba(0,0,0,'+(rnd()*.2)+')';a.fillRect(rnd()*128,rnd()*256,rnd()*16+2,rnd()*44+4)}
@@ -211,7 +264,6 @@ var roadTex=(function(){var S=2048,c=cv(S,S),g=c.getContext('2d'),k=S/W;
 // ---------- materials ----------
 var matBox=new THREE.MeshStandardMaterial({roughness:.78,metalness:.18}),
  matEm=new THREE.MeshBasicMaterial(),matCyl=new THREE.MeshStandardMaterial({roughness:.75,metalness:.3});
-var roofMat=new THREE.MeshStandardMaterial({color:0x2a2f38,roughness:.9});
 
 // ---------- ground ----------
 var road=new THREE.Mesh(new THREE.PlaneGeometry(W,W),new THREE.MeshStandardMaterial({map:roadTex,roughness:.42,metalness:.25}));road.rotation.x=-PI/2;road.position.set(W/2,0,W/2);scene.add(road);
@@ -232,7 +284,7 @@ function face(b,s){var cx=b.x0+b.w/2,cz=b.z0+b.d/2;
  if(s===2)return{px:cx,pz:b.z0+b.d,ry:0,len:b.w};return{px:cx,pz:cz-b.d/2,ry:PI,len:b.w}}
 
 // ---------- buildings ----------
-var BAL=[],redLights=[],tops=[];
+var redLights=[];
 function building(x0,z0,w,d,h,vi,roadSides,opt){
  opt=opt||{};var g=new THREE.BoxGeometry(w,h,d),uv=g.attributes.uv,fw=[d,d,0,0,w,w],off=rnd();
  for(var f=0;f<6;f++)for(var k=0;k<4;k++){var i=f*4+k;if(f===2||f===3)uv.setXY(i,.016,.992);else uv.setXY(i,uv.getX(i)*fw[f]/8.8+off,uv.getY(i)*h/28.8)}
@@ -253,7 +305,7 @@ function building(x0,z0,w,d,h,vi,roadSides,opt){
  }
  if(!opt.plain&&roadSides){
   for(var si=0;si<roadSides.length;si++){var s=roadSides[si],fc=face(b,s),nx=Math.sin(fc.ry),nz=Math.cos(fc.ry);
-   if(h<24&&rnd()<.55||h>=24&&rnd()<.4){ // apartment balconies
+   if(h<24&&rnd()<.55||h>=24&&rnd()<.4){
     var rows=Math.min(4,(h/3.6|0)-1);for(var r=1;r<=rows;r++){var by=.25+r*3.6+1.2,bl=fc.len*.7;
      add(LB,fc.px+nx*.55,by,fc.pz+nz*.55,bl,.14,1.1,'#2b2e35',fc.ry);add(LB,fc.px+nx*1.05,by+.5,fc.pz+nz*1.05,bl,.9,.05,'#1a1c21',fc.ry)}}
    if(rnd()<.5){
@@ -280,7 +332,6 @@ function lampSet(list,fl){if(!list.length)return;var hm=new THREE.MeshBasicMater
 
 // ---------- world generation ----------
 var BLOCKS=[],vend=[],tapes=[],parkB={i:3,j:3},conB={i:1,j:3};
-var trashPos=[];
 for(var bi=0;bi<N;bi++)for(var bj=0;bj<N;bj++){
  var bx=bo(bi),bz=bo(bj),isPark=bi===parkB.i&&bj===parkB.j,isCon=bi===conB.i&&bj===conB.j;
  var slab=new THREE.Mesh(new THREE.BoxGeometry(60,.25,60),isPark?grassMat:slabMat);slab.position.set(bx+30,.125,bz+30);scene.add(slab);
@@ -288,40 +339,35 @@ for(var bi=0;bi<N;bi++)for(var bj=0;bj<N;bj++){
  var center=1-Math.hypot(bi-2,bj-2)/3;
  for(var li=0;li<2;li++)for(var lj=0;lj<2;lj++){
   var x0=bx+(li?33:3),z0=bz+(lj?33:3);
-  if(rnd()<.1){ // empty lot clutter
+  if(rnd()<.1){
    for(var cI=0;cI<5;cI++){var cx=x0+R(2,22),cz=z0+R(2,22);add(LB,cx,.25+.4,cz,R(.7,1.2),.8,R(.7,1.2),pick(['#5a4a2c','#3a3328']),R(0,3));add(LS,cx+1.5,.25+.35,cz+.8,.8,.55,.8,'#0b0b0d')}
    col(x0,z0,x0+24,z0+24);var fence=new THREE.Mesh(new THREE.BoxGeometry(24,2,.1),new THREE.MeshStandardMaterial({color:0x2d3138,roughness:.6,metalness:.6,transparent:true,opacity:.55}));fence.position.set(x0+12,1.25,li?z0:z0+24);scene.add(fence);continue}
   var kind=rnd(),hh,ww=R(19,24),dd=R(19,24);
   if(kind<.3)hh=R(8,12);else if(kind<.7)hh=R(14,26);else hh=R(30,56)*(.7+.5*center);
   var ox=x0+(li?0:24-ww),oz=z0+(lj?0:24-dd);
   var sides=[li?0:1,lj?2:3];
-  var bl=building(ox,oz,ww,dd,hh,(rnd()*4)|0,sides);
+  building(ox,oz,ww,dd,hh,(rnd()*4)|0,sides);
   if(hh>30&&rnd()<.6){building(ox+ww*.2,oz+dd*.2,ww*.6,dd*.6,R(6,14),(rnd()*4)|0,null,{nocol:true,plain:true});}
  }
- // alley dumpsters
  [[bx+28.4,bz+9],[bx+31.6,bz+51],[bx+9,bz+31.6],[bx+51,bz+28.4]].forEach(function(p){if(rnd()<.8){add(LB,p[0],.25+.65,p[1],1.4,1.3,2.2,pick(['#1d3a2c','#233246','#3a2a1e']),R(-.2,.2));col(p[0]-.8,p[1]-1.2,p[0]+.8,p[1]+1.2)}});
- // sidewalk clutter
  for(var ci=0;ci<9;ci++){var e=(rnd()*4)|0,t=R(5,55),ofs=R(1.1,2.6),px,pz,ndx=0,ndz=0;
   if(e===0){px=bx+t;pz=bz+ofs;ndz=-1}else if(e===1){px=bx+t;pz=bz+60-ofs;ndz=1}else if(e===2){px=bx+ofs;pz=bz+t;ndx=-1}else{px=bx+60-ofs;pz=bz+t;ndx=1}
   var ty=rnd(),ang=Math.atan2(ndx,ndz);
   if(ty<.28){add(LB,px,.25+.5,pz,.9,1,.9,pick(['#5a4a2c','#4a3a24']),R(0,3));if(rnd()<.5)add(LB,px,.25+1.4,pz,.7,.8,.7,'#4a3a24',R(0,3));col(px-.5,pz-.5,px+.5,pz+.5)}
   else if(ty<.5){for(var tb=0;tb<3;tb++)add(LS,px+R(-.5,.5),.25+.4,pz+R(-.5,.5),R(.7,1),R(.6,.9),R(.7,1),'#0a0a0c')}
   else if(ty<.68){var vc=pick(['#ff3d7a','#27e1ff','#ffb02e','#43ff9a']);add(LB,px,.25+1,pz,1,2,.8,'#20242b',ang);add(LE,px+ndx*.42,.25+1.15,pz+ndz*.42,.8,1.3,.05,new THREE.Color(vc).multiplyScalar(.45).getStyle(),ang);col(px-.6,pz-.6,px+.6,pz+.6);vend.push({x:px,z:pz})}
-  else if(ty<.85){add(LB,px,.25+.5,pz,ndx?.5:1.6,.1,ndx?1.6:.5,'#3a2a1e',0);add(LB,px,.25+.9,pz-ndz*.2-ndx*0,ndx?.1:1.6,.6,ndx?1.6:.1,'#3a2a1e');add(LB,px,.25+.25,pz,.15,.5,.15,'#111');col(px-.9,pz-.9,px+.9,pz+.9)}
+  else if(ty<.85){add(LB,px,.25+.5,pz,ndx?.5:1.6,.1,ndx?1.6:.5,'#3a2a1e',0);add(LB,px,.25+.9,pz-ndz*.2,ndx?.1:1.6,.6,ndx?1.6:.1,'#3a2a1e');add(LB,px,.25+.25,pz,.15,.5,.15,'#111');col(px-.9,pz-.9,px+.9,pz+.9)}
   else{add(LC,px,.25+.4,pz,.35,.8,.35,'#d96a1a');add(LN,px,.25+.45,pz,.3,.9,.3,'#d96a1a')}
  }
- // street sign pole + bus stop
  if(rnd()<.35){var sx=bx+R(14,46),sz=bz+1.2;add(LC,sx,2.2,sz,.06,4,.06,'#2a2d33');add(LB,sx,3.9,sz,1.2,.6,.06,'#0d4a3a');col(sx-.15,sz-.15,sx+.15,sz+.15)}
  if(rnd()<.2){var bsx=bx+30,bsz=bz+2.2;add(LB,bsx,.25+1.2,bsz-.9,3,2.4,.05,'#15202a');add(LB,bsx,.25+2.45,bsz,3.3,.12,1.9,'#22262c');add(LB,bsx,.25+.5,bsz-.5,2.4,.1,.5,'#3a2a1e');add(LE,bsx+1.7,.25+1.4,bsz,.1,2,.5,'#2a5a6a');col(bsx-1.6,bsz-1,bsx+1.6,bsz+1)}
  BLOCKS.push({i:bi,j:bj});
 }
-// poles & cables
 var cableV=[];
 for(var ri=0;ri<=N;ri++){var cz2=rc(ri)+9.3,prev=null;for(var si2=0;si2<N;si2++)for(var po=0;po<2;po++){var ppx=bo(si2)+(po?44:16);add(LC,ppx,4.8,cz2,.16,9.6,.16,'#2b2118');add(LB,ppx,9,cz2,.1,.12,3,'#2b2118');col(ppx-.3,cz2-.3,ppx+.3,cz2+.3);
  if(prev){for(var ln=-1;ln<=1;ln++){var za=prev.z+ln*1.2,zb=cz2+ln*1.2,ya=9;for(var sg=0;sg<8;sg++){var t0=sg/8,t1=(sg+1)/8,s0=Math.sin(t0*PI)*.9,s1=Math.sin(t1*PI)*.9;cableV.push(prev.x+(ppx-prev.x)*t0,ya-s0,za+(zb-za)*t0,prev.x+(ppx-prev.x)*t1,ya-s1,za+(zb-za)*t1)}}}
  prev={x:ppx,z:cz2}}}
 var cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(cableV,3));scene.add(new THREE.LineSegments(cg,new THREE.LineBasicMaterial({color:0x0a0c10})));
-// lamps along roads
 for(var r1=0;r1<=N;r1++){for(var s1=0;s1<N;s1++){[12,48,30].forEach(function(o,oi){
   var ty=function(){var q=rnd();return q<.55?'s':q<.8?'f':'d'};
   var a=bo(s1)+o;
@@ -329,19 +375,15 @@ for(var r1=0;r1<=N;r1++){for(var s1=0;s1<N;s1++){[12,48,30].forEach(function(o,o
    lamp(a,rc(r1)+sd*9.5,0,-sd,ty());lamp(rc(r1)+sd*9.5,a,-sd,0,ty())})})}}
 lampSet(lampS,false);lampSet(lampF,true);
 if(lampD.length){var dm=new THREE.MeshBasicMaterial({color:0x1b1e24});var DH=[];lampD.forEach(function(l){add(DH,l.x+l.dx*1.1,6.95,l.z+l.dz*1.1,l.dx?.9:.4,.16,l.dx?.4:.9,'#ffffff')});buildInst(DH,new THREE.BoxGeometry(1,1,1),dm)}
-// traffic signals & street furniture at intersections
 var sigRed=new THREE.MeshBasicMaterial({color:0xff1a2a}),sigYel=new THREE.MeshBasicMaterial({color:0xffb020}),sigDead=new THREE.MeshBasicMaterial({color:0x202226}),bulb=new THREE.SphereGeometry(.13,6,6);
 for(var ia=0;ia<N;ia++)for(var ib=0;ib<N;ib++){var sx2=rc(ia)+9.5,sz2=rc(ib)+9.5;add(LC,sx2,2.8,sz2,.1,5.6,.1,'#23262c');add(LB,sx2-2.2,5.4,sz2,4.4,.12,.12,'#23262c');add(LB,sx2-4.2,5.0,sz2,.4,1.1,.3,'#111418');col(sx2-.25,sz2-.25,sx2+.25,sz2+.25);
  var st=rnd(),mm=st<.5?sigDead:st<.8?sigRed:sigYel;for(var bq=0;bq<3;bq++){var bm=new THREE.Mesh(bulb,bq===(mm===sigRed?0:mm===sigYel?1:9)?mm:sigDead);bm.position.set(sx2-4.2+.2,5.35-bq*.33,sz2);scene.add(bm)}}
-// park & beacon plaza
 var pcx=bo(parkB.i)+30,pcz=bo(parkB.j)+30;
 add(LC,pcx,.25+.2,pcz,9,.4,9,'#2a2d33');add(LC,pcx,.25+.45,pcz,7,.1,7,'#1c1f24');
 for(var tr=0;tr<26;tr++){var a2=rnd()*PI*2,rr=R(13,28),tx=pcx+Math.cos(a2)*rr,tz=pcz+Math.sin(a2)*rr;if(Math.abs(tx-pcx)>27||Math.abs(tz-pcz)>27)continue;var th=R(3,5);add(LC,tx,.25+th/2,tz,.28,th,.28,'#2b1f17');add(LN,tx,.25+th+1.8,tz,2.4,5.2,2.4,pick(['#0d2a1d','#102d1f','#0a2418']));add(LN,tx,.25+th+3.4,tz,1.7,3.8,1.7,'#0f2b1e');col(tx-.4,tz-.4,tx+.4,tz+.4)}
 for(var bn=0;bn<6;bn++){var an=bn/6*PI*2,bnx=pcx+Math.cos(an)*12,bnz=pcz+Math.sin(an)*12;add(LB,bnx,.25+.5,bnz,1.8,.12,.5,'#3a2a1e',-an+PI/2);add(LB,bnx,.25+.9,bnz,1.8,.6,.08,'#3a2a1e',-an+PI/2);col(bnx-1,bnz-1,bnx+1,bnz+1)}
 for(var hg=0;hg<4;hg++){var hx=pcx+(hg<2?-1:1)*20,hz=pcz+(hg%2?-1:1)*20;lamp(hx,hz,hg<2?1:-1,0,hg===0?'s':hg===1?'f':'d')}
-// construction site
 var kx=bo(conB.i),kz=bo(conB.j);
-for(var fz=0;fz<2;fz++)for(var fx=0;fx<2;fx++){}
 for(var fe=0;fe<20;fe++){var fp=3+fe*2.7;[[kx+fp,kz+3,0],[kx+fp,kz+57,0]].forEach(function(p){add(LB,p[0],.25+.9,p[1],2.4,1.8,.1,'#c9561a')});if(fp<20||fp>40){add(LB,kx+3,.25+.9,kz+fp,.1,1.8,2.4,'#c9561a');add(LB,kx+57,.25+.9,kz+fp,.1,1.8,2.4,'#c9561a')}}
 col(kx+2.5,kz+2.5,kx+57.5,kz+3.5);col(kx+2.5,kz+56.5,kx+57.5,kz+57.5);col(kx+2.5,kz+2.5,kx+3.5,kz+20);col(kx+2.5,kz+40,kx+3.5,kz+57.5);col(kx+56.5,kz+2.5,kx+57.5,kz+20);col(kx+56.5,kz+40,kx+57.5,kz+57.5);
 for(var cx2=0;cx2<3;cx2++)for(var cz3=0;cz3<3;cz3++){var cxp=kx+14+cx2*8,czp=kz+14+cz3*8;for(var fl2=0;fl2<4;fl2++){add(LB,cxp,.25+fl2*3.4+1.7,czp,.5,3.4,.5,'#4a4a4e');if(fl2>0)add(LB,cxp+4,.25+fl2*3.4,czp,8.4,.25,.25,'#4a4a4e'),add(LB,cxp,.25+fl2*3.4,czp+4,.25,.25,8.4,'#4a4a4e')}
@@ -350,13 +392,14 @@ add(LB,kx+44,.25+22,kz+46,.9,44,.9,'#c9a61a');add(LB,kx+34,.25+44,kz+46,26,.8,.8
 for(var cn2=0;cn2<8;cn2++){var cxx=kx+R(8,52),czz=kz+R(8,52);add(LC,cxx,.25+.4,czz,.3,.8,.3,'#d96a1a');add(LN,cxx,.25+.45,czz,.28,.9,.28,'#d96a1a')}
 [[kx+50,kz+8,'#1e5a4a'],[kx+50,kz+13,'#7a2a1e'],[kx+8,kz+50,'#2a3a6a']].forEach(function(c){add(LB,c[0],.25+1.3,c[1],6,2.6,2.4,c[2]);col(c[0]-3,c[1]-1.3,c[0]+3,c[1]+1.3)});
 for(var sp=0;sp<3;sp++)add(LN,kx+R(8,20),.25+1.2,kz+R(44,52),3,2.4,3,'#3a3226');
-// abandoned cars
+
 var carCols=['#7a1f2b','#1f3f6a','#c9c9c9','#2b2b2f','#8d7a2a','#2f5a4a'];
 function carPart(cx,cz,ang,lx,ly,lz,sx,sy,sz,c,l,rx){var ca=Math.cos(ang),sa=Math.sin(ang);add(l,cx+lx*ca+lz*sa,ly,cz-lx*sa+lz*ca,sx,sy,sz,c,ang,rx||0,0)}
 var carPos=[];
 for(var cc2=0;cc2<46&&carPos.length<30;cc2++){var horiz=rnd()<.5,line=(rnd()*(N+1))|0,along=R(14,W-14),lane=(rnd()<.5?-1:1)*3.6,cxx2,czz2,hd;
  var dd2=((along-8)%P_+P_)%P_;if(dd2<14||dd2>62)continue;
  if(horiz){cxx2=along;czz2=rc(line)+lane;hd=lane<0?0:PI}else{cxx2=rc(line)+lane;czz2=along;hd=lane<0?PI/2:-PI/2}
+ if(Math.hypot(cxx2-rc(1),czz2-(rc(0)+45))<34)continue;
  if(rnd()<.3){hd+=R(-.4,.4);}
  var cl=pick(carCols),big=rnd()<.25,L=big?2.7:2.2;
  carPart(cxx2,czz2,hd,0,.75,0,L*2,.7,1.8,cl,LB);carPart(cxx2,czz2,hd,-.1,1.3,0,L*1.05,.55,1.6,'#0a1018',LB);
@@ -364,11 +407,46 @@ for(var cc2=0;cc2<46&&carPos.length<30;cc2++){var horiz=rnd()<.5,line=(rnd()*(N+
  var hl=rnd()<.25?'#fff2c0':'#2a2d30';carPart(cxx2,czz2,hd,L-.02,.85,.55,.08,.18,.35,hl,LE);carPart(cxx2,czz2,hd,L-.02,.85,-.55,.08,.18,.35,'#2a2d30',LE);
  [[-L*.62,.95],[-L*.62,-.95],[L*.62,.95],[L*.62,-.95]].forEach(function(w2){carPart(cxx2,czz2,hd,w2[0],.4,w2[1],.8,.28,.8,'#0b0b0c',LC,PI/2)});
  var hx2=Math.abs(Math.cos(hd))*L+Math.abs(Math.sin(hd))*.95,hz2=Math.abs(Math.sin(hd))*L+Math.abs(Math.cos(hd))*.95;col(cxx2-hx2,czz2-hz2,cxx2+hx2,czz2+hz2);carPos.push({x:cxx2,z:czz2})}
-// perimeter walls
 building(-8,-8,W+16,8,36,0,null,{plain:true,nocol:true});building(-8,W,W+16,8,36,1,null,{plain:true,nocol:true});building(-8,-8,8,W+16,36,2,null,{plain:true,nocol:true});building(W,-8,8,W+16,36,3,null,{plain:true,nocol:true});
-// build instanced
 buildInst(LB,new THREE.BoxGeometry(1,1,1),matBox);buildInst(LE,new THREE.BoxGeometry(1,1,1),matEm);buildInst(LC,new THREE.CylinderGeometry(.5,.5,1,8),matCyl);buildInst(LN,new THREE.ConeGeometry(.5,1,8),matBox);buildInst(LS,new THREE.SphereGeometry(.5,8,6),matBox);
-// balcony etc already in LB
+
+// ---------- player's car & intro traffic cone / guardrail ----------
+var SX=rc(1),SZ=rc(0)+56;
+var playerCar=new THREE.Group();
+(function(){
+ var bodyM=new THREE.MeshStandardMaterial({color:0x1b2738,roughness:.35,metalness:.65});
+ var glassM=new THREE.MeshStandardMaterial({color:0x070c14,roughness:.15,metalness:.85});
+ var hlM=new THREE.MeshBasicMaterial({color:0xfff3cc});
+ var tlM=new THREE.MeshBasicMaterial({color:0xff2035});
+ var chassis=new THREE.Mesh(new THREE.BoxGeometry(2.1,.72,4.5),bodyM);chassis.position.y=.68;playerCar.add(chassis);
+ var cabin=new THREE.Mesh(new THREE.BoxGeometry(1.78,.58,2.25),glassM);cabin.position.set(0,1.26,-.18);playerCar.add(cabin);
+ [-0.68,0.68].forEach(function(hx){
+  var hl=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.1),hlM);hl.position.set(hx,.74,2.26);playerCar.add(hl);
+  var tl=new THREE.Mesh(new THREE.BoxGeometry(.46,.18,.1),tlM);tl.position.set(hx,.82,-2.26);playerCar.add(tl);
+ });
+ var wGeo=new THREE.CylinderGeometry(.38,.38,.26,12),wMat=new THREE.MeshStandardMaterial({color:0x0b0d10,roughness:.85});
+ [[-1.02,1.42],[1.02,1.42],[-1.02,-1.42],[1.02,-1.42]].forEach(function(wp){
+  var wm=new THREE.Mesh(wGeo,wMat);wm.rotation.z=PI/2;wm.position.set(wp[0],.38,wp[1]);playerCar.add(wm);
+ });
+ playerCar.position.set(SX,0,rc(0)+10);
+ scene.add(playerCar);
+})();
+
+var introCone=new THREE.Group();
+(function(){
+ var coneBody=new THREE.Mesh(new THREE.ConeGeometry(.28,.82,12),new THREE.MeshStandardMaterial({color:0xff5e14,roughness:.45,emissive:0x331000}));
+ coneBody.position.y=.44;introCone.add(coneBody);
+ var stripe=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,.2,12),new THREE.MeshBasicMaterial({color:0xf8fafc}));
+ stripe.position.y=.52;introCone.add(stripe);
+ var base=new THREE.Mesh(new THREE.BoxGeometry(.62,.07,.62),new THREE.MeshStandardMaterial({color:0x14161a,roughness:.9}));
+ base.position.y=.035;introCone.add(base);
+ introCone.position.set(SX,0,rc(0)+35);
+ scene.add(introCone);
+})();
+
+var crashCurb=new THREE.Mesh(new THREE.BoxGeometry(.65,.95,12),new THREE.MeshStandardMaterial({color:0x393f4a,roughness:.85}));
+crashCurb.position.set(SX+5.8,.47,SZ);
+scene.add(crashCurb);
 
 // ---------- lights ----------
 scene.add(new THREE.HemisphereLight(0x2a3a5a,0x0a0a10,.32));
@@ -379,7 +457,6 @@ var pl=[];for(var li2=0;li2<4;li2++){var L2=new THREE.PointLight(0xffc88a,1.7,26
 // ---------- beacon ----------
 var bcx=pcx,bcz=pcz;
 var bcoreMat=new THREE.MeshBasicMaterial({color:0xff2d5e,fog:false});
-add(LB,0,0,0,0,0,0,'#000');
 var pylon=new THREE.Mesh(new THREE.BoxGeometry(1.1,12,1.1),new THREE.MeshStandardMaterial({color:0x14161b,roughness:.5,metalness:.7}));pylon.position.set(bcx,6.25,bcz);scene.add(pylon);
 var core=new THREE.Mesh(new THREE.BoxGeometry(.5,11,.5),bcoreMat);core.position.set(bcx,6.25,bcz);scene.add(core);
 var ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.07,8,40),bcoreMat);ring.position.set(bcx,4,bcz);ring.rotation.x=PI/2;scene.add(ring);
@@ -417,14 +494,14 @@ var E={x:0,z:0,seen:false,t:0,dist:999,hold:0,stare:false,revealed:false,slow:0}
 E.rw=0;E.lungeCD=0;E.wasSeen=false;E.tip=0;
 var flares=3,flareCD=0,flrEl=$('flr');
 function updateFlareUI(){if(flrEl)flrEl.textContent='FLARES '+new Array(flares+1).join('\u25CF')+new Array(4-flares).join('\u25CB')+(coarse?'':' \u00B7 F')}
-function fireFlare(){if(state!=='play'||won||flareCD>0)return;if(flares<=0){say('NO FLARES',1000);return}
+function fireFlare(){if(state!=='play'||won||flareCD>0||introScriptActive)return;if(flares<=0){say('NO FLARES',1000);return}
  if(!(E.dist<24&&(E.seen||E.dist<10))){say('NO TARGET',900);return}
  flares--;flareCD=1.2;updateFlareUI();$('fl').style.opacity=1;try{thump(.9);burst(2600,.35,.4,'highpass')}catch(_){}
  var d=Math.hypot(E.x-me.x,E.z-me.z)||1;E.x=Math.max(2,Math.min(W-2,E.x+(E.x-me.x)/d*16));E.z=Math.max(2,Math.min(W-2,E.z+(E.z-me.z)/d*16));
  E.hold=Math.max(E.hold,3.5);E.stare=false;say('IT RECOILS',1600)}
 updateFlareUI();
 var grabT=0;
-function grab(){if(state!=='play')return;state='grabbed';grabT=0;E.hold=0;fear=1;$('fl').style.opacity=1;try{thump(1);setTimeout(function(){thump(.9)},120);burst(160,.7,.5,'lowpass')}catch(_){}say('IT HAS YOU',1400)}
+function grab(){if(state!=='play'||introScriptActive)return;state='grabbed';grabT=0;E.hold=0;fear=1;$('fl').style.opacity=1;try{thump(1);setTimeout(function(){thump(.9)},120);burst(160,.7,.5,'lowpass')}catch(_){}say('IT HAS YOU',1400)}
 function grabUpdate(dt){grabT+=dt;var ex=E.x-me.x,ez=E.z-me.z,d=Math.hypot(ex,ez)||.01;
  var ty=Math.atan2(-ex,-ez),dy=Math.atan2(Math.sin(ty-yaw),Math.cos(ty-yaw));yaw+=dy*Math.min(1,dt*9);pitch+=(.18-pitch)*Math.min(1,dt*6);
  if(d>1){var m=Math.min(d-1,dt*7);E.x-=ex/d*m;E.z-=ez/d*m}
@@ -435,21 +512,21 @@ var MN=coarse?160:320,mp=new Float32Array(MN*3);for(var mi=0;mi<MN;mi++){mp[mi*3
 var mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(mp,3));var motes=new THREE.Points(mg,new THREE.PointsMaterial({color:0xbfd8ff,size:.07,transparent:true,opacity:.35,depthWrite:false}));motes.frustumCulled=false;scene.add(motes);
 var talkHalo=new THREE.Mesh(planeG,haloMat('#9dff7a'));talkHalo.scale.set(1.3,1.3,1);talkHalo.visible=false;scene.add(talkHalo);
 
-// ---------- audio ----------
-var AC=null,master,rainG,statG,radioG,noiseBuf,beat=0,SND_ON=true,MASTER_VOL=.85,RAIN_VOL=.06*.05; // rain = 5% of the old level (very quiet)
-function audioInit(){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=SND_ON?MASTER_VOL:0;master.connect(AC.destination);
+// ---------- audio (muted by default at start) ----------
+var AC=null,master,rainG,statG,radioG,noiseBuf,beat=0,SND_ON=false,MASTER_VOL=.85,RAIN_VOL=.06*.05;
+function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=SND_ON?MASTER_VOL:0;master.connect(AC.destination);
  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  function loopNoise(type,f,q,gv){var s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;var g=AC.createGain();g.gain.value=gv;s.connect(fl);fl.connect(g);g.connect(master);s.start();return g}
  rainG=loopNoise('bandpass',3200,.4,RAIN_VOL);statG=loopNoise('highpass',2200,.7,0);radioG=loopNoise('bandpass',1700,1.3,0);
  [43,43.7,64.5].forEach(function(f,i){var o=AC.createOscillator();o.type=i<2?'sawtooth':'sine';o.frequency.value=f;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=130;var g=AC.createGain();g.gain.value=.05;o.connect(lp);lp.connect(g);g.connect(master);o.start()})
 }catch(e){AC=null}}
-function thump(v){if(!AC)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(75,t);o.frequency.exponentialRampToValueAtTime(36,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.22)}
-function burst(f,dur,v,type){if(!AC)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var fl=AC.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random(),dur+.05)}
+function thump(v){if(!AC||!SND_ON)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(75,t);o.frequency.exponentialRampToValueAtTime(36,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.22)}
+function burst(f,dur,v,type){if(!AC||!SND_ON)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var fl=AC.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random(),dur+.05)}
 function pan_(node,p){if(AC.createStereoPanner&&p){var s=AC.createStereoPanner();s.pan.value=Math.max(-1,Math.min(1,p));node.connect(s);return s}return node}
-function burstP(f,dur,v,type,p){if(!AC)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var fl=AC.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);pan_(g,p).connect(master);s.start(t,Math.random(),dur+.05)}
+function burstP(f,dur,v,type,p){if(!AC||!SND_ON)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var fl=AC.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;var g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);pan_(g,p).connect(master);s.start(t,Math.random(),dur+.05)}
 function echoStep(){burstP(330+Math.random()*80,.11,.16+fear*.08,'lowpass',(Math.random()<.5?-1:1)*.7)}
-function breath(v,p){if(!AC)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.8;var g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.28);g.gain.linearRampToValueAtTime(.0001,t+.75);s.connect(f);f.connect(g);pan_(g,p).connect(master);s.start(t,Math.random(),.9)}
-function musicBox(){if(!AC)return;var seq=[440,523.25,659.25,587.33,523.25,440,392,440,0,329.63,392,440],t0=AC.currentTime+.1,pn=(Math.random()<.5?-1:1)*.8;
+function breath(v,p){if(!AC||!SND_ON)return;var t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;var f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.8;var g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.28);g.gain.linearRampToValueAtTime(.0001,t+.75);s.connect(f);f.connect(g);pan_(g,p).connect(master);s.start(t,Math.random(),.9)}
+function musicBox(){if(!AC||!SND_ON)return;var seq=[440,523.25,659.25,587.33,523.25,440,392,440,0,329.63,392,440],t0=AC.currentTime+.1,pn=(Math.random()<.5?-1:1)*.8;
  seq.forEach(function(f,i){if(!f)return;[0,.34].forEach(function(dl,k){var t=t0+i*.62+dl,o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain(),fr=f*(1-i*.006)*(1+(Math.random()-.5)*.012);
   o.type='sine';o2.type='triangle';o.frequency.value=fr;o2.frequency.value=fr*2;lp.type='lowpass';lp.frequency.value=1700;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(k?.012:.04,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
@@ -457,39 +534,188 @@ function musicBox(){if(!AC)return;var seq=[440,523.25,659.25,587.33,523.25,440,3
 
 // ---------- input ----------
 var keys={up:0,down:0,left:0,right:0,shift:0},act=false,actEdge=false;
+function clearInputs(){keys.up=keys.down=keys.left=keys.right=keys.shift=0;act=false;actEdge=false;lookId=null;document.querySelectorAll('.ctl.on,.act.on').forEach(function(el){el.classList.remove('on')})}
 var KM={w:'up',arrowup:'up',s:'down',arrowdown:'down',a:'left',arrowleft:'left',d:'right',arrowright:'right'};
-addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(KM[k]){keys[KM[k]]=1;e.preventDefault()}if(k==='shift')keys.shift=1;if(k==='e'&&!e.repeat){act=true;actEdge=true}if(k==='f'&&!e.repeat)fireFlare();beginGame()});
+addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(!started&&(k==='enter'||k===' ')){e.preventDefault();window.__beginGame();return}if(KM[k]){keys[KM[k]]=1;e.preventDefault()}if(k==='shift')keys.shift=1;if(k==='e'&&!e.repeat){act=true;actEdge=true}if(k==='f'&&!e.repeat)fireFlare()});
 addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(KM[k])keys[KM[k]]=0;if(k==='shift')keys.shift=0;if(k==='e')act=false});
-addEventListener('blur',function(){keys.up=keys.down=keys.left=keys.right=keys.shift=0;act=false});
-document.querySelectorAll('[data-key]').forEach(function(b){var k=b.dataset.key;b.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}beginGame()});
+addEventListener('blur',clearInputs);
+document.addEventListener('pointerlockchange',function(){if(document.pointerLockElement!==canvas)lookId=null});
+document.querySelectorAll('[data-key]').forEach(function(b){var k=b.dataset.key;b.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}});
  ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=0;b.classList.remove('on')})})});
-$('flb').addEventListener('pointerdown',function(e){e.preventDefault();fireFlare();beginGame()});
-var actB=$('act');actB.addEventListener('pointerdown',function(e){e.preventDefault();act=true;actEdge=true;actB.classList.add('on');try{actB.setPointerCapture(e.pointerId)}catch(_){}beginGame()});
+$('flb').addEventListener('pointerdown',function(e){e.preventDefault();fireFlare()});
+var actB=$('act');actB.addEventListener('pointerdown',function(e){e.preventDefault();act=true;actEdge=true;actB.classList.add('on');try{actB.setPointerCapture(e.pointerId)}catch(_){}});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){actB.addEventListener(ev,function(){act=false;actB.classList.remove('on')})});
-var yaw=0,pitch=0,lookId=null,lx=0,ly=0;
-canvas.addEventListener('pointerdown',function(e){beginGame();if(e.pointerType==='mouse'){try{canvas.requestPointerLock&&canvas.requestPointerLock()}catch(_){}}if(lookId===null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY;try{canvas.setPointerCapture(e.pointerId)}catch(_){}}});
-canvas.addEventListener('pointermove',function(e){var locked=document.pointerLockElement===canvas;if(locked){yaw-=e.movementX*.0023;pitch-=e.movementY*.0023}else if(e.pointerId===lookId){var s=e.pointerType==='mouse'?.004:.0058;yaw-=(e.clientX-lx)*s;pitch-=(e.clientY-ly)*s;lx=e.clientX;ly=e.clientY}pitch=Math.max(-1.15,Math.min(1.15,pitch))});
-['pointerup','pointercancel'].forEach(function(ev){canvas.addEventListener(ev,function(e){if(e.pointerId===lookId)lookId=null})});
+var yaw=PI,pitch=0,lookId=null,lx=0,ly=0;
+canvas.addEventListener('pointerdown',function(e){if(!started){window.__beginGame();return}if(state!=='play')return;if(e.pointerType==='mouse'){try{canvas.requestPointerLock&&canvas.requestPointerLock()}catch(_){}}if(lookId===null){lookId=e.pointerId;lx=e.clientX;ly=e.clientY;try{canvas.setPointerCapture(e.pointerId)}catch(_){}}});
+canvas.addEventListener('pointermove',function(e){if(state!=='play')return;var locked=document.pointerLockElement===canvas;if(locked){yaw-=e.movementX*.0023;pitch-=e.movementY*.0023}else if(e.pointerId===lookId){var s=e.pointerType==='mouse'?.004:.0058;yaw-=(e.clientX-lx)*s;pitch-=(e.clientY-ly)*s;lx=e.clientX;ly=e.clientY}pitch=Math.max(-1.15,Math.min(1.15,pitch))});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){canvas.addEventListener(ev,function(e){if(e.pointerId===lookId)lookId=null})});
 
-// ---------- HUD helpers ----------
+// ---------- HUD helpers & Driving Intro Sequence ----------
 var toastT=0;function say(s,ms){var t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(function(){t.style.opacity=0},ms||2200)}
-var state='menu',tapeCount=0,prog=0,won=false,deadT=0,SX=rc(1),SZ=rc(1);
+var state='menu',tapeCount=0,prog=0,won=false,deadT=0;
 var me={x:SX,z:SZ,vx:0,vz:0,bob:0,moveAmt:0,stepT:0};
-function beginGame(){if(started)return;started=true;audioInit();if(AC&&AC.resume)AC.resume();$('start').style.display='none';$('illS').style.display='none';startOpeningSequence()}
-function placeEntity(behind){if(behind){var fx=-Math.sin(yaw),fz=-Math.cos(yaw);E.x=Math.max(2,Math.min(W-2,me.x-fx*10));E.z=Math.max(2,Math.min(W-2,me.z-fz*10));E.seen=false;E.hold=8;E.revealed=false;E.wasSeen=false;return}var best=null,bd=0;for(var i=0;i<14;i++){var a=(rnd()*(N+1))|0,b=(rnd()*(N+1))|0,x=rc(a),z=rc(b),d=Math.hypot(x-me.x,z-me.z);if(d>bd&&(d>110||i>10)){best={x:x,z:z};bd=d;if(d>110)break}}if(best){E.x=best.x;E.z=best.z}}
-placeEntity(true);
-var startEl=$('start');startEl.style.setProperty('pointer-events','auto','important');startEl.style.zIndex='20';startEl.style.touchAction='manipulation';startEl.onclick=function(e){e.preventDefault();beginGame()};startEl.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{passive:false});document.addEventListener('touchstart',function(e){if(!started){e.preventDefault();beginGame()}},{capture:true,passive:false});document.addEventListener('pointerdown',function(e){if(!started&&e.pointerType!=='mouse'){beginGame()}},{capture:true});document.addEventListener('click',function(){if(!started)beginGame()},{capture:true});
+var introT=0,introStage=0,zoomT=0,camFrom=new THREE.Vector3(),camTo=new THREE.Vector3();
+var carSpeed=8.2,carX=SX,carZ=rc(0)+10,carHeading=0,carRoll=0,coneHit=false,coneVelY=0,coneVelZ=0,coneSpin=0,crashShake=0;
+var introTurnTarget=null,introScriptActive=false,introSafetyTimer=0;
+
+function blinkEyes(midCb,doneCb){
+ document.body.classList.add('blink');
+ setTimeout(function(){
+  if(midCb)midCb();
+  setTimeout(function(){
+   document.body.classList.remove('blink');
+   if(doneCb)doneCb();
+  },420);
+ },620);
+}
+
+// Place entity close and visible behind player (4.8m behind)
+function placeEntityBehindPlayer(){
+ var bx=Math.sin(yaw),bz=Math.cos(yaw);
+ var candidates=[4.8,5.6,3.8,6.5];
+ for(var i=0;i<candidates.length;i++){
+  var d=candidates[i],px=me.x+bx*d,pz=me.z+bz*d,r=resolve(px,pz);
+  if(Math.hypot(r[0]-px,r[1]-pz)<.15&&!occluded(me.x,me.z,px,pz)){E.x=px;E.z=pz;E.hold=999;E.stare=false;E.revealed=true;return}
+ }
+ E.x=me.x+bx*4.5;E.z=me.z+bz*4.5;E.hold=999;E.stare=false;E.revealed=true;
+}
+
+// Unstuck button handler
+$('unstuckBtn').addEventListener('click',function(e){
+ e.stopPropagation();
+ if(state!=='play'&&state!=='dialog')return;
+ if(storyChoiceOpen)dlgClose();
+ var bestX=SX,bestZ=SZ,bestD=1e9;
+ for(var i=0;i<=N;i++)for(var j=0;j<=N;j++){
+  var rx=rc(i),rz=rc(j),d=Math.hypot(rx-me.x,rz-me.z);
+  if(d<bestD){bestD=d;bestX=rx;bestZ=rz}
+ }
+ me.x=bestX;me.z=bestZ;me.vx=0;me.vz=0;clearInputs();
+ say('REPOSITIONED TO NEAREST ROAD',1800);
+});
+
+function beginGame(){
+ if(!started){window.__beginGame();return;}
+ if(window.__sceneStarted)return;
+ window.__sceneStarted=true;
+ audioInit();if(AC&&AC.resume)AC.resume();
+ $('start').style.display='none';
+ $('illS').style.display='none';
+ $('carCockpit').style.display='block';
+ $('minimapWrap').style.display='block';
+ $('unstuckBtn').style.display='block';
+ $('windshieldCrack').style.opacity='0';
+ $('hoodSmoke').style.opacity='0';
+ $('carWheel').style.transform='rotate(0deg)';
+ state='driving';
+ introT=0;introStage=0;carSpeed=8.2;carX=SX;carZ=rc(0)+10;carHeading=0;carRoll=0;
+ coneHit=false;coneVelY=0;coneVelZ=0;coneSpin=0;crashShake=0;introScriptActive=true;
+ me.x=carX;me.z=carZ;yaw=PI;pitch=0;
+ $('carRadioBadge').textContent='FM 104.9 · DRIVING';
+ placeEntityBehindPlayer();
+ if(hasTTS){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}pickVoices()}
+ sayM("Late drive through the outer district... the rain keeps getting heavier.",'calm');
+}
+
+var carBtn=$('carActionBtn');
+carBtn.addEventListener('click',function(e){
+ e.stopPropagation();
+ if(state==='crashed_engine'){
+  carBtn.disabled=true;
+  carBtn.textContent='CRANKING ENGINE...';
+  $('carRadioBadge').textContent='IGNITION · FAILING';
+  burst(240,.35,.18,'lowpass');
+  setTimeout(function(){
+   thump(.32);
+   $('carRadioBadge').textContent='ENGINE DEAD';
+   sayM("It won't turn over. Completely dead... The car didn't start. I have to get out to check it.",'tense');
+   state='crashed_exit';
+   carBtn.disabled=false;
+   carBtn.textContent='GET OUT OF CAR TO CHECK IT';
+  },950);
+ }else if(state==='crashed_exit'){
+  startExitZoomSequence();
+ }
+});
+
+function startExitZoomSequence(){
+ if(state!=='crashed_exit')return;
+ state='exit_zoom';
+ zoomT=0;
+ $('carActionWrap').style.display='none';
+ $('carCockpit').style.display='none';
+ var safeExit=resolve(carX-2.3,carZ+.4);
+ me.x=safeExit[0];me.z=safeExit[1];
+ yaw=PI;pitch=0;
+ placeEntityBehindPlayer();
+ camFrom.set(me.x-26,34,me.z-32);
+ camTo.set(me.x,1.7,me.z);
+ camera.position.copy(camFrom);
+ camera.lookAt(carX,1.0,carZ);
+}
+
+function startMechanicAndRadioSequence(){
+ state='play';
+ introScriptActive=true;
+ clearTimeout(introSafetyTimer);
+ introSafetyTimer=setTimeout(function(){
+  if(introScriptActive){introScriptActive=false;E.hold=0;E.stare=false;Story.begun=true}
+ },28000);
+ flush();
+ setTimeout(function(){
+  sayM("Where is this place? I don't recognize any of these streets... Let me call the mechanic.",'tense',function(){
+   sayX("[Dialing Mechanic...] Kssshhh— frequency hijacked...",mod('tapeC',{r:.95,p:.85}),'flat',function(){
+    sayT(1,"Emergency override... listen carefully. You're in a different world now. If you want to get back, try this—",'tapeW',.88,1.02,'tense',function(){
+     burst(2200,.4,.22,'highpass');
+     sayX("[SIGNAL LOST — DEAD AIR]",mod('tapeC',{r:.9,p:.75}),'flat',function(){
+      sayM("What?! Hello?! No, no, no—my phone's dead, the signal is completely gone!",'break',function(){
+       breath(.08,-.5);
+       sayX("...behind you...",mod('npcWhisper',{r:.75,p:.82}),'whisper',function(){
+        sayM("...Is something behind me?",'tense',function(){
+         placeEntityBehindPlayer();
+         introTurnTarget=Math.atan2(-(E.x-me.x),-(E.z-me.z));
+         setTimeout(function(){
+          sayM("What are you?! Why are you standing there?! Answer me!",'break',function(){
+           sayX("...",mod('npcFlat',{r:.7,p:.6}),'flat',function(){
+            sayM("It's not answering...",'tense',function(){
+             sayN("Do not run. Walk to the red tower in the centre of the city, and collect the three tapes. Only then will the signal open.",'cold',function(){
+              clearTimeout(introSafetyTimer);
+              introScriptActive=false;
+              E.hold=1.2;
+              E.stare=false;
+              Story.begun=true;
+              say('FOLLOW THE RADAR TO TAPES & THE RED TOWER',3400);
+             });
+            });
+           },0,'THE ENTITY');
+          });
+         },1200);
+        });
+       },-0.4,'WHISPER');
+      });
+     });
+    });
+   },0,'PHONE / RADIO');
+  });
+ },350);
+}
+
+function placeEntity(){placeEntityBehindPlayer()}
+var startEl=$('start');
+startEl.style.setProperty('pointer-events','auto','important');
+startEl.style.zIndex='25';
+startEl.style.touchAction='manipulation';
+startEl.onclick=function(e){if(e)e.preventDefault();window.__beginGame()};
 
 // ---------- collision ----------
 var RAD=.55;
-function resolve(px,pz){for(var pass=0;pass<2;pass++)for(var i=0;i<cols.length;i++){var c=cols[i];if(px<c.x0-RAD||px>c.x1+RAD||pz<c.z0-RAD||pz>c.z1+RAD)continue;
+function resolve(px,pz){for(var pass=0;pass<4;pass++)for(var i=0;i<cols.length;i++){var c=cols[i];if(px<c.x0-RAD||px>c.x1+RAD||pz<c.z0-RAD||pz>c.z1+RAD)continue;
  var cx=px<c.x0?c.x0:px>c.x1?c.x1:px,cz=pz<c.z0?c.z0:pz>c.z1?c.z1:pz,dx=px-cx,dz=pz-cz,d2=dx*dx+dz*dz;
  if(d2<RAD*RAD){if(d2>1e-8){var d=Math.sqrt(d2);px=cx+dx/d*RAD;pz=cz+dz/d*RAD}else{var l=px-c.x0,r=c.x1-px,t=pz-c.z0,b=c.z1-pz,m=Math.min(l,r,t,b);if(m===l)px=c.x0-RAD;else if(m===r)px=c.x1+RAD;else if(m===t)pz=c.z0-RAD;else pz=c.z1+RAD}}}
  return[Math.max(2,Math.min(W-2,px)),Math.max(2,Math.min(W-2,pz))]}
 function occluded(ax,az,bx,bz){var dx=bx-ax,dz=bz-az;for(var i=0;i<cols.length;i++){var c=cols[i];if(!c.t)continue;var t0=0,t1=1,ok=true;
  var s=[[dx,ax,c.x0,c.x1],[dz,az,c.z0,c.z1]];for(var k=0;k<2;k++){var d=s[k][0],o=s[k][1],lo=s[k][2],hi=s[k][3];if(Math.abs(d)<1e-6){if(o<lo||o>hi){ok=false;break}}else{var a=(lo-o)/d,b=(hi-o)/d;if(a>b){var q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1){ok=false;break}}}
  if(ok)return true}return false}
-
 
 // =====================================================================
 // ---------- PSYCHOLOGICAL LAYER: narrator / voices / NPCs / story ----------
@@ -498,54 +724,45 @@ var fear=0,nearNpc=99;
 var Story={stage:0,t:0,idleT:32,entCD:12,entCD2:8,npcCD:10,seenNpc:false,seenEnt:false,deaths:0,beaconSaid:false,holdSaid:false,hold2:false,m2:false,musicT:80,begun:false,wasMov:false,stopT:0,signMe:false,signT:0};
 
 // ---------- expanded six-route narrative ----------
-var SF={name:0,ally:0,cruel:0},routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,questActive=false,storyChoiceOpen=false;
-var questStations=[{x:bo(0)+30,z:bo(1)+30,name:'THE FLOODED ARCHIVE',short:'ARCHIVE',body:'A municipal emergency terminal is blinking beneath a collapsed awning. Dispatch logs show your crash call—but the final voice entry has been overwritten. Decide what to do with the missing recording.',choices:[['Restore the dispatch log','Recover the last clear words from the radio tower.','truth'],['Erase the caller trace','Keep the signal from using your location again.','control'],['Leave a warning for survivors','Tell the next person not to trust the voice on the line.','mercy']]},{x:bo(3)+30,z:bo(1)+30,name:'THE SHELTER',short:'SHELTER',body:'A survivor has taken refuge behind a shutter. They heard the same broadcast after your crash and know why the rescue signal stopped.',choices:[['Tell them what happened','Share the broken dispatch message and the voice that followed it.','truth'],['Promise to protect them','Stay long enough to get the survivors moving together.','trust'],['Ask them to hide','Keep them out of the signal’s reach, even if you go on alone.','mercy']]},{x:bo(2)+30,z:bo(3)+30,name:'THE SIGNAL ROOM',short:'RELAY',body:'The tower’s relay is routing every emergency call through one unknown voice. The final choice will decide who controls the transmission.',choices:[['Break the relay','End the false rescue signal and free the channel.','mercy'],['Broadcast the dispatch record','Let the whole city hear what interrupted the rescue call.','truth'],['Take control of the tower','Use the transmitter to guide survivors out yourself.','control']]}];
-var choiceHandlers=[],choiceLastPointer=0;var choiceWrap=$('choiceButtons');
-function renderChoiceButtons(rows){choiceHandlers=rows.map(function(r){return r[2]});choiceWrap.innerHTML='';rows.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.dataset.choice=String(i);b.appendChild(document.createTextNode(r[0]));if(r[1]){var sp=document.createElement('span');sp.textContent=r[1];b.appendChild(sp)}choiceWrap.appendChild(b)});$('choiceModal').style.display='grid'}
-function runChoiceEvent(e){var b=e.target;while(b&&b!==choiceWrap&&!(b.tagName==='BUTTON'&&b.dataset.choice!==undefined))b=b.parentNode;if(!b||b===choiceWrap)return false;e.preventDefault();e.stopPropagation();var fn=choiceHandlers[Number(b.dataset.choice)];if(typeof fn==='function'){var buttons=choiceWrap.querySelectorAll('button');buttons.forEach(function(x){x.disabled=true});try{fn()}catch(err){console.error('Dialogue choice failed:',err);buttons.forEach(function(x){x.disabled=false});say('CHOICE FAILED · TRY AGAIN',1800)}}return true}
-choiceWrap.addEventListener('pointerup',function(e){choiceLastPointer=Date.now();runChoiceEvent(e)});
-choiceWrap.addEventListener('click',function(e){if(Date.now()-choiceLastPointer<450){e.preventDefault();e.stopPropagation();return}runChoiceEvent(e)});
-choiceWrap.addEventListener('pointerdown',function(e){e.stopPropagation()});
-function openChoice(st){storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body;renderChoiceButtons(st.choices.map(function(ch){return[ch[0],ch[1],function(){routeScores[ch[2]]++;decisions++;if(st===questStations[0]&&ch[2]==='truth')SF.name++;if(st===questStations[1]&&ch[2]==='trust')SF.ally++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The next marker is now on your map.','calm');updateQuestUI();}]}))}
-function dlg(ey,ti,bo,ch){storyChoiceOpen=true;state='dialog';talkHalo.visible=false;$('choiceEy').textContent=ey;$('choiceTitle').textContent=ti;$('choiceBody').textContent=bo;renderChoiceButtons(ch)}
-function dlgClose(){storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';updateQuestUI()}
-function fx(c){c.split(',').forEach(function(k){if(k==='lure')lure();else if(k==='stalk')stalk();else if(k==='calm')fear=0;else if(k==='slow')E.slow=1;else if(routeScores[k]!==undefined)routeScores[k]++;else SF[k]=(SF[k]||0)+1})}
+var SF={name:0,ally:0,cruel:0},routeScores={mercy:0,truth:0,control:0,trust:0},decisions=0,questStage=0,storyChoiceOpen=false;
+var questStations=[{x:bo(0)+30,z:bo(1)+30,name:'THE FLOODED ARCHIVE',body:'A maintenance terminal is blinking beneath a collapsed awning. Three names remain in its corrupted log.',choices:[['Restore the names','Recover the missing people’s identities.','truth'],['Erase the terminal','Stop the signal from tracking survivors.','control'],['Leave a handwritten note','Offer a quiet warning to whoever comes next.','mercy']]},{x:bo(3)+30,z:bo(1)+30,name:'THE SHELTER',body:'A survivor is hiding behind a shutter. They ask whether the Voice can be trusted.',choices:[['Tell them everything','Share the tapes and the danger.','truth'],['Promise protection','Stay with them and earn their trust.','trust'],['Keep moving','The city is too dangerous to linger.','control']]},{x:bo(2)+30,z:bo(3)+30,name:'THE SIGNAL ROOM',body:'The transmitter is not merely broadcasting. It is choosing who the city remembers.',choices:[['Break the relay','Destroy the mechanism before it can choose again.','mercy'],['Broadcast the truth','Expose the Voice to every remaining listener.','truth'],['Take control','Redirect the signal and decide who gets out.','control']]}];
+function openChoice(st){clearInputs();if(document.pointerLockElement===canvas){try{document.exitPointerLock()}catch(_){}}storyChoiceOpen=true;state='dialog';$('choiceEy').textContent='FIELD DECISION · '+(decisions+1)+' / 3';$('choiceTitle').textContent=st.name;$('choiceBody').textContent=st.body+(st===questStations[1]&&SF.name?' “You restored the names,” they whisper. “He hates when people do that.”':'');var wrap=$('choiceButtons');wrap.innerHTML='';st.choices.forEach(function(ch){var b=document.createElement('button');b.type='button';b.innerHTML=ch[0]+'<span>'+ch[1]+'</span>';var choose=function(e){if(e)e.stopPropagation();routeScores[ch[2]]++;if(ch[2]==='trust')routeScores.trust+=1;decisions++;if(st===questStations[0]&&ch[2]==='truth')SF.name++;if(st===questStations[1]&&ch[2]==='trust')SF.ally++;questStage=Math.max(questStage,questStations.indexOf(st)+1);storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';sayM('Decision recorded. The city remembers.','calm');updateQuestUI();};b.addEventListener('click',choose);wrap.appendChild(b)});$('choiceModal').style.display='grid'}
+function dlg(ey,ti,bo,ch){clearInputs();if(document.pointerLockElement===canvas){try{document.exitPointerLock()}catch(_){}}storyChoiceOpen=true;state='dialog';talkHalo.visible=false;$('choiceEy').textContent=ey;$('choiceTitle').textContent=ti;$('choiceBody').textContent=bo;var w=$('choiceButtons');w.innerHTML='';ch.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML=c[0]+(c[1]?'<span>'+c[1]+'</span>':'');var actFn=function(e){if(e)e.stopPropagation();c[2]()};b.addEventListener('click',actFn);w.appendChild(b)});$('choiceModal').style.display='grid'}
+function dlgClose(){clearInputs();storyChoiceOpen=false;$('choiceModal').style.display='none';state='play';updateQuestUI()}
+function fx(c){if(!c)return;c.split(',').forEach(function(k){if(k==='lure')lure();else if(k==='stalk')stalk();else if(k==='calm')fear=0;else if(k==='slow')E.slow=1;else if(routeScores[k]!==undefined)routeScores[k]++;else SF[k]=(SF[k]||0)+1})}
 var TALK=[
-{w:'THE UMBRELLA WOMAN',t:'She holds her umbrella over the broken streetlight. “I heard your car hit the barrier. Dispatch answered you… and then another voice spoke over them.”',c:[['Ask what the second voice said','Find out what interrupted the rescue call.','truth,name','“It said your name before dispatch had even asked for it. That is why I came out here.”'],['Tell her what you heard','Share the voice that spoke after the static.','trust,ally','“Then it has chosen you. My name is Marta. Remember the people here, not the voice.”'],['Ask where to go','Get a safe direction through the city.','mercy','“The shelter is marked on the map. Stay off the road beneath the red tower.”']]},
-{w:'THE CHILD AT THE KERB',t:'“Your headlights went out when you crashed. The radio kept talking, but the voice coming from it wasn’t the same person.”',c:[['Ask about the radio','Let her describe what happened after the crash.','truth,name','“The dispatcher said ‘Unit Nine’. Then someone copied your voice and said ‘I’m already here.’”'],['Promise to find help','Give her a reason to trust you.','trust,ally','“The people at the shelter help each other. I can show you the way on your map.”'],['Tell her to hide','Keep her away from the tower signal.','mercy','She nods and slips behind the shutter. “Don’t follow the voice if it calls you by name.”']]},
-{w:'THE NIGHT OPERATOR',t:'A headset hangs from his neck. “I worked the emergency tower. Your call reached us. The line was cut from inside the relay.”',c:[['Ask who cut the line','Recover the source of the interruption.','truth,name','“No operator did it. The transmitter opened a second channel with no caller ID.”'],['Ask for a safe frequency','Get a way to hear real dispatch again.','control,slow','He writes a frequency on your palm. “It may hold for a minute. Keep it tuned until you reach the relay.”'],['Ask him to leave with you','Offer to bring him out of the station.','mercy,ally','He takes his headset. “All right. I’m done keeping a dead channel warm.”']]},
-{w:'THE MAN WHO CANNOT BLINK',t:'“I saw the crash from the crossing. Something was standing behind your car before the smoke cleared. It moved every time you blinked.”',c:[['Ask what it looked like','Make him describe what followed you.','truth','“Like a person with all the details in the wrong places. It was watching the driver’s seat.”'],['Tell him to breathe','Help him steady himself.','trust,calm','His shoulders lower. “Thank you. It stops when someone looks straight at it. Don’t let it get close.”'],['Ask him to draw it away','Use the distraction to buy time.','control,cruel,lure','He runs toward the empty crossing. The footsteps follow him for a moment.']]},
-{w:'THE WHISPERER',t:'She barely moves her lips. “The voice after the static tells everyone the tower is the way out. It is the same lie every night.”',c:[['Ask what is really at the tower','Separate the rescue signal from the warning.','truth,name','“A relay that records every caller. The voice uses those recordings to sound familiar.”'],['Ask her to come to the shelter','Offer her a safer place.','trust,ally','“I will come when the next marker lights up. Don’t let the voice choose your route.”'],['Leave her a warning','Make sure the next survivor knows.','mercy','She folds the note into her sleeve. “I’ll pass it on. Keep moving.”']]},
-{w:'THE MAN IN SHADES',t:'“Dispatch didn’t lose you by accident. Someone cut the signal, then kept the channel open so you would hear them.”',c:[['Ask who is speaking now','Challenge the voice that followed the radio.','truth,stalk','“It has no station. It borrows the last voice you trusted. Wait until it speaks again.”'],['Ask why he stayed','Understand why he is still in the city.','mercy,ally','“Someone has to tell the next driver what happened. Now you know. Get the others out.”'],['Ask him to watch the road','Give him a task while you move on.','trust','“I’ll stay here. If a real rescue unit comes through, I’ll send them to the shelter.”']]}
-];
-function talk(n){var ni=NPCS.indexOf(n),s=TALK[((ni%TALK.length)+TALK.length)%TALK.length],ey='VANTA CITY · '+s.w;n.talked=true;n.ry=Math.atan2(me.x-n.x,me.z-n.z);dlg(ey,s.w,s.t,s.c.map(function(c){return[c[0],c[1],function(){fx(c[2]||'');if(/trust|mercy|ally|calm/.test(c[2]||''))n.calm=true;dlg(ey,s.w,c[3],[['Continue','Return to the city',dlgClose]])}]}))}
+{w:'THE UMBRELLA WOMAN',t:'She counts under her breath. “Nine. I was nine. Do you know what comes after nine?”',c:[['Say “ten”','Finish the count.','control,cruel','Her smile cracks. “Then you have already agreed to him.”'],['“You were never a number.”','Give her back her name.','trust,ally','She lowers the umbrella. For one second she is a person again. “Marta,” she says. “It was Marta.”'],['Walk away','','','The counting resumes behind you. Eight. Nine. Nine. Nine.']]},
+{w:'THE CHILD AT THE KERB',t:'“Are you the new one? The Voice said someone new was coming. He said you would be easy.”',c:[['Take her hand','Stay with her a moment.','trust,ally','“It’s warm,” she says, amazed. “Nobody’s hand is warm here.”'],['Ask what the Voice looks like','','truth,name','“Like whoever is lost. Right now, he looks like you.”'],['Tell her to hide','Send her into the shelter.','mercy','She nods, and is gone before you finish blinking.']]},
+{w:'THE NIGHT OPERATOR',t:'A headset hangs from his neck. “Station is dead. I only keep the dial warm. Somebody has to.”',c:[['Ask who ran the station','','truth,name','“Same shoes as yours. Same wet hair. Ask the signs who wrote them.”'],['Ask for his frequency','Tune out the Voice.','control,slow','He writes a number on your palm. Static fills your ears, and the footsteps behind you slow.'],['Take his headset off','','mercy','He exhales for the first time in years, and sits down on the kerb.']]},
+{w:'THE MAN WHO CANNOT BLINK',t:'“It moves when you blink! I counted! It moves exactly when you blink!”',c:[['Calm him down','Breathe with him.','trust,calm','His eyes finally close. “Thank you. Keep yours open, always on it.”'],['Ask how to stop it','','truth','“Don’t look away. If you want it to stop, keep looking. It hates being looked at.”'],['Push him toward the road','Let it find him instead.','control,cruel,lure','He runs. Somewhere in the dark, something turns away from you and follows him.']]},
+{w:'THE WHISPERER',t:'Her lips barely move. “Don’t say his name. He only has the one, and it keeps him here.”',c:[['Ask for the name','','truth,name','“Not his. Yours. He took it first.”'],['Whisper back','Say nothing important.','trust','She smiles. “Good. Quiet is how you stay.”'],['Say it anyway','Say the name out loud.','control,stalk','The street goes still. A voice in your ear: “Who told you that?”']]},
+{w:'THE MAN IN SHADES',t:'“You turned around, didn’t you? Everyone does. Nobody likes what is standing there.”',c:[['“What is behind me?”','','stalk','“Wait. Count to five. Then you tell me.”'],['“Why are you still here?”','','mercy,ally','“Because someone should be.” He hands you half a cigarette, unlit.'],['Ignore him','','','“Sure,” he says. “Everyone does.”']]}];
+function talk(n){var s=TALK[NPCS.indexOf(n)%TALK.length],ey='VANTA CITY · '+s.w;n.talked=true;n.ry=Math.atan2(me.x-n.x,me.z-n.z);dlg(ey,s.w,s.t,s.c.map(function(c){return[c[0],c[1],function(){fx(c[2]);if(/trust|mercy|ally|calm/.test(c[2]))n.calm=true;dlg(ey,s.w,c[3],[['Continue','',dlgClose]])}]}))}
 function lure(){var b=NPCS.filter(function(n){return n.talked}).pop();if(b){E.x=b.x+3;E.z=b.z+3;E.hold=0}}
-function stalk(){sayN("It's right behind you.|Don't turn around.",'cold',function(){setTimeout(doStalk,900)})}
-function doStalk(){if(won||state==='over'||state==='dead')return;if(state!=='play'){setTimeout(doStalk,1500);return}
- var bx=Math.sin(yaw),bz=Math.cos(yaw);for(var d=4.2;d<=9;d+=1.6){var px=me.x+bx*d,pz=me.z+bz*d,r=resolve(px,pz);if(Math.abs(r[0]-px)<.05&&Math.abs(r[1]-pz)<.05){E.x=px;E.z=pz;E.hold=10;E.stare=true;E.revealed=false;thump(.55);return}}}
-function reveal(){E.revealed=true;E.stare=false;E.hold=6;fear=1;$('fl').style.opacity=1;thump(.95);setTimeout(function(){thump(.8)},140);burst(160,.7,.5,'lowpass');say('IT WAS ALREADY LOOKING AT YOU',3200);flush();Story.lookT=(Story.lookT||0)+3;sayM("It wasn't behind me.|It was standing there.|Watching me.||Waiting for me to turn.",'tense')}
+function stalk(){if(introScriptActive)return;sayN("It's right behind you.|Don't turn around.",'cold',function(){setTimeout(doStalk,900)})}
+function doStalk(){if(won||state==='over'||state==='dead'||introScriptActive)return;if(state!=='play'){setTimeout(doStalk,1500);return}
+ var bx=Math.sin(yaw),bz=Math.cos(yaw);for(var d=4.2;d<=9;d+=1.6){var px=me.x+bx*d,pz=me.z+bz*d,r=resolve(px,pz);if(Math.abs(r[0]-px)<.05&&Math.abs(r[1]-pz)<.05){E.x=px;E.z=pz;E.hold=10;E.stare=true;E.revealed=false;thump(.45);return}}}
+function reveal(){if(introScriptActive)return;E.revealed=true;E.stare=false;E.hold=6;fear=1;$('fl').style.opacity=1;thump(.75);burst(160,.7,.4,'lowpass');say('IT WAS ALREADY LOOKING AT YOU',3200);flush();Story.lookT=(Story.lookT||0)+3;sayM("It wasn't behind me.|It was standing there.|Watching me.||Waiting for me to turn.",'tense')}
 function openFinal(){prog=0;dlg('THE LAST FREQUENCY','THE BEACON','The light hums. Something stands at the edge of it, as it has for years. Every road you took ends in this choice.',[['Cut the line','Follow the road your choices built.',function(){dlgClose();win(0)}],['Turn and face it','Look at what has been standing behind you.',function(){dlgClose();win((SF.name>=1&&(Story.lookT||0)>=5)?7:8)}],['Hold the light','Stay, and take its place.',function(){dlgClose();win(9)}]])}
-function updateQuestUI(){var done=Math.min(3,questStage),st=questStations[Math.min(questStage,2)];$('questTitle').textContent=questStage>=3?'THE BEACON':st.name;$('questText').textContent=questStage>=3?'All three survivor decisions are recorded. Follow the map to the red relay and hold the action button.':'Follow the '+st.short+' marker on the minimap. Reach the site and press the action button to investigate.';$('routeText').textContent='DECISIONS '+decisions+'/3 · TRUST '+routeScores.trust;$('questBar').style.width=(done/3*100)+'%';}
+function updateQuestUI(){var done=Math.min(3,questStage);$('questTitle').textContent=questStage>=3?'THE SIGNAL ROOM':questStations[Math.min(questStage,2)].name;$('questText').textContent=questStage>=3?'The relay is waiting. Your decisions will shape the final transmission.':'Follow the radar to the marked tapes and story sites.';$('routeText').textContent='DECISIONS '+decisions+'/3 · TRUST '+routeScores.trust;$('questBar').style.width=(done/3*100)+'%';}
 function storyEnding(){var s=routeScores; if(s.trust>=2&&s.mercy>=1)return 4;if(s.truth>=2&&s.trust>=1)return 5;if(s.control>=2)return 6;if(s.mercy>=2)return 3;if(s.truth>=2)return 2;return 1}
-function routeEndingText(n){return {1:['THE LOOP','You refused the city’s invitations. The Voice learns your silence and resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.'],7:['THE RELEASE','You turned around and said the name you were given. It stopped staring.'],8:['THE STARE','You faced it. It faced you. Neither of you blinked.'],9:['THE KEEPER','You took the light and held it. Someone else began to walk toward you.']}[n]}
+function routeEndingText(n){return {1:['THE LOOP','You walked past every chance to change the signal. The Voice resets the street.'],2:['THE WITNESS','You broadcast the truth. The city hears—but the Voice hears you too.'],3:['ASHES OF MERCY','You broke the relay. The last signal dies, and the survivors disappear into the rain.'],4:['THE HUMAN ROUTE','You trusted the survivors. Together, you shut down the signal and guide one another home.'],5:['THE OPEN FREQUENCY','You exposed the lie and earned enough trust to let the city answer for itself.'],6:['THE NEW OPERATOR','You seized control. The streets go quiet. A new voice speaks from the tower—and it is yours.'],7:['THE RELEASE','You turned around and said the name you were given. It stopped staring.'],8:['THE STARE','You faced it. It faced you. Neither of you blinked.'],9:['THE KEEPER','You took the light and held it. Someone else began to walk toward you.']}[n]}
 
 var D0=Math.hypot(bcx-SX,bcz-SZ),elWho=$('who'),elSub=$('sub'),elSubW=$('subw'),elSubT=$('subt'),elVt=$('vtog');
 
-// ---------- voice engine (Web Speech API, emotionally modulated) ----------
+// ---------- voice engine ----------
 var hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),VOICE_ON=true,VL=[],SLOT=[];
-// Voice modules: every speaker gets its own system voice slot + base rate/pitch/volume.
-// slot: index into SLOT (distinct system voices). g: preferred gender for picking the voice.
 var VM={
- narrator:{slot:0,g:'m',r:.9,p:.78,vol:1},          // THE VOICE - low, warm, wrong
- me:{slot:1,g:'m',r:.9,p:.98,vol:.8},               // ME - the player, frightened and quiet
- echo:{slot:1,g:'m',r:.8,p:.82,vol:.9},             // ME at the end - same voice, worn down
- tapeW:{slot:2,g:'f',r:.84,p:1.05,vol:.95},         // women on tapes 1 & 2
- tapeC:{slot:0,g:'m',r:.84,p:.62,vol:.95},          // tape 3 - the narrator's clinical voice
- npcFlat:{slot:4,g:'m',r:.8,p:.55,vol:.75},         // dead, looping NPCs
- npcChild:{slot:3,g:'f',r:.95,p:1.75,vol:.7},       // child NPC
- npcWoman:{slot:2,g:'f',r:.84,p:1.15,vol:.7},       // woman NPC
- npcWhisper:{slot:5,g:'f',r:.72,p:.8,vol:.55},      // whisperers
- npcBroken:{slot:6,g:'m',r:.9,p:1.3,vol:.7}         // cracked, panicking NPC
+ narrator:{slot:0,g:'m',r:.9,p:.78,vol:1},
+ me:{slot:1,g:'m',r:.92,p:.98,vol:.85},
+ echo:{slot:1,g:'m',r:.8,p:.82,vol:.9},
+ tapeW:{slot:2,g:'f',r:.86,p:1.05,vol:.95},
+ tapeC:{slot:0,g:'m',r:.84,p:.62,vol:.95},
+ npcFlat:{slot:4,g:'m',r:.8,p:.55,vol:.75},
+ npcChild:{slot:3,g:'f',r:.95,p:1.75,vol:.7},
+ npcWoman:{slot:2,g:'f',r:.84,p:1.15,vol:.7},
+ npcWhisper:{slot:5,g:'f',r:.72,p:.8,vol:.6},
+ npcBroken:{slot:6,g:'m',r:.9,p:1.3,vol:.7}
 };
 function vscore(v){var n=(v.name||'')+' '+(v.lang||''),s=0;
  if(/^en/i.test(v.lang||''))s+=30;if(/en[-_](GB|US|IE|AU|IN)/i.test(v.lang||''))s+=6;
@@ -562,14 +779,13 @@ function pickVoices(){
  function sc(v,g){var n=v.name||'',s=vscore(v),f=FEM.test(n),m=!f&&MAL.test(n);if(g==='m'){if(m)s+=28;if(f)s-=18}else{if(f)s+=28;if(m)s-=18}return s}
  var M=en.slice().sort(function(a,b){return sc(b,'m')-sc(a,'m')}),F=en.slice().sort(function(a,b){return sc(b,'f')-sc(a,'f')}),used=[],ALL=en.slice().sort(function(a,b){return vscore(b)-vscore(a)});
  function take(list){for(var i=0;i<list.length;i++)if(used.indexOf(list[i])<0){used.push(list[i]);return list[i]}return null}
- // slot order: narrator(m) me(m) woman(f) child(f) flat(m) whisper(f) broken(m)
  var plan=[M,M,F,F,M,F,M];SLOT=[];
  plan.forEach(function(l,i){SLOT[i]=take(l)||take(ALL)||SLOT[i%Math.max(1,SLOT.length)]||en[0]});
  return true}
 if(hasTTS){pickVoices();try{speechSynthesis.onvoiceschanged=pickVoices}catch(e){}}
 
 var spQ=[],spCur=null,epoch=0,lastEnd=0,subHide=0,holdUntil=0;
-var TAGS={N:'THE VOICE',M:'ME',X:'SOMEONE',T:'TAPE',R:'ME'};
+var TAGS={N:'SUSPICIOUS VOICE',M:'ME',X:'SOMEONE',T:'RADIO / TAPE',R:'ME'};
 var WHO2VM={N:'narrator',M:'me',R:'echo'};
 var EMO={calm:{r:1,p:1,v:1,j:.05},warm:{r:1.04,p:1.14,v:1,j:.06},cold:{r:.9,p:.8,v:1,j:.04},tense:{r:1.1,p:.96,v:1,j:.09},whisper:{r:.82,p:.88,v:.6,j:.05},sorrow:{r:.8,p:.9,v:.8,j:.1},'break':{r:.92,p:1.04,v:.85,j:.16},flat:{r:.86,p:.72,v:.95,j:.02},tender:{r:.84,p:1.06,v:.8,j:.06}};
 var NP={flat:'npcFlat',child:'npcChild',woman:'npcWoman',whisper:'npcWhisper',broken:'npcBroken'};
@@ -591,7 +807,7 @@ function nextChunk(it){
  if(it.i>=it.chunks.length)return fin(it);
  var ch=it.chunks[it.i],idx=it.i++;setSub(ch.t);
  var pr=prm(it,ch,idx),done=false,g=0;
- function nxt(){if(done||it.ep!==epoch)return;done=true;clearTimeout(g);if(it.cutAfter!==undefined&&idx>=it.cutAfter){it.i=it.chunks.length;return fin(it)}setTimeout(function(){nextChunk(it)},ch.gap+(ch.gap?Math.random()*170:0))}
+ function nxt(){if(done||it.ep!==epoch)return;done=true;clearTimeout(g);setTimeout(function(){nextChunk(it)},ch.gap+(ch.gap?Math.random()*170:0))}
  var est=ch.t.length*(68/pr.r)+420;
  if(!VOICE_ON||!SND_ON||!hasTTS||!VL.length){g=setTimeout(nxt,est);return}
  try{var u=new SpeechSynthesisUtterance(ch.t),vc=voiceFor(it);if(vc){u.voice=vc;u.lang=vc.lang}
@@ -603,7 +819,7 @@ function fin(it){if(it.radio&&radioG)radioG.gain.value=0;spCur=null;lastEnd=Stor
  setTimeout(pump,380)}
 function pump(){if(spCur||!spQ.length)return;var now=performance.now();if(now<holdUntil){setTimeout(pump,holdUntil-now+20);return}
  var it=spQ.shift();if(it.ep!==epoch)return pump();
- spCur=it;it.chunks=parseT(it.text);it.i=0;if(it.pre){try{it.pre()}catch(e){}}showSub(it);if(it.radio&&radioG)radioG.gain.value=.03;nextChunk(it)}
+ spCur=it;it.chunks=parseT(it.text);it.i=0;if(it.pre){try{it.pre()}catch(e){}}showSub(it);if(it.radio&&radioG&&SND_ON)radioG.gain.value=.03;nextChunk(it)}
 function enq(it){it.ep=epoch;spQ.push(it);if(!spCur)pump()}
 function flush(){epoch++;spQ.length=0;spCur=null;holdUntil=performance.now()+240;if(hasTTS){try{speechSynthesis.cancel()}catch(e){}}if(radioG)radioG.gain.value=0;elSub.style.opacity=0}
 function clearQ(){spQ.length=0}
@@ -611,10 +827,17 @@ function canIdle(g){return !spCur&&!spQ.length&&(Story.t-lastEnd)>(g||5)}
 function sayN(t,e,cb,pre){enq({who:'N',emo:e||'calm',text:t,cb:cb,pre:pre})}
 function sayM(t,e,cb){enq({who:'M',emo:e||'calm',text:t,cb:cb,pre:function(){breath(.05,-.2)}})}
 function sayR(t,e,cb,pre){enq({who:'R',emo:e||'sorrow',text:t,cb:cb,pre:function(){breath(.06,0);if(pre)pre()}})}
-function sayT(n,t,modName,r,p,e,cb){enq({who:'T',tag:'TAPE 0'+n,prof:mod(modName,{r:r,p:p}),emo:e,text:t,cb:cb,radio:true})}
+function sayT(n,t,modName,r,p,e,cb){enq({who:'T',tag:'RADIO BROADCAST',prof:mod(modName,{r:r,p:p}),emo:e,text:t,cb:cb,radio:true})}
 function sayX(t,prof,e,cb,pan,tag,vs){enq({who:'X',tag:tag,emo:e||'calm',text:t,prof:prof,vs:vs,cb:cb,pre:function(){breath(.04,pan||0)}})}
 var elMtog=$('mtog');
-function toggleSound(){SND_ON=!SND_ON;elMtog.textContent='SOUND '+(SND_ON?'ON':'OFF');if(master&&AC)master.gain.value=SND_ON?MASTER_VOL:0;if(!SND_ON&&hasTTS){try{speechSynthesis.cancel()}catch(e){}}}
+function toggleSound(){
+ SND_ON=!SND_ON;
+ elMtog.textContent='SOUND '+(SND_ON?'ON':'OFF');
+ if(SND_ON&&!AC)audioInit();
+ if(AC&&AC.resume&&SND_ON)AC.resume();
+ if(master&&AC)master.gain.value=SND_ON?MASTER_VOL:0;
+ if(!SND_ON&&hasTTS){try{speechSynthesis.cancel()}catch(e){}}
+}
 elMtog.addEventListener('click',function(e){e.stopPropagation();toggleSound()});
 function toggleVoice(){VOICE_ON=!VOICE_ON;elVt.textContent='VOICE '+(VOICE_ON?'ON':'OFF');if(!VOICE_ON&&hasTTS){try{speechSynthesis.cancel()}catch(e){}}}
 elVt.addEventListener('click',function(e){e.stopPropagation();toggleVoice()});
@@ -623,19 +846,18 @@ document.addEventListener('visibilitychange',function(){if(!hasTTS)return;try{if
 
 // ---------- script pools ----------
 var IDLE=[
- [["You're doing very well.|Keep to the road.|The road is safe.",'warm'],["Nobody lives here.|Whatever you think you see,|it is only the rain.",'calm'],["I would like you to trust me.|It would make this so much simpler.",'warm'],["Walk a little faster.|Please.",'tense']],
- [["That woman on the tape was unwell.|Don't think about her.",'cold'],["I have never lied to you.||Not once.|Not yet.",'calm'],["Stay on the road.|Don't look at the people.|They don't like being looked at.",'cold'],["You're breathing so loudly.|It makes it hard to hear.",'calm']],
- [["Two tapes.|You're so very good at this.|You always were.",'warm'],["If you hear footsteps,|they are yours.|Only yours.",'cold'],["Shall I tell you a secret?|I cannot see the city.|I can only see you.",'calm'],["Almost there.|Don't stop to read the signs.",'tense']],
- [["One tape left.|Then the light.|Then you can rest.",'warm'],["Do you remember how you got here?||That's all right.|You never do.",'calm'],["Thank you for coming this far.|Nobody has, in such a long time.",'tender']]
+ [["Keep following the road.|The three tapes are marked on your radar.",'calm'],["Don't trust the people standing in the rain.|They forgot how to leave.",'cold'],["The red beam in the park is your only way out.",'warm'],["Walk faster.|It tracks movement when you look away.",'tense']],
+ [["One tape recovered.|Two more remain before the tower opens.",'calm'],["I told you to keep moving.|Why do you keep hesitating?",'cold'],["Stay on the asphalt.|The alleys trap people.",'cold']],
+ [["Two tapes.|You're close to the central tower now.",'warm'],["If you hear footsteps behind you,|don't freeze—keep your eyes on it or flare it.",'tense']],
+ [["All three tapes are yours.|Head to the red beam in the park and hold the relay.",'warm'],["Don't stop now.|You've come too far to stay in 404.",'tender']]
 ];
-var P_UNSEEN=[["Don't look back.|There is nothing there.|It's only me.",'calm'],["Keep your eyes forward.|It's rude to stare.",'cold'],["Keep walking.|Whatever you do,|don't look at it.",'tense'],["Faster.|Don't give it the time.",'tense']];
-var P_SEEN=[["Stop staring.|You are upsetting it.",'cold'],["Look away.|Please.|Look away now.",'tense'],["Why are you still looking?|Turn around.|Walk on.",'cold']];
-var REACT=[["That one is broken.|Ignore it.",'cold'],["The dead ones only repeat.|Don't listen.",'calm'],["It's an echo.|Nothing more.",'calm'],["Don't answer it.|It only wants a voice.",'cold']];
+var P_UNSEEN=[["It's behind you.|Turn around or use a flare.",'tense'],["Don't let it close the distance.",'cold'],["Keep moving toward the beacon.",'tense']];
+var P_SEEN=[["Keep your eyes on it.|It freezes while you watch.",'cold'],["Back away slowly—or fire a flare to push it back.",'tense']];
+var REACT=[["Don't listen to them.|They're stuck in the static.",'cold'],["Leave them.|Focus on the tapes.",'calm']];
 function pick1(pool){var av=pool.filter(function(x){return!x.u});if(!av.length){pool.forEach(function(x){x.u=false});av=pool.slice()}var x=av[(Math.random()*av.length)|0];x.u=true;return x}
 function sayPool(pool){var l=pick1(pool);if(l)sayN(l[0],l[1])}
 
-// ---------- NPCs: "everyone else" ----------
-// ---- stylised NPCs: anime faces + GTA-style street outfits (low-poly, shared geometry/materials) ----
+// ---------- NPCs ----------
 var rn2=mulberry(7071),pk2=function(a){return a[(rn2()*a.length)|0]};
 var SKIN=['#f4cfae','#e6b48b','#c98f60','#8f5d3c','#fbe2cf'],
     HAIR=['#15100e','#2a1a12','#6b3f20','#c9a24a','#e8e2d0','#3b2a6a','#1f4a7a','#a02a4a','#2d6a5a','#d9548a'],
@@ -674,23 +896,19 @@ function randStyle(){var f=rn2()<.45,hs=(rn2()*6)|0;return{skin:pk2(SKIN),hair:p
  face:pk2(['a','a','a','a','blank','shades','mask']),iris:pk2(['#3da5ff','#ff6b9a','#6bd36b','#b07bff','#ffb02e','#27e1ff']),
  outfit:f?pk2(['skirt','skirt','pants','dress']):pk2(['hoodie','jacket','pants','jacket']),cap:!f&&rn2()<.25}}
 function makeFig(st,phone){var g=new THREE.Group(),top=mat(st.top),skin=mat(st.skin,.2),hair=mat(st.hair,.1),bot=mat(st.bot),shoe=mat(st.shoe,.1);
- // legs + shoes (bare legs under skirts, GTA/anime street style)
  var bare=(st.outfit==='skirt');
  mk(G.leg,bare?skin:bot,g,-.1,.5,0);mk(G.leg,bare?skin:bot,g,.1,.5,0);mk(G.shoe,shoe,g,-.1,.05,.05);mk(G.shoe,shoe,g,.1,.05,.05);
- // torso / outfit
  mk(G.torso,top,g,0,1.2,0);
  if(st.outfit==='skirt'||st.outfit==='dress')mk(G.skirt,st.outfit==='dress'?top:bot,g,0,.9,0);
  if(st.outfit==='hoodie')mk(G.hood,top,g,0,1.5,-.12);
  if(st.outfit==='jacket'){mk(new THREE.BoxGeometry(.1,.6,.01),mat('#e8e2d0',.1),g,0,1.2,.13)}
  mk(G.neck,skin,g,0,1.53,0);
- // arms (pivoted at the shoulder so they can be posed)
  function arm(sd){var pv=new THREE.Group();pv.position.set(sd*.3,1.46,0);g.add(pv);mk(G.arm,top,pv,0,-.29,0);mk(G.hand,skin,pv,0,-.62,0);return pv}
  var al=arm(-1),ar=arm(1);al.rotation.z=.07;ar.rotation.z=-.07;
- // head
  var hd=new THREE.Group();hd.position.set(0,1.78,0);g.add(hd);
  var sk=mk(G.sk,skin,hd,0,0,0);sk.scale.set(1,1.05,.95);
  mk(G.ear,skin,hd,-.235,-.01,0);mk(G.ear,skin,hd,.235,-.01,0);
- var fm=mk(G.face,faceTex(st.face,st.iris),hd,0,-.02,.236);
+ mk(G.face,faceTex(st.face,st.iris),hd,0,-.02,.236);
  var hs=st.hairStyle,H=hair;var bk=mk(G.sk,H,hd,0,.02,-.05);bk.scale.set(1.08,1,1);
  if(st.cap){mk(G.cap,mat('#222831',.1),hd,0,.015,-.01);mk(G.brim,mat('#222831',.1),hd,0,.1,.27)}
  else{mk(G.cap,H,hd,0,.02,-.015);mk(G.bangs,H,hd,0,.15,.16);
@@ -733,75 +951,25 @@ NSPEC.forEach(function(s){var x,z;if(s[0]==='x'){x=s[2];z=rc(s[1])+s[3]}else{x=r
  NPCS.push({g:g,x:x,z:z,y:.25,ry:PI,line:15,spoke:false,seen:false,occ:false,uT:0,d:99,me:true,vp:1,vr:1})})();
 var meFig=makeFig(ME_STYLE,0);meFig.scale.setScalar(.93);meFig.visible=false;scene.add(meFig);
 
-// ---------- opening sequence: drive, crash, exit, and one continuous city-to-car shot ----------
-var introCar=new THREE.Group(),carPaint=new THREE.MeshStandardMaterial({color:0x2a3342,metalness:.72,roughness:.32}),
- carGlass=new THREE.MeshStandardMaterial({color:0x07131c,metalness:.45,roughness:.16,transparent:true,opacity:.72}),
- tireMat=new THREE.MeshStandardMaterial({color:0x080a0d,roughness:.92}),
- lampMat=new THREE.MeshBasicMaterial({color:0xffe8ae}),brakeMat=new THREE.MeshBasicMaterial({color:0xe21d3d});
-function carBox(w,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);introCar.add(o);return o}
-carBox(2.25,.62,4.5,0,.72,0,carPaint);
-carBox(2.05,.42,1.12,0,1.02,-1.52,carPaint);
-carBox(1.82,.62,1.95,0,1.24,.12,carGlass);
-carBox(1.92,.12,2.06,0,1.62,.1,carPaint);
-carBox(2.15,.18,.22,0,.62,-2.25,carPaint);carBox(2.15,.18,.22,0,.62,2.25,carPaint);
-[-1,1].forEach(function(side){[-1.38,1.42].forEach(function(z){var wh=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.24,12),tireMat);wh.rotation.z=PI/2;wh.position.set(side*1.12,.43,z);introCar.add(wh)});carBox(.08,.72,.08,side*.96,1.02,-.66,carPaint);carBox(.08,.72,.08,side*.96,1.02,.88,carPaint);carBox(.08,.12,.12,side*.96,1.48,-.65,carPaint)});
-carBox(.36,.2,.05,-.72,.88,-2.29,lampMat);carBox(.36,.2,.05,.72,.88,-2.29,lampMat);
-carBox(.32,.18,.05,-.72,.86,2.29,brakeMat);carBox(.32,.18,.05,.72,.86,2.29,brakeMat);
-introCar.position.set(SX,0,SZ);introCar.rotation.y=0;scene.add(introCar);
-var carInterior=new THREE.Group();camera.add(carInterior);
-function cabinBox(w,h,d,x,y,z,m){var o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);carInterior.add(o);return o}
-var cabinDark=new THREE.MeshStandardMaterial({color:0x080d14,roughness:.78}),cabinTrim=new THREE.MeshStandardMaterial({color:0x202b38,metalness:.48,roughness:.45});
-cabinBox(2.25,.28,.55,0,-.48,-1.02,cabinDark);cabinBox(2.15,.18,1.1,0,-.66,-1.65,cabinTrim);
-cabinBox(.075,1.15,.1,-.98,.48,-1.42,cabinTrim);cabinBox(.075,1.15,.1,.98,.48,-1.42,cabinTrim);cabinBox(2,.08,.1,0,1.04,-1.42,cabinTrim);
-var steering=new THREE.Mesh(new THREE.TorusGeometry(.29,.035,8,24),cabinTrim);steering.position.set(-.42,-.22,-.83);carInterior.add(steering);
-var dashGlow=new THREE.Mesh(new THREE.BoxGeometry(.42,.09,.025),new THREE.MeshBasicMaterial({color:0x27c8e6}));dashGlow.position.set(.48,-.42,-.76);carInterior.add(dashGlow);carInterior.visible=false;
-var openingT=0,cinematicT=0,openingCarZ=SZ,exitX=SX+2.45,exitZ=SZ-5.7,cinStart=new THREE.Vector3(),cinEnd=new THREE.Vector3(),cinLook=new THREE.Vector3(),openingCrashDone=false;
-function blinkEyes(){var b=$('blink');b.style.opacity='1';setTimeout(function(){b.style.opacity='0'},150);setTimeout(function(){b.style.opacity='1'},420);setTimeout(function(){b.style.opacity='0'},535)}
-function startOpeningSequence(){state='opening_drive';openingT=0;openingCrashDone=false;openingCarZ=SZ;introCar.position.set(SX,0,SZ);introCar.rotation.y=0;carInterior.visible=true;camera.position.set(SX,1.34,SZ+.22);camera.rotation.set(0,0,0);yaw=0;pitch=0;me.x=SX;me.z=SZ;keys.up=keys.down=keys.left=keys.right=0;$('mapHud').style.opacity=0;$('exitCar').style.display='none';}
-function crashOpening(){if(openingCrashDone)return;openingCrashDone=true;state='crashed';carInterior.visible=true;blinkEyes();try{thump(1);burst(850,.8,.42,'lowpass')}catch(_){}say('CRASH DETECTED · VEHICLE SIGNAL ACTIVE',2400);beginStory();setTimeout(function(){if(state==='crashed')$('exitCar').style.display='block'},1800)}
-function beginExitCinematic(){if(state!=='crashed')return;$('exitCar').style.display='none';carInterior.visible=false;state='cinematic';cinematicT=0;exitX=SX+2.5;exitZ=openingCarZ-1.1;meFig.visible=true;meFig.position.set(SX+.25,0,openingCarZ+.1);meFig.rotation.y=PI/2;cinStart.set(SX+25,26,openingCarZ+30);cinEnd.set(SX+8,7,openingCarZ+10);cinLook.set(SX,1,openingCarZ);camera.position.copy(cinStart);camera.lookAt(cinLook);blinkEyes()}
-$('exitCar').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();beginExitCinematic()});
-function updateOpening(dt){openingT+=dt;var k=Math.min(1,openingT/3.25),ease=k*k*(3-2*k);openingCarZ=SZ-5.7*ease;introCar.position.set(SX,0,openingCarZ);camera.position.set(SX,1.34+Math.sin(openingT*17)*.012,openingCarZ+.22);camera.rotation.set(Math.sin(openingT*1.7)*.008,Math.sin(openingT*1.1)*.012,Math.sin(openingT*18)*.004);if(openingT>=3.25)crashOpening()}
-function updateCinematic(dt){cinematicT+=dt;var k=Math.min(1,cinematicT/3.6),ease=k*k*(3-2*k);camera.position.copy(cinStart).lerp(cinEnd,ease);camera.lookAt(cinLook.x,cinLook.y,cinLook.z);var exitK=Math.max(0,Math.min(1,(cinematicT-.55)/1.9)),ex=exitK*exitK*(3-2*exitK);meFig.position.set(SX+.25+2.25*ex,0,openingCarZ+.1-1.2*ex);meFig.rotation.y=PI/2-.18*ex;if(cinematicT>=3.6){me.x=exitX;me.z=exitZ;me.vx=me.vz=0;yaw=0;pitch=0;meFig.visible=false;camera.position.set(me.x,1.7,me.z);camera.rotation.set(0,yaw,0);state='play';$('mapHud').style.opacity=1;placeEntity(true);if(coarse)setTimeout(function(){if(state==='play')say('DRAG TO LOOK · ACTION TO TALK',2200)},2200)}}
-
-// ---------- minimap: nearby streets, survivors, tapes, and the active story marker ----------
-var mapCanvas=$('miniMap'),mapCtx=mapCanvas.getContext('2d'),mapTick=0;
-function currentNavTarget(){if(questStage<3)return questStations[questStage];return{x:bcx,z:bcz,name:'THE BEACON',short:'BEACON'}}
-function mapPoint(x,z,scale,cx,cy){return{x:cx+(x-me.x)*scale,y:cy+(z-me.z)*scale}}
-function drawMiniMap(){if(!mapCtx)return;var c=mapCtx,w=mapCanvas.width,h=mapCanvas.height,cx=w/2,cy=h/2,rad=116,scale=.82;c.clearRect(0,0,w,h);c.save();c.beginPath();c.arc(cx,cy,rad,0,PI*2);c.clip();c.fillStyle='rgba(4,9,16,.97)';c.fillRect(0,0,w,h);
- // Street grid, kept north-up so the player can read the city layout.
- for(var ri=0;ri<=N;ri++){var qx=mapPoint(rc(ri),0,scale,cx,cy).x,qz=mapPoint(0,rc(ri),scale,cx,cy).y;c.fillStyle='#1a2834';c.fillRect(qx-6,0,12,h);c.fillRect(0,qz-6,w,12);c.strokeStyle='rgba(110,151,179,.18)';c.lineWidth=1;c.setLineDash([3,7]);c.beginPath();c.moveTo(qx,0);c.lineTo(qx,h);c.moveTo(0,qz);c.lineTo(w,qz);c.stroke();c.setLineDash([])}
- // Uncollected evidence tapes.
- tapes.forEach(function(t){if(t.got)return;var pt=mapPoint(t.x,t.z,scale,cx,cy);if(Math.hypot(pt.x-cx,pt.y-cy)<rad-4){c.fillStyle='#37d9ff';c.beginPath();c.arc(pt.x,pt.y,4,0,PI*2);c.fill()}});
- // Survivor positions are faint; interactable ones pulse brighter.
- NPCS.forEach(function(n){if(n.me||n.talked)return;var pt=mapPoint(n.x,n.z,scale,cx,cy);if(Math.hypot(pt.x-cx,pt.y-cy)<rad-3){c.fillStyle='rgba(157,255,122,.5)';c.beginPath();c.arc(pt.x,pt.y,2.8,0,PI*2);c.fill()}});
- var target=currentNavTarget(),tp=mapPoint(target.x,target.z,scale,cx,cy),tx=tp.x-cx,ty=tp.y-cy,tl=Math.hypot(tx,ty);if(tl>rad-15){tx=tx/tl*(rad-15);ty=ty/tl*(rad-15);tp={x:cx+tx,y:cy+ty}};
- c.strokeStyle='#ff5c61';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(tp.x,tp.y);c.stroke();c.fillStyle='#ff5c61';c.beginPath();c.arc(tp.x,tp.y,6,0,PI*2);c.fill();c.strokeStyle='#ffd4dc';c.lineWidth=1;c.beginPath();c.arc(tp.x,tp.y,9+Math.sin(tm*3)*1.8,0,PI*2);c.stroke();
- // Player arrow points toward the top when facing north.
- var fx=-Math.sin(yaw),fz=-Math.cos(yaw),tipX=cx+fx*11,tipY=cy+fz*11,sideX=Math.cos(yaw)*6,sideY=-Math.sin(yaw)*6;c.fillStyle='#f3fbff';c.beginPath();c.moveTo(tipX,tipY);c.lineTo(cx+sideX,cy+sideY);c.lineTo(cx-sideX,cy-sideY);c.closePath();c.fill();c.strokeStyle='#07111b';c.lineWidth=2;c.stroke();
- c.restore();c.strokeStyle='rgba(122,215,255,.42)';c.lineWidth=2;c.beginPath();c.arc(cx,cy,rad,0,PI*2);c.stroke();$('mapLabel').textContent='NORTH ↑ · '+(target.short||'BEACON')}
-
 function npcUpdate(dt,fxv,fzv){
  var st=Story.stage,nn=99;
  for(var i=0;i<NPCS.length;i++){var n=NPCS[i],dx=me.x-n.x,dz=me.z-n.z,d=Math.hypot(dx,dz)||.01;n.d=d;if(d<nn)nn=d;
   var dotv=(-dx*fxv-dz*fzv)/d,inV=d<70&&dotv>.5;
   n.uT-=dt;if(n.uT<=0){n.uT=.18;n.occ=(inV&&d>8)?occluded(me.x,me.z,n.x,n.z):false}
   var seen=inV&&!n.occ;n.seen=seen;
-  if(!seen){ // they only move when you are not looking
+  if(!seen&&!introScriptActive){
    var rng=st>=1?46:15;
    if(d<rng){var ta=Math.atan2(dx,dz),df=ta-n.ry;df=Math.atan2(Math.sin(df),Math.cos(df));n.ry+=df*Math.min(1,dt*(.35+st*.12))}
    if(st>=2&&d>5.2&&d<90&&!n.calm){var sp=.28+(st-2)*.22;n.x+=dx/d*sp*dt;n.z+=dz/d*sp*dt}}
   if(d<.95){var pu=.95-d;me.x+=dx/d*pu;me.z+=dz/d*pu}
   n.g.visible=d<118||state==='ending';n.g.position.set(n.x,n.y,n.z);n.g.rotation.y=n.ry;n.g.rotation.z=RM?0:Math.sin(tm*.8+i)*.012;n.g.userData.hd.rotation.z=(seen&&d<14)?0:Math.sin(tm*.5+i)*.07;
-  // first sighting
-  if(seen&&!Story.seenNpc&&d<40&&canIdle(2)){Story.seenNpc=true;sayM("Why is nobody moving?",'tense')}
-  // they mutter
-  if(n.line>=0&&!n.spoke&&d<(n.me?9:6.5)&&(seen||d<3.8)&&Story.npcCD<=0&&canIdle(1.5)){
+  if(seen&&!Story.seenNpc&&d<40&&canIdle(2)&&!introScriptActive){Story.seenNpc=true;sayM("Why is nobody moving?",'tense')}
+  if(n.line>=0&&!n.spoke&&d<(n.me?9:6.5)&&(seen||d<3.8)&&Story.npcCD<=0&&canIdle(1.5)&&!introScriptActive){
    n.spoke=true;Story.npcCD=13;var L=NLINES[n.line],rxv=Math.cos(yaw),rzv=-Math.sin(yaw),pan=((n.x-me.x)*rxv+(n.z-me.z)*rzv)/d;
    var vp=mod(n.me?'me':NP[L[1]]);if(n.me){vp.r=.82;vp.p=.9}vp.p*=n.vp;vp.r*=n.vr;sayX(L[0],vp,L[2],function(){if(!n.me&&Math.random()<.55)sayPool(REACT)},pan*.8,n.me?'ME':null,Math.max(.55,1-d/12))}}
  nearNpc=nn;me.x=Math.max(2,Math.min(W-2,me.x));me.z=Math.max(2,Math.min(W-2,me.z));camera.position.x=me.x;camera.position.z=me.z}
 
-// ---------- signs written by someone who was here before ----------
+// ---------- signs ----------
 var SIGNS=[];
 [['KEEP WALKING','#27e1ff','x',1,104,-1.5,0],['HE IS KIND','#ffb02e','z',1,128,1.5,0],['NOT PEOPLE','#ff3d7a','x',2,184,1,1],['HE LIES','#ff3d7a','z',2,120,-1.5,1],['LOOK AT IT','#43ff9a','z',3,196,1,2],['ME','#a96bff','x',3,256,0,2],["DON'T HOLD",'#ff3d7a','x',3,226,-1,3]].forEach(function(s){
  var x,z,ry,w=Math.min(7,1.2+s[0].length*.62);
@@ -811,52 +979,40 @@ var SIGNS=[];
 // ---------- tapes ----------
 function onTape(n){
  clearQ();
- if(n===1){sayT(1,"Day four.|There is a man who talks to you.|He sounds so kind.||That is how you know.",'tapeW',.8,1.18,'break');sayN("Static.|Nothing of use.|Put it away.",'cold')}
- else if(n===2){sayT(2,"If you are hearing this,|I already know you will not listen.|I did not listen either.||Please.|Look at it.|It cannot move while you look.",'tapeW',.86,.9,'sorrow');sayN("Whose voice was that?|It doesn't matter.|You're tired.||Don't look at it.|Please.",'tense')}
- else{sayT(3,"Subject nine.|Compliant.|Walks toward the light,|as they all do.||Subject ten.|Begin the greeting.",'tapeC',.84,.62,'flat');sayN("That tape is old.|It means nothing.|Come to the light.|Come on.",'warm');sayM("He has been lying since the first word.",'cold')}}
+ if(n===1){sayT(1,"Day four.|There is a voice on this frequency.|It guides strangers to the tower.||Don't let it corner you.",'tapeW',.8,1.18,'break');sayN("Static.|Keep moving to the next tape.",'cold')}
+ else if(n===2){sayT(2,"If you are hearing this,|remember one rule:|It cannot move while you look directly at it.",'tapeW',.86,.9,'sorrow');sayN("Two tapes collected.|One remains.",'tense')}
+ else{sayT(3,"Subject nine.|Compliant.|Walks toward the red light,|as they all do.||Subject ten.|Signal threshold reached.",'tapeC',.84,.62,'flat');sayN("You have all three tapes.|Come to the red light in the park.",'warm');sayM("I have all three tapes. Time to head to the tower.",'cold')}}
 
 // ---------- per-frame story / fear ----------
-function storyTick(dt,fxv,fzv){
+function storyTick(dt){
  Story.t+=dt;Story.stage=tapeCount;if(E.seen&&E.dist<60)Story.lookT=(Story.lookT||0)+dt;Story.npcCD-=dt;
+ if(introScriptActive)return;
  var spd=Math.hypot(me.vx,me.vz),mov=spd>.8;
- // unseen footsteps that are not yours
  if(Story.wasMov&&!mov){Story.stopT=0;if(fear>.1&&Math.random()<.45+fear*.3)setTimeout(function(){if(state==='play')echoStep()},700+Math.random()*500)}
  Story.wasMov=mov;
- if(!Story.m2&&Story.t>18&&Math.hypot(me.x-SX,me.z-SZ)>28&&canIdle(3)){Story.m2=true;sayM("My shoes are wet.|I don't remember the rain.",'calm')}
- // narrator, drifting from helpful to wrong
+ if(!Story.m2&&Story.t>28&&Math.hypot(me.x-SX,me.z-SZ)>28&&canIdle(3)){Story.m2=true;sayM("My shoes are soaked... I need to get to that red light.",'calm')}
  Story.idleT-=dt;if(Story.idleT<=0&&canIdle(6)){Story.idleT=30+Math.random()*24;sayPool(IDLE[Math.min(3,Story.stage)])}
  Story.entCD-=dt;Story.entCD2-=dt;
- Story.stalkT=(Story.stalkT===undefined?26:Story.stalkT)-dt;if(Story.stalkT<=0&&canIdle(2)&&!E.seen&&!won){Story.stalkT=55+Math.random()*40;stalk()}
+ Story.stalkT=(Story.stalkT===undefined?36:Story.stalkT)-dt;if(Story.stalkT<=0&&canIdle(2)&&!E.seen&&!won){Story.stalkT=55+Math.random()*40;stalk()}
  if(!E.seen&&E.dist<30&&Story.entCD<=0&&canIdle(2)){Story.entCD=32;sayPool(P_UNSEEN)}
  if(E.seen&&E.dist<44&&canIdle(1)){
-  if(!Story.seenEnt){Story.seenEnt=true;Story.entCD2=18;sayM("It stops when I look at it.||He never told me that.",'tense')}
+  if(!Story.seenEnt){Story.seenEnt=true;Story.entCD2=18;sayM("It freezes when I look at it...",'tense')}
   else if(Story.entCD2<=0){Story.entCD2=26;sayPool(P_SEEN)}}
  var bd=Math.hypot(me.x-bcx,me.z-bcz);
- if(!Story.beaconSaid&&bd<42){Story.beaconSaid=true;clearQ();sayN("There it is.|The red light.|Go to it, and hold the button.|Don't let go.|I will be right here.|I am always right here.",'warm');sayM("He sounds closer.||Why does he sound closer?",'tense')}
- if(!Story.holdSaid&&prog>.04){Story.holdSaid=true;clearQ();sayN("That's it.|Don't let go.|Whatever you hear,|don't let go.",'warm')}
- if(!Story.hold2&&prog>.55){Story.hold2=true;clearQ();sayN("Almost.||Almost.|Just a little longer,|and you will never have to leave.",'tender')}
+ if(!Story.beaconSaid&&bd<42){Story.beaconSaid=true;clearQ();sayN("There it is.|The red light.|Step beside it and hold the button.",'warm');sayM("The red tower... I'm right beneath it.",'tense')}
+ if(!Story.holdSaid&&prog>.04){Story.holdSaid=true;clearQ();sayN("Keep holding.|Don't let go.",'warm')}
+ if(!Story.hold2&&prog>.55){Story.hold2=true;clearQ();sayN("Almost connected.",'tender')}
  Story.musicT-=dt;if(Story.stage>=1&&Story.musicT<=0){Story.musicT=70+Math.random()*50;musicBox()}
- // signs
  Story.signT-=dt;if(Story.signT<=0){Story.signT=.3;for(var i=0;i<SIGNS.length;i++){var s=SIGNS[i],d=Math.hypot(me.x-s.x,me.z-s.z),sh=Story.stage>=s.st&&d<62;s.m[0].visible=s.m[1].visible=sh;
-  if(sh&&s.me&&!Story.signMe&&d<30&&canIdle(2)){Story.signMe=true;sayM("That sign.|I think I wrote that.",'tense')}}}
- // fear: closeness of the thing, closeness of the crowd, how deep you are
+  if(sh&&s.me&&!Story.signMe&&d<30&&canIdle(2)){Story.signMe=true;sayM("That sign... it feels like a warning left for me.",'tense')}}}
  var dn=Math.max(0,1-E.dist/32)*(E.seen?1:.6),nnf=Math.max(0,1-nearNpc/14)*.55,tg=Math.min(1,Math.max(dn,nnf)+Story.stage*.07);
  fear+=(tg-fear)*Math.min(1,dt*.8);
  var fv=RM?72:72-fear*5*(E.seen?1:.4)+Math.sin(tm*.5)*fear*1.2;if(Math.abs(fv-camera.fov)>.05){camera.fov=fv;camera.updateProjectionMatrix()}
  if(!RM)camera.rotation.z+=Math.sin(tm*.37)*fear*.018;scene.fog.density=.027+fear*.007;
- // breathing behind you
- if(!E.seen&&E.dist<22&&AC){Story.br=(Story.br||0)-dt;if(Story.br<=0){Story.br=2.6-Math.min(1.4,(22-E.dist)/22*1.6);var rxv=Math.cos(yaw),rzv=-Math.sin(yaw);breath(.035+fear*.03,Math.max(-1,Math.min(1,((E.x-me.x)*rxv+(E.z-me.z)*rzv)/Math.max(1,E.dist))))}}}
-function whoTick(d){if(state==='ending'){elWho.textContent='ME · NOT FOUND';return}var pc=Math.max(0,Math.min(99,Math.round((1-d/D0)*100)));elWho.textContent='ME · LOADING '+pc+'%'}
+ if(!E.seen&&E.dist<22&&AC&&SND_ON){Story.br=(Story.br||0)-dt;if(Story.br<=0){Story.br=2.6-Math.min(1.4,(22-E.dist)/22*1.6);var rxv=Math.cos(yaw),rzv=-Math.sin(yaw);breath(.035+fear*.03,Math.max(-1,Math.min(1,((E.x-me.x)*rxv+(E.z-me.z)*rzv)/Math.max(1,E.dist))))}}}
+function whoTick(d){if(state==='ending'){elWho.textContent='ME · NOT FOUND';return}var pc=Math.max(0,Math.min(99,Math.round((1-d/D0)*100)));elWho.textContent='ME · SIGNAL '+pc+'%'}
 
-// ---------- intro ----------
-function sayRadio(text,emo,cb){enq({who:'X',tag:'VANTA DISPATCH',prof:mod('npcFlat',{r:.9,p:.82,vol:.82}),emo:emo||'tense',text:text,cb:cb,radio:true,cutAfter:3,pre:function(){if(AC&&radioG)radioG.gain.value=.045}})}
-function runIntro(){pickVoices();sayRadio("Unit Nine, this is Vanta City Dispatch.|We have your crash beacon. Stay beside the vehicle.|A response unit is moving toward your location.|We're receiving another voice on your channel. It sounds like it is inside your car. Do not—",'tense',function(){if(AC&&radioG)radioG.gain.value=.11;burst(2500,1.35,.24,'highpass');setTimeout(function(){if(AC&&radioG)radioG.gain.value=0;sayX("That was not dispatch.",mod('npcWhisper',{r:.76,p:.72,vol:.88}),'cold',null,0,'UNKNOWN CHANNEL');sayM("Who is speaking?",'tense');sayX("Someone who stayed when the rescue line went quiet.",mod('npcWhisper',{r:.72,p:.68,vol:.9}),'warm',null,0,'UNKNOWN CHANNEL');sayX("Get out of the car. The Flooded Archive is marked on your map. Do not follow the red light yet.",mod('npcWhisper',{r:.78,p:.7,vol:.9}),'cold',null,0,'UNKNOWN CHANNEL');say("IT'S BEHIND YOU",2600)},1050)})}
-function beginStory(){if(Story.begun)return;Story.begun=true;
- if(hasTTS){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}pickVoices()}
- if(hasTTS&&!SLOT.length){var vt=0,vi=setInterval(function(){if(pickVoices()||++vt>20)clearInterval(vi)},400)}
- setTimeout(runIntro,650)}
-
-// ---------- 4D illusion: a rotating tesseract (hypercube) ----------
+// ---------- 4D tesseract ----------
 function Tess(cv_,col){var V=[],Ed=[],i,j;this.col=col;
  for(i=0;i<16;i++)V.push([(i&1)?1:-1,(i&2)?1:-1,(i&4)?1:-1,(i&8)?1:-1]);
  for(i=0;i<16;i++)for(j=i+1;j<16;j++){var d=i^j;if(d&&!(d&(d-1)))Ed.push([i,j])}
@@ -875,7 +1031,66 @@ var tessS=new Tess($('illS'),'#ff5c61'),tessE=new Tess($('illE'),'#ff5c61'),endS
 (function tick(n){requestAnimationFrame(tick);var dt=Math.min(.05,(n-tl)/1000);tl=n;
  try{if(endShown)tessE.draw(dt);else if(!started)tessS.draw(dt)}catch(e){}})(tl);
 
-// ---------- the ending: you become one of them ----------
+// ---------- Mini-Map Renderer ----------
+var mmCanvas=$('minimap'),mmCtx=mmCanvas?mmCanvas.getContext('2d'):null;
+function drawMinimap(){
+ if(!mmCtx||state==='menu'||state==='ending'||state==='over')return;
+ var mw=mmCanvas.width,mh=mmCanvas.height,cx=mw/2,cy=mh/2,sc=0.52;
+ mmCtx.clearRect(0,0,mw,mh);
+ mmCtx.save();
+ mmCtx.beginPath();mmCtx.arc(cx,cy,cx-2,0,PI*2);mmCtx.clip();
+ mmCtx.fillStyle='rgba(7,12,20,.92)';mmCtx.fillRect(0,0,mw,mh);
+
+ mmCtx.save();
+ mmCtx.translate(cx,cy);
+ mmCtx.rotate(yaw);
+
+ mmCtx.strokeStyle='rgba(148,163,184,.24)';mmCtx.lineWidth=6;
+ for(var i=0;i<=N;i++){
+  var rx=(rc(i)-me.x)*sc,rz=(rc(i)-me.z)*sc;
+  mmCtx.beginPath();mmCtx.moveTo(rx,-W*sc);mmCtx.lineTo(rx,W*sc);mmCtx.stroke();
+  mmCtx.beginPath();mmCtx.moveTo(-W*sc,rz);mmCtx.lineTo(W*sc,rz);mmCtx.stroke();
+ }
+
+ mmCtx.fillStyle='rgba(16,185,129,.22)';
+ mmCtx.fillRect((bo(parkB.i)-me.x)*sc,(bo(parkB.j)-me.z)*sc,60*sc,60*sc);
+
+ for(var ti=0;ti<tapes.length;ti++){
+  var tp=tapes[ti];if(tp.got)continue;
+  mmCtx.fillStyle='#27e1ff';
+  mmCtx.beginPath();mmCtx.arc((tp.x-me.x)*sc,(tp.z-me.z)*sc,3.4,0,PI*2);mmCtx.fill();
+ }
+
+ if(questStage<3){
+  var qs=questStations[questStage];
+  mmCtx.fillStyle='#ffb02e';
+  mmCtx.beginPath();mmCtx.arc((qs.x-me.x)*sc,(qs.z-me.z)*sc,3.6,0,PI*2);mmCtx.fill();
+ }
+
+ for(var ni=0;ni<NPCS.length;ni++){
+  var np=NPCS[ni];if(np.d>95)continue;
+  mmCtx.fillStyle='rgba(226,232,240,.55)';
+  mmCtx.beginPath();mmCtx.arc((np.x-me.x)*sc,(np.z-me.z)*sc,2.1,0,PI*2);mmCtx.fill();
+ }
+
+ var bx=(bcx-me.x)*sc,bz=(bcz-me.z)*sc,bd=Math.hypot(bx,bz);
+ if(bd>cx-9){bx=bx/bd*(cx-9);bz=bz/bd*(cx-9);}
+ mmCtx.fillStyle='#ff2d5e';
+ mmCtx.beginPath();mmCtx.arc(bx,bz,4.6,0,PI*2);mmCtx.fill();
+ mmCtx.strokeStyle='rgba(255,45,94,.45)';mmCtx.lineWidth=1.5;
+ mmCtx.beginPath();mmCtx.arc(bx,bz,8+Math.sin(tm*4)*2,0,PI*2);mmCtx.stroke();
+
+ mmCtx.restore();
+
+ mmCtx.fillStyle='rgba(130,223,255,.16)';
+ mmCtx.beginPath();mmCtx.moveTo(cx,cy);mmCtx.arc(cx,cy,26,-PI*.68,-PI*.32);mmCtx.closePath();mmCtx.fill();
+
+ mmCtx.fillStyle='#ffffff';
+ mmCtx.beginPath();mmCtx.moveTo(cx,cy-5.5);mmCtx.lineTo(cx-4,cy+4);mmCtx.lineTo(cx,cy+2);mmCtx.lineTo(cx+4,cy+4);mmCtx.closePath();mmCtx.fill();
+ mmCtx.restore();
+}
+
+// ---------- endings ----------
 var END={good:false,t:0,yaw:0,pitch:0,px:0,pz:0,ring:false,cam:0,camOn:false,q0:null};
 var dummyCam=new THREE.PerspectiveCamera(),qb=new THREE.Quaternion();
 function endUpdate(dt){
@@ -903,66 +1118,163 @@ function fadeEnd(n){var el=$('endc');endShown=true;el.style.display='flex';setTi
  [['e0',1000],['e1',2600],['e2',4200],['e3',7000],['e4',10600],['e5',13400],['e6',14200]].forEach(function(s){setTimeout(function(){$(s[0]).style.opacity=1},s[1])});
  if(n===1)setTimeout(function(){sayN("Hello.||Can you hear me?",'calm')},6200)}
 $('e5').addEventListener('click',function(){if(endHome)location.href='/';else location.reload()});
-function runEnding(){
- sayN("The signal is recovered.|Well done.||Truly.|Well done.",'warm');
- sayN("Do you hear that?|That is the sound of a door.|Opening.",'calm');
- sayN("I should explain.|A city must have someone standing in it.|Someone to be seen.|Someone to be looked at.",'cold');
- sayN("The ones you passed.|They were all such good listeners.",'calm');
- sayN("Look at yourself.||Still in the same shoes.|Still wet.",'tender',null,function(){END.camOn=true;END.q0=camera.quaternion.clone()});
- sayN("Don't turn around.|There is nothing behind you.|There never was.",'cold');
- sayR("Please don't be afraid.||I stood where you are standing.",'sorrow',null,function(){burst(260,1.6,.14,'lowpass')});
- sayR("I held the light.|I held it, and held it.|Nobody came.",'sorrow');
- sayR("The signs were mine.|The tapes were mine.|I tried to tell you.||I tried to tell me.",'break');
- sayR("Someone has to stay.|Someone has to say hello.",'tender');
- sayR("It doesn't hurt.|You only get used to being looked at.",'tender',function(){showEnding(1)})}
-
 function runRouteEnding(n){var r=routeEndingText(n);sayN('The signal has made its decision.','cold');sayN(r[1],'calm',function(){showEnding(n)})}
-
-function runGoodEnding(){
- sayN("Stop.|You are looking at it.||Please stop looking.",'tense');
- sayN("The signal is mine.|It was always mine.|Nobody ever goes.",'break');
- sayM("You can't move while I look at you.||Can you?",'cold');
- sayR("Go home.|The way is open.|Don't turn around.||Go.",'tender',function(){showEnding(3)})}
 function win(fin){var good=fin===7||(!fin&&tapeCount>=3&&Story.lookT>=8&&routeScores.mercy+routeScores.trust>=2&&questStage>=3);var finalRoute=fin||storyEnding();won=true;END.good=good;state='ending';END.t=0;END.yaw=yaw;END.pitch=pitch;END.px=me.x;END.pz=me.z;END.ring=true;END.camOn=false;END.cam=0;
  elMt.textContent=good?'ROUTE HOME FOUND':'TRANSMISSION RECOVERED';$('mis').querySelector('small').textContent='HOLD STILL';
  var wc=good?0x9dff7a:0xbfefff;bcoreMat.color.set(wc);beamMat.color.set(wc);bLight.color.set(wc);eLight.intensity=0;ent.visible=true;E.dist=999;E.seen=false;
  elPrompt.style.opacity=0;elProg.style.opacity=0;burst(400,2,.6,'lowpass');NPCS.forEach(function(n){n.g.visible=true});flush();setTimeout(function(){runRouteEnding(finalRoute)},900)}
 
-
 // ---------- game logic ----------
-var hudT=0,lightT=0,tm=0,errN=0,last=performance.now(),cc=new THREE.Vector3();
+var hudT=0,lightT=0,tm=0,errN=0,last=performance.now();
 var elDist=$('dist'),elArr=$('arr'),elPrompt=$('prompt'),elProg=$('prog'),elRed=$('red'),elDead=$('dead'),elMt=$('mt'),elTapes=$('tapes');
-function die(){state='dead';deadT=0;Story.deaths++;E.dist=999;E.seen=false;flush();elDead.style.opacity=1;thump(.45);var d=Story.deaths;
+function die(){state='dead';deadT=0;Story.deaths++;E.dist=999;E.seen=false;flush();elDead.style.opacity=1;thump(.35);var d=Story.deaths;
  setTimeout(function(){if(state!=='dead')return;
-  if(d===1)sayN("Shh.|It's all right.|Start again.|It is kinder the second time.",'tender');
-  else if(d===2)sayN("You keep stopping to look.|I told you not to.|Why would you not listen to me?",'cold');
-  else if(d===3)sayN("I'm not angry.||I'm only patient.|I can be patient forever.",'cold');
+  if(d===1)sayN("Shh.|It's all right.|Start again.|Keep your eyes on it next time.",'tender');
+  else if(d===2)sayN("You let it close the gap.|Use your flare when it gets near.",'cold');
+  else if(d===3)sayN("Once more.|The tower is waiting.",'cold');
   else sayN("Again.",'flat')},1200);
  if(d>=4)setTimeout(function(){if(state==='dead'){state='over';showEnding(2)}},4600)}
-function respawn(){flares=Math.min(3,flares+1);updateFlareUI();me.x=SX;me.z=SZ;me.vx=me.vz=0;yaw=0;pitch=0;prog=0;placeEntity(true);elDead.style.opacity=0;state='play'}
+function respawn(){flares=Math.min(3,flares+1);updateFlareUI();me.x=SX;me.z=SZ;me.vx=me.vz=0;yaw=PI;pitch=0;prog=0;placeEntityBehindPlayer();elDead.style.opacity=0;state='play'}
 
 function update(dt){
  tm+=dt;
- // lamp flicker
  var fv=(!RM&&Math.sin(tm*31)*Math.sin(tm*13.7)>.38)?.1:1,dg=Math.max(0,Math.min(1,1-E.dist/36));
  lampMats.forEach(function(l){if(l.fl){var v=(dg>.3&&Math.random()<dg*.5)?.05:fv;l.h.color.setScalar(v);l.c.opacity=.075*v;l.p.opacity=.55*v}});
  facMats[2].emissiveIntensity=.75+.25*Math.sin(tm*1.3)*Math.sin(tm*.7);facMats[3].emissiveIntensity=(Math.sin(tm*9)>.9)?.4:1;
  for(var i=0;i<flick.length;i++){var m=flick[i],u=m.userData,v=RM?.9:u.bad?((Math.sin(tm*u.rate*17+u.ph)>.55)?.12:1):.85+.15*Math.sin(tm*u.rate+u.ph);m.color.setScalar(v)}
  sigYel.color.setScalar(RM||Math.sin(tm*5)>0?1:.08);
  var rb=Math.sin(tm*1.9)>0?1:.1;for(i=0;i<redLights.length;i++)redLights[i].material.color.setRGB(rb,.05*rb,.1*rb);
- // beacon
+
  var pul=.75+.25*Math.sin(tm*3);if(!won)bcoreMat.color.setRGB(1*pul,.18*pul,.37*pul);ring.rotation.z+=dt*1.4;ring.position.y=4+Math.sin(tm*1.6)*.6;bLight.intensity=won?2:2.5+Math.sin(tm*3)*1;beamMat.opacity=won?.1:.2+.06*Math.sin(tm*2.3);
  tapes.forEach(function(t){if(t.got)return;t.g.rotation.y+=dt*1.5;t.g.position.y=1.3+Math.sin(tm*2+t.x)*.15;t.halo.quaternion.copy(camera.quaternion)});
- // rain
+
  var px0=me.x,pz0=me.z;for(i=0;i<RN;i++){var k3=i*3,y=rl[k3+1]-dt*24;if(y<0){y+=20;rl[k3]=R(-24,24);rl[k3+2]=R(-24,24)}rl[k3+1]=y;var wx=px0+rl[k3],wz=pz0+rl[k3+2],o=i*6;rp[o]=wx;rp[o+1]=y;rp[o+2]=wz;rp[o+3]=wx-.08;rp[o+4]=y+.7;rp[o+5]=wz}rg.attributes.position.needsUpdate=true;motes.position.set(me.x,Math.sin(tm*.3)*.5,me.z);motes.rotation.y=tm*.02;var flE=$('fl');flE.style.opacity=Math.max(0,(+flE.style.opacity||0)-dt*1.4);
- if(state==='menu'){camera.position.set(me.x,1.7,me.z);yaw=0+Math.sin(tm*.2)*.04;camera.rotation.set(0,yaw,0);return afterUpdate(dt)}
- if(state==='opening_drive'){updateOpening(dt);return afterUpdate(dt)}
- if(state==='crashed'){camera.position.set(SX,1.34,openingCarZ+.22);camera.rotation.set(0,0,0);return afterUpdate(dt)}
- if(state==='cinematic'){updateCinematic(dt);return afterUpdate(dt)}
+
+ if(state==='menu'){camera.position.set(SX,1.7,rc(0)+14);yaw=PI+Math.sin(tm*.2)*.15;camera.rotation.set(0,yaw,0);return afterUpdate(dt)}
+
+ // Intro Stage 1: Measured Driving -> Hits Traffic Cone -> Wet Asphalt Drift -> Roadside Crash -> Blink -> Engine Restart Option
+ if(state==='driving'){
+  introT+=dt;
+  if(introStage===0){
+   carSpeed=8.2;
+   carZ+=carSpeed*dt;
+   carHeading=Math.sin(introT*2.0)*.015;
+   carRoll=Math.sin(introT*2.8)*.008;
+   $('carWheel').style.transform='rotate('+(Math.sin(introT*2.0)*6).toFixed(1)+'deg)';
+   if(carZ>=introCone.position.z-1.6){
+    introStage=1;
+    coneHit=true;
+    coneVelY=3.1;coneVelZ=11.5;coneSpin=7.2;
+    crashShake=.1;
+    thump(.32);
+    burst(1100,.28,.18,'bandpass');
+    $('carRadioBadge').textContent='TRACTION LOST · SKIDDING';
+    say('HIT TRAFFIC CONE — LOSING TRACTION',1900);
+   }
+  }else if(introStage===1){
+   var driftRatio=Math.min(1,Math.max(0,(carZ-(introCone.position.z-1.6))/21.0));
+   carSpeed=Math.max(3.6,8.2-driftRatio*4.2);
+   carZ+=carSpeed*dt;
+   carX=SX+Math.pow(driftRatio,1.35)*4.25;
+   carHeading=-Math.sin(driftRatio*PI*.82)*.64;
+   carRoll=-Math.sin(driftRatio*PI)*0.085;
+   $('carWheel').style.transform='rotate('+(-Math.sin(driftRatio*PI*.82)*65).toFixed(1)+'deg)';
+   crashShake=Math.max(crashShake,.022);
+   if(Math.random()<.24)burst(1500+Math.random()*400,.16,.08,'bandpass');
+   if(carX>=SX+4.15||carZ>=SZ+.4){
+    introStage=2;
+    carSpeed=0;
+    crashShake=.32;
+    carRoll=.11;
+    $('carWheel').style.transform='rotate(28deg)';
+    $('windshieldCrack').style.opacity='1';
+    $('hoodSmoke').style.opacity='1';
+    $('carRadioBadge').textContent='IMPACT · ENGINE STALLED';
+    thump(.52);
+    burst(210,.6,.26,'lowpass');
+    say('CRASHED INTO BARRIER',1900);
+    setTimeout(function(){
+     blinkEyes(function(){
+      state='crashed_engine';
+      carRoll=.02;
+      $('carRadioBadge').textContent='IGNITION OFF · STALLED';
+      $('carActionBtn').textContent='TRY STARTING THE ENGINE AGAIN';
+      $('carActionWrap').style.display='flex';
+     },function(){
+      sayM("Ugh... my head... I hit that cone on the wet road and spun right into the barrier.",'tense');
+     });
+    },1100);
+   }
+  }
+  if(coneHit){
+   introCone.position.y=Math.max(0,introCone.position.y+coneVelY*dt);
+   introCone.position.z+=coneVelZ*dt;
+   introCone.position.x-=1.7*dt;
+   coneVelY-=10.5*dt;
+   coneVelZ=Math.max(0,coneVelZ-7.5*dt);
+   if(introCone.position.y<=0){introCone.position.y=0;coneVelY=0;coneSpin*=.88}
+   introCone.rotation.x+=coneSpin*dt;
+   introCone.rotation.z+=coneSpin*.6*dt;
+  }
+  crashShake=Math.max(0,crashShake-dt*.75);
+  var shX=RM?0:(Math.random()-.5)*crashShake;
+  var shY=RM?0:(Math.random()-.5)*crashShake*.75;
+  playerCar.position.set(carX,0,carZ);
+  playerCar.rotation.set(0,carHeading,carRoll*.45);
+  me.x=carX;me.z=carZ;yaw=PI+carHeading;
+  camera.position.set(carX+shX,1.18+Math.sin(introT*14)*.008+shY,carZ+.15);
+  camera.rotation.set(-.03,yaw,carRoll+(RM?0:Math.sin(introT*8)*.006));
+  drawMinimap();
+  return afterUpdate(dt);
+ }
+
+ if(state==='crashed_engine'||state==='crashed_exit'){
+  crashShake=Math.max(0,crashShake-dt*.75);
+  var shC=RM?0:(Math.random()-.5)*crashShake;
+  playerCar.position.set(carX,0,carZ);
+  playerCar.rotation.set(0,carHeading,carRoll*.35);
+  camera.position.set(carX+shC,1.16+Math.sin(tm*1.4)*.006,carZ+.15);
+  camera.rotation.set(-.04,PI+carHeading,carRoll*.5);
+  drawMinimap();
+  return afterUpdate(dt);
+ }
+
+ // Intro Stage 2: One-shot exterior city-to-car zoom when stepping out
+ if(state==='exit_zoom'){
+  zoomT=Math.min(1,zoomT+dt/2.8);
+  var ez=zoomT*zoomT*(3-2*zoomT);
+  camera.position.lerpVectors(camFrom,camTo,ez);
+  var lookTarget=new THREE.Vector3(
+   carX+(me.x-carX)*ez,
+   1.0+(1.7-1.0)*ez,
+   carZ+((me.z-4)-carZ)*ez
+  );
+  camera.lookAt(lookTarget);
+  ent.visible=true;ent.position.set(E.x,0,E.z);ent.rotation.y=Math.atan2(me.x-E.x,me.z-E.z);
+  drawMinimap();
+  if(zoomT>=1){
+   camera.rotation.order='YXZ';
+   yaw=PI;pitch=0;
+   camera.position.set(me.x,1.7,me.z);
+   camera.rotation.set(pitch,yaw,0);
+   startMechanicAndRadioSequence();
+  }
+  return afterUpdate(dt);
+ }
+
+ // Smoothly turn around when player says "is something behind me?"
+ if(introTurnTarget!==null){
+  var diff=Math.atan2(Math.sin(introTurnTarget-yaw),Math.cos(introTurnTarget-yaw));
+  yaw+=diff*Math.min(1,dt*4.5);
+  if(Math.abs(diff)<.03){yaw=introTurnTarget;introTurnTarget=null}
+ }
+
  if(state==='over')return afterUpdate(dt);
  if(state==='grabbed'){grabUpdate(dt);return afterUpdate(dt)}
  if(state==='dead'){deadT+=dt;if(deadT>7.5)respawn();return afterUpdate(dt)}
  if(state==='ending'){endUpdate(dt);return afterUpdate(dt)}
+ if(state==='dialog'){actEdge=false;drawMinimap();return afterUpdate(dt)}
+
  // movement
  var f=(keys.up?1:0)-(keys.down?1:0),s=(keys.right?1:0)-(keys.left?1:0),fxv=-Math.sin(yaw),fzv=-Math.cos(yaw),rxv=Math.cos(yaw),rzv=-Math.sin(yaw);
  var tx=fxv*f+rxv*s,tz=fzv*f+rzv*s,tl=Math.hypot(tx,tz),sp=(keys.shift?6.4:4.4)*(prog>0&&act?.55:1);
@@ -973,47 +1285,49 @@ function update(dt){
  if(spd>1&&me.bob-me.stepT>PI){me.stepT=me.bob;burst(380+Math.random()*120,.12,.22+(keys.shift?.1:0));if(fear>.12&&Math.random()<.4)setTimeout(echoStep,480)}
  var bm_=RM?.25:1;camera.position.set(me.x,1.7+Math.sin(me.bob*2)*.045*me.moveAmt*bm_+Math.sin(tm*1.1)*.01*bm_,me.z);
  camera.rotation.set(pitch+Math.sin(me.bob*2)*.004*me.moveAmt*bm_,yaw,(Math.sin(me.bob)*.012*me.moveAmt+Math.sin(tm*.7)*.002)*bm_);
- // lights nearest lamps
+
  lightT-=dt;if(lightT<=0){lightT=.25;var used=[];for(var q=0;q<pl.length;q++){var bd=1e9,bi2=-1;for(var j=0;j<lampAll.length;j++){var l=lampAll[j];if(used.indexOf(j)>=0)continue;var d2=(l.x-me.x)*(l.x-me.x)+(l.z-me.z)*(l.z-me.z);if(d2<bd){bd=d2;bi2=j}}if(bi2>=0){used.push(bi2);var ll=lampAll[bi2];pl[q].position.set(ll.x+ll.dx*1.1,6.8,ll.z+ll.dz*1.1);pl[q].userData.f=lampF.indexOf(ll)>=0}}}
  for(i=0;i<pl.length;i++)pl[i].intensity=pl[i].userData.f?(fv<1?.15:1.7):1.7;
  flash.intensity=(!RM&&dg>.35&&Math.random()<dg*.4)?.2:2.6;
- // interact
- var bdist=Math.hypot(me.x-bcx,me.z-bcz),near=null,nd=3.2; if(state==='dialog'){actEdge=false;return afterUpdate(dt)}
+
+ var bdist=Math.hypot(me.x-bcx,me.z-bcz),near=null,nd=3.2;
  for(i=0;i<tapes.length;i++){var tp=tapes[i];if(tp.got)continue;var dd=Math.hypot(me.x-tp.x,me.z-tp.z);if(dd<nd){nd=dd;near=tp}}
- var msg='',npcNear=null,nnd=5.2;for(i=0;i<NPCS.length;i++){var nq=NPCS[i];if(!nq.talked&&!nq.me&&nq.d<nnd){nnd=nq.d;npcNear=nq}}talkHalo.visible=!!npcNear;if(npcNear){talkHalo.position.set(npcNear.x,2.4,npcNear.z);talkHalo.quaternion.copy(camera.quaternion)}
+ var msg='',npcNear=null,nnd=3.4;for(i=0;i<NPCS.length;i++){var nq=NPCS[i];if(!nq.talked&&!nq.me&&nq.d<nnd){nnd=nq.d;npcNear=nq}}talkHalo.visible=!!npcNear;if(npcNear){talkHalo.position.set(npcNear.x,2.4,npcNear.z);talkHalo.quaternion.copy(camera.quaternion)}
  if(!won&&bdist<5.5){msg=questStage>=3?'HOLD E · FINAL TRANSMISSION':'HOLD E · RECOVER SIGNAL';
   if(act){prog+=dt/(questStage>=3?3.6:(5-tapeCount*.8));if(prog>=1){prog=1;if(questStage>=3)openFinal();else win()}}else prog=Math.max(0,prog-dt*.6)}
- else{prog=Math.max(0,prog-dt*.8);if(near)msg='E · TAKE TAPE';else if(npcNear)msg=(coarse?'ACTION · TALK':'E · TALK');else if(questStage<3&&Math.hypot(me.x-questStations[questStage].x,me.z-questStations[questStage].z)<5)msg=(coarse?'ACTION · INVESTIGATE':'E · INVESTIGATE')}
- if(near&&actEdge){near.got=true;near.g.visible=false;near.halo.visible=false;tapeCount++;elTapes.textContent='TAPES '+tapeCount+'/3';say('TAPE '+tapeCount+'/3 — IT WHISPERS YOUR NAME',2600);burst(2400,.3,.25,'highpass');onTape(tapeCount)}
- else if(actEdge&&!near){var qst=null;for(var qi=0;qi<questStations.length;qi++){var qs=questStations[qi];if(qi===questStage&&Math.hypot(me.x-qs.x,me.z-qs.z)<5){qst=qs;break}}if(npcNear){talk(npcNear)}else if(qst){openChoice(qst)}else{for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}}
+ else{prog=Math.max(0,prog-dt*.8);if(near)msg='E · TAKE TAPE';else if(npcNear)msg='E · TALK';else if(questStage<3&&Math.hypot(me.x-questStations[questStage].x,me.z-questStations[questStage].z)<5)msg='E · INVESTIGATE'}
+ if(near&&actEdge){near.got=true;near.g.visible=false;near.halo.visible=false;tapeCount++;elTapes.textContent='TAPES '+tapeCount+'/3';say('TAPE '+tapeCount+'/3 RECOVERED',2600);burst(2400,.3,.25,'highpass');onTape(tapeCount)}
+ else if(actEdge&&!near){var qst=null;for(var qi=0;qi<questStations.length;qi++){var qs=questStations[qi];if(qi===questStage&&Math.hypot(me.x-qs.x,me.z-qs.z)<5){qst=qs;break}}if(qst){openChoice(qst)}else if(npcNear){talk(npcNear)}else{for(i=0;i<vend.length;i++)if(Math.hypot(me.x-vend[i].x,me.z-vend[i].z)<2.6){say('OUT OF ORDER',1400);break}}}
  actEdge=false;
  elPrompt.textContent=msg+((!won&&bdist<5.5&&prog>0&&E.dist<22&&flares>0)?' \u00B7 FLARE':'');elPrompt.style.opacity=msg?.9:0;elProg.style.opacity=prog>0?1:0;elProg.firstChild.style.width=(prog*100)+'%';
- // entity
+
  if(!won){
   var dx=me.x-E.x,dz=me.z-E.z,dist=Math.hypot(dx,dz)||.01;E.dist=dist;
   var dotv=(-dx*fxv-dz*fzv)/dist;
   var seen=dist<80&&dotv>.52&&!occluded(me.x,me.z,E.x,E.z);E.seen=seen;
-  if(E.hold>0){E.hold-=dt;if(E.hold<=0)E.stare=false}
+  if(E.hold>0&&!introScriptActive){E.hold-=dt;if(E.hold<=0)E.stare=false}
   flareCD=Math.max(0,flareCD-dt);E.lungeCD=Math.max(0,E.lungeCD-dt);var rw=tapeCount+decisions;if(rw>E.rw){flares=Math.min(3,flares+1);updateFlareUI();E.rw=rw}
-  if(E.wasSeen&&!seen&&E.lungeCD<=0&&!(E.hold>0)&&dist>8&&dist<45&&state==='play'){var lg=Math.min(2.4,dist-7);E.x+=dx/dist*lg;E.z+=dz/dist*lg;dx=me.x-E.x;dz=me.z-E.z;dist=Math.hypot(dx,dz)||.01;E.lungeCD=3.2;try{thump(.5)}catch(_){}}
-  E.wasSeen=seen;if(seen&&dist<30&&!E.tip){E.tip=1;say('FLARE PUSHES IT BACK',3200)}
-  if(seen&&E.stare&&!E.revealed&&dist<16)reveal();
-  if(!seen&&!(E.hold>0)){var base=(2.5-tapeCount*.28+(prog>0?(questStage>=3?2.4:1.2):0))*(E.slow?.75:1);if(dist>85)base*=2.4;E.x+=dx/dist*base*dt;E.z+=dz/dist*base*dt}
+  if(!introScriptActive&&E.wasSeen&&!seen&&E.lungeCD<=0&&!(E.hold>0)&&dist>8&&dist<45&&state==='play'){var lg=Math.min(2.4,dist-7);E.x+=dx/dist*lg;E.z+=dz/dist*lg;dx=me.x-E.x;dz=me.z-E.z;dist=Math.hypot(dx,dz)||.01;E.lungeCD=3.2;try{thump(.5)}catch(_){}}
+  E.wasSeen=seen;if(seen&&dist<30&&!E.tip&&!introScriptActive){E.tip=1;say('FLARE PUSHES IT BACK',3200)}
+  if(seen&&E.stare&&!E.revealed&&dist<16&&!introScriptActive)reveal();
+  if(!seen&&!(E.hold>0)&&!introScriptActive){var base=(2.5-tapeCount*.28+(prog>0?(questStage>=3?2.4:1.2):0))*(E.slow?.75:1);if(dist>85)base*=2.4;E.x+=dx/dist*base*dt;E.z+=dz/dist*base*dt}
   ent.position.set(E.x,0,E.z);ent.rotation.y=Math.atan2(dx,dz);
   var vis=!seen||RM||Math.random()>.06;ent.visible=vis;
   ent.rotation.z=seen?(RM?0:(Math.random()-.5)*.08):Math.sin(tm*1.7)*.03;head.rotation.z=(E.hold>0&&seen)?.32:seen?(RM?0:(Math.random()-.5)*.6):Math.sin(tm*.9)*.15;
   aL.rotation.z=.08+Math.sin(tm*2)*.05;aR.rotation.z=-.08-Math.sin(tm*2.2)*.05;
   eLight.intensity=(seen&&dist<30)||(E.hold>0&&seen)?(.9+.5*Math.sin(tm*14)*Math.sin(tm*5.3)):0;
-  if(dist<1.6)grab();
+  if(dist<1.6&&!introScriptActive)grab();
  }else E.dist=999;
- npcUpdate(dt,fxv,fzv);storyTick(dt,fxv,fzv);
+
+ npcUpdate(dt,fxv,fzv);storyTick(dt);drawMinimap();
  afterUpdate(dt)}
+
 function afterUpdate(dt){
  var danger=won?0:Math.max(0,Math.min(1,1-E.dist/34))*(E.seen?1:.7);
  elRed.style.opacity=danger*.9;$('scan').style.opacity=RM?.03:.05+danger*.2;canvas.style.transform=(!RM&&danger>.55)?'translate('+((Math.random()-.5)*danger*5).toFixed(1)+'px,'+((Math.random()-.5)*danger*3).toFixed(1)+'px)':'';
- if(AC&&state!=='menu'){statG.gain.value=danger*.18;rainG.gain.value=RAIN_VOL;beat-=dt;if(danger>.05&&beat<=0){beat=1.05-danger*.7;thump(.55+danger*.5);setTimeout(function(){thump(.35+danger*.4)},150)}}
- hudT-=dt;if(hudT<=0){hudT=.1;var target=currentNavTarget(),dx=target.x-me.x,dz=target.z-me.z,d=Math.round(Math.hypot(dx,dz));elDist.textContent=won?'SIGNAL RESTORED':(target.short||'BEACON')+' '+d+' M';whoTick(d);
-  var fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),rel=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz);elArr.style.transform='rotate('+rel+'rad)';elArr.style.opacity=won?0:1;mapTick-=.1;if(mapTick<=0){mapTick=.1;if(state==='play')drawMiniMap()}}
+ if(AC&&SND_ON&&state!=='menu'){statG.gain.value=danger*.18;rainG.gain.value=RAIN_VOL;beat-=dt;if(danger>.05&&beat<=0){beat=1.05-danger*.7;thump(.55+danger*.5);setTimeout(function(){thump(.35+danger*.4)},150)}}
+ hudT-=dt;if(hudT<=0){hudT=.1;var dx=bcx-me.x,dz=bcz-me.z,d=Math.round(Math.hypot(dx,dz));elDist.textContent=won?'SIGNAL RESTORED':'SIGNAL '+d+' M';whoTick(d);
+  var fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),rel=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz);elArr.style.transform='rotate('+rel+'rad)';elArr.style.opacity=won?0:1}
 }
 function frame(now){
  requestAnimationFrame(frame);
@@ -1021,10 +1335,14 @@ function frame(now){
  catch(e){console.error(e);if(++errN>8)fatal('Renderer error: '+e.message)}
 }
 document.addEventListener('visibilitychange',function(){last=performance.now()});
-elMt.textContent='Reach the Flooded Archive';updateQuestUI();
-(function(){var q=/[?&]ending=([123])\b/.exec(location.search);if(q)setTimeout(function(){showEnding(+q[1])},400)})(); // preview an ending: 404.html?ending=1|2|3
-updateQuestUI();update(.016);renderer.render(scene,camera);
+elMt.textContent='Find the lost signal';updateQuestUI();
+(function(){var q=/[?&]ending=([123])\b/.exec(location.search);if(q)setTimeout(function(){showEnding(+q[1])},400)})();
+update(.016);renderer.render(scene,camera);
+window.__beginInitGame=beginGame;
+if(started)beginGame();
 requestAnimationFrame(function(t){last=t;frame(t)});
 }
+window.__startScene=function(){if(window.__beginInitGame)window.__beginInitGame();else{var iv=setInterval(function(){if(window.__beginInitGame){clearInterval(iv);window.__beginInitGame()}},60)}};
+if(started&&window.__beginInitGame)window.__beginInitGame();
 })();
 </script></body></html>
